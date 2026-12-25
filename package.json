@@ -1,0 +1,31 @@
+{
+  "name": "zeef",
+  "version": "0.12.0",
+  "description": "Browser extension that hides AI-made videos, posts and answers",
+  "license": "MIT",
+  "private": true,
+  "repository": "github:Riktastic/Zeef",
+  "engines": {
+    "node": ">=22.2"
+  },
+  "zeef": {
+    "github": "Riktastic/Zeef",
+    "branch": "main"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/package.mjs",
+    "format": "prettier --write .",
+    "lint": "eslint . && prettier --check .",
+    "lint:firefox": "npx --yes addons-linter@latest dist/firefox",
+    "test": "node --test \"test/unit/*.test.js\"",
+    "test:browser": "python3 test/browser/run.py",
+    "check:list": "node scripts/check-list.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  }
+}

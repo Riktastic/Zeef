@@ -1,0 +1,106 @@
+// The background's own lists and downloads, with a pretend browser and a pretend internet.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+/** Starts lists.js the way a browser does. "net" answers downloads: a text, or an Error. */
+function start(net, saved = {}) {
+  const alarms = {};
+  const browser = {
+    i18n: { getMessage: () => '' },
+    alarms: {
+      create: (name, info) => {
+        alarms[name] = info;
+      },
+      clear: async name => delete alarms[name]
+    },
+    storage: {
+      local: {
+        get: async names =>
+          Object.fromEntries(
+            [names]
+              .flat()
+              .filter(n => n in saved)
+              .map(n => [n, structuredClone(saved[n])])
+          ),
+        set: async values => {
+          Object.assign(saved, structuredClone(values));
+        }
+      }
+    }
+  };
+  const fetch = async url => {
+    const answer = net(url);
+    if (answer instanceof Error) throw answer;
+    return { ok: true, text: async () => answer };
+  };
+  const world = vm.createContext({ browser, fetch, console: { warn() {} }, AbortSignal, URL, structuredClone });
+  for (const file of ['shared/settings', 'shared/words', 'shared/channels', 'shared/sites', 'shared/rules', 'voice/score', 'background/lists']) {
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../../src', `${file}.js`), 'utf8'), world);
+  }
+  return { saved, alarms, run: script => vm.runInContext(script, world) };
+}
+const LIST = Array.from({ length: 150 }, (_, i) => `@channel${i}`).join('\n');
+
+test('a good list is saved, and a planned retry is cancelled', async () => {
+  const zeef = start(() => LIST);
+  zeef.alarms.retry = {};
+  assert.strictEqual((await zeef.run('refresh()')).ok, true);
+  assert.strictEqual(zeef.saved.listInfo.count, 150);
+  assert.ok(!('retry' in zeef.alarms));
+});
+
+for (const [name, answer] of [
+  ['no internet', new Error('offline')],
+  ['an empty list', '# nothing']
+]) {
+  test(`${name}: the old list stays and Zeef tries again`, async () => {
+    const zeef = start(() => answer, { listText: '@old', listInfo: { count: 1, at: 1 } });
+    assert.strictEqual((await zeef.run('refresh()')).ok, false);
+    assert.strictEqual(zeef.saved.listText, '@old');
+    assert.strictEqual(zeef.alarms.retry.delayInMinutes, 30);
+    assert.ok(zeef.saved.listFailed > 0);
+  });
+}
+
+test('nothing is downloaded when the community list is off', async () => {
+  let asked = 0;
+  const zeef = start(
+    () => {
+      asked++;
+      return LIST;
+    },
+    { community: false }
+  );
+  await zeef.run('refresh()');
+  assert.strictEqual(asked, 0);
+});
+
+test('a channel is on one personal list at a time', async () => {
+  const zeef = start(() => LIST);
+  await zeef.run("put('https://www.youtube.com/@Name', 'blocked')");
+  await zeef.run("put('@name', 'allowed')");
+  assert.deepStrictEqual([zeef.saved.blocked, zeef.saved.allowed], [[], ['@name']]);
+  assert.strictEqual(await zeef.run("put('no channel', 'blocked')"), false);
+});
+
+test('site rules: only a newer and correct file is used', async () => {
+  let file = '';
+  const zeef = start(() => file);
+  zeef.run("Z.RULES_URL = 'https://rules.example/rules.json'");
+  const rules = JSON.parse(zeef.run('JSON.stringify(Z.bundledRules())'));
+
+  file = JSON.stringify(rules); // the same version
+  assert.strictEqual((await zeef.run('refreshRules()')).ok, true);
+  assert.ok(!zeef.saved.rules);
+
+  file = JSON.stringify({ ...rules, version: rules.version + 1, code: 'alert(1)' });
+  assert.strictEqual((await zeef.run('refreshRules()')).ok, false);
+  assert.ok(!zeef.saved.rules);
+
+  file = JSON.stringify({ ...rules, version: rules.version + 1 });
+  await zeef.run('refreshRules()');
+  assert.strictEqual(zeef.saved.rules.version, rules.version + 1);
+});

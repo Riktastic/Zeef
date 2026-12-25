@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Zeef</title>
+<link rel="stylesheet" href="ui.css">
+<body class="popup">
+<div class="bar"><strong>Zeef</strong><button id="options" class="plain" data-t="settings"></button></div>
+
+<!-- One large switch. The grains in the sieve are the AI items on this page. -->
+<button id="sieve" role="switch" aria-checked="true" aria-describedby="status">
+  <svg viewBox="0 0 176 132" aria-hidden="true">
+    <g id="grains"></g>
+    <path class="bowl" d="M24 62h128c0 38-26 64-64 64S24 100 24 62z"/>
+    <g class="hole"><circle cx="60" cy="80" r="5"/><circle cx="88" cy="80" r="5"/><circle cx="116" cy="80" r="5"/><circle cx="74" cy="97" r="5"/><circle cx="102" cy="97" r="5"/><circle cx="88" cy="113" r="5"/></g>
+    <rect class="rim" x="6" y="54" width="164" height="13" rx="6.5"/>
+  </svg>
+  <span class="state" id="state"></span>
+  <span id="status" role="status"></span>
+  <span class="button act" id="act"></span>
+</button>
+
+<div class="sheet">
+  <label class="switch" id="siteRow" hidden><b id="siteName"></b><input type="checkbox" id="siteOn"></label>
+  <div id="chan" hidden>
+    <b id="channel"></b><p id="voice" class="soft" hidden></p>
+    <div class="two"><button id="block" class="button" data-t="hideChannel"></button><button id="allow" class="button" data-t="allowChannel"></button></div>
+  </div>
+  <button id="post" class="action" hidden><b data-t="postAction"></b><span class="soft" data-t="postActionHint"></span></button>
+  <button id="check" class="action"><b data-t="checkText"></b><span class="soft" data-t="checkTextHint"></span></button>
+  <div id="signs" role="status" hidden></div>
+</div>
+<script src="/shared/settings.js"></script><script src="/shared/generators.js"></script><script src="popup.js"></script><script src="ui.js"></script>
+</body>
+</html>

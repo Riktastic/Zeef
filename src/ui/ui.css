@@ -1,0 +1,622 @@
+/* Zeef - how the popup and the settings look.
+ * The look is an enamel kitchen sieve: white, a blue rim, and yellow grains for what was caught.
+ * Yellow is only used for caught AI content, so it always means the same. */
+@font-face {
+  font-family: Hyperlegible;
+  src: url(../assets/fonts/atkinson.woff2) format('woff2');
+  font-weight: 200 800;
+} /* made for people with poor sight */
+:root {
+  color-scheme: light dark;
+  --page: #e9eff6;
+  --sheet: #fff;
+  --ink: #14233a;
+  --soft: #4d5d75;
+  --line: #cfdae7;
+  --rim: #1b4f9c;
+  --on-rim: #fff;
+  --grain: #f2b233;
+  --hole: #1b4f9c;
+  --bowl: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0f1a2b;
+    --sheet: #1a2940;
+    --ink: #edf3fb;
+    --soft: #a9b9ce;
+    --line: #31445f;
+    --rim: #8db8f5;
+    --on-rim: #0f1a2b;
+    --hole: #1a2940;
+    --bowl: #dfe9f6;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+#trouble {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 9;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #14233a;
+  color: #fff;
+  box-shadow:
+    0 0 0 1px #ffffff40,
+    0 6px 28px #0005;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    16px/1.45 Hyperlegible,
+    system-ui,
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+h3 {
+  font-size: 17px;
+  font-weight: 650;
+}
+a {
+  color: var(--rim);
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--rim);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.soft {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+/* Buttons: 44 px high, so they are easy to hit with a finger. */
+.button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid var(--rim);
+  border-radius: 22px;
+  background: none;
+  color: var(--rim);
+  font-weight: 650;
+}
+.button:hover {
+  background: color-mix(in srgb, var(--rim) 10%, transparent);
+}
+.button.main {
+  background: var(--rim);
+  color: var(--on-rim);
+}
+.button.main:hover {
+  background: color-mix(in srgb, var(--rim) 88%, var(--ink));
+}
+.plain {
+  border: 0;
+  background: none;
+  padding: 10px 4px;
+  color: var(--rim);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A switch with its explanation. The whole line can be clicked. */
+.switch {
+  display: grid;
+  grid-template-columns: 1fr 52px;
+  gap: 2px 16px;
+  align-items: center;
+  padding: 13px 0;
+  cursor: pointer;
+}
+.switch + .switch {
+  border-top: 1px solid var(--line);
+}
+.switch b {
+  font-weight: 650;
+}
+.switch b:has(+ input) {
+  grid-row: 1 / span 2;
+}
+.switch .soft {
+  grid-column: 1;
+}
+.switch input {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  appearance: none;
+  width: 52px;
+  height: 30px;
+  margin: 0;
+  border-radius: 15px;
+  background: var(--soft);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.switch input::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sheet);
+  transition: transform 0.15s;
+}
+.switch input:checked {
+  background: var(--rim);
+}
+.switch input:checked::before {
+  transform: translateX(22px);
+}
+
+/* ---------- popup ---------- */
+.popup {
+  width: 340px;
+}
+.popup.phone {
+  width: auto;
+  min-height: 100vh;
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 18px 0;
+}
+.bar strong {
+  font-size: 18px;
+  font-weight: 750;
+}
+#sieve {
+  display: block;
+  width: 100%;
+  padding: 4px 18px 6px;
+  border: 0;
+  background: none;
+  text-align: center;
+}
+#sieve svg {
+  width: 140px;
+  height: 105px;
+  overflow: visible;
+}
+#sieve .bowl {
+  fill: var(--bowl);
+  stroke: var(--rim);
+  stroke-width: 5;
+}
+#sieve .rim {
+  fill: var(--rim);
+}
+#sieve .hole {
+  fill: var(--hole);
+}
+@media (prefers-color-scheme: dark) {
+  #sieve .hole {
+    fill: #1b4f9c;
+  }
+}
+#sieve .grain {
+  fill: var(--grain);
+}
+#sieve .state {
+  display: block;
+  font-size: 23px;
+  font-weight: 750;
+}
+#sieve[aria-checked='false'] svg {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+#sieve[aria-checked='false'] .grain {
+  display: none;
+}
+#sieve .act {
+  display: inline-block;
+  margin-top: 8px;
+}
+#sieve:hover .act {
+  background: color-mix(in srgb, var(--rim) 10%, transparent);
+}
+#status {
+  display: block;
+  margin-top: 2px;
+  color: var(--soft);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #sieve.drop .grain {
+    animation: drop 0.45s cubic-bezier(0.3, 1.4, 0.6, 1) backwards;
+    animation-delay: calc(var(--n) * 35ms);
+  }
+  @keyframes drop {
+    from {
+      transform: translateY(-46px);
+      opacity: 0;
+    }
+  }
+}
+.sheet {
+  margin-top: 10px;
+  padding: 2px 18px 6px;
+  background: var(--sheet);
+}
+.action {
+  display: block;
+  width: 100%;
+  padding: 9px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.action b {
+  font-weight: 650;
+  color: var(--rim);
+}
+.action span {
+  display: block;
+}
+.action:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sheet > :not([hidden]) ~ .action {
+  border-top: 1px solid var(--line);
+}
+#chan {
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+#channel {
+  overflow-wrap: anywhere;
+}
+#voice {
+  margin-top: 4px;
+}
+.two {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+#chan .two {
+  margin-top: 6px;
+}
+#chan .button {
+  flex: 1 1 auto;
+  padding: 8px 10px;
+  font-size: 15px;
+}
+#signs {
+  padding: 0 0 12px;
+}
+#signs ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- settings and welcome ---------- */
+.settings {
+  padding: 36px 20px 72px;
+}
+.settings main {
+  max-width: 680px;
+  margin: 0 auto;
+  display: grid;
+  gap: 40px;
+}
+.settings section > h2 + * {
+  margin-top: 12px;
+}
+.panel {
+  padding: 4px 20px;
+  border-radius: 14px;
+  background: var(--sheet);
+}
+#welcome {
+  font-size: 18px;
+}
+#welcome > * + * {
+  margin-top: 12px;
+}
+#welcome p {
+  max-width: 58ch;
+}
+#welcome img {
+  width: 72px;
+  height: 72px;
+}
+.welcome .later {
+  display: none;
+}
+body:not(.welcome) .first {
+  display: none;
+}
+
+.looks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.look {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-content: start;
+  grid-template-rows: auto 1fr;
+  gap: 0 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--sheet);
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.look:has(:checked) {
+  border-color: var(--rim);
+}
+.look:has(:focus-visible) {
+  outline: 3px solid var(--rim);
+  outline-offset: 2px;
+}
+.look input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--rim);
+  grid-row: span 2;
+}
+.look input:focus-visible {
+  outline: 0;
+}
+/* The example feed: a drawing that shows the chosen look. */
+#demo {
+  margin-top: 8px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--sheet);
+  display: grid;
+  gap: 10px;
+}
+#demo > div {
+  position: relative;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: grid;
+  gap: 7px;
+  grid-template-columns: 34px 1fr;
+  overflow: hidden;
+}
+#demo i {
+  display: block;
+  height: 9px;
+  border-radius: 5px;
+  background: var(--line);
+}
+#demo i:first-child {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  grid-row: span 3;
+}
+#demo i:last-child {
+  width: 62%;
+}
+#demo .ai i {
+  background: color-mix(in srgb, var(--grain) 60%, var(--line));
+}
+#demo .ai span {
+  display: none;
+  position: absolute;
+  font-size: 14px;
+  font-weight: 600;
+}
+#demo[data-look='bar'] .ai {
+  height: 40px;
+}
+#demo[data-look='bar'] .ai span {
+  display: flex;
+  inset: 0;
+  align-items: center;
+  padding: 0 14px;
+  background: var(--page);
+  color: var(--soft);
+}
+#demo[data-look='blur'] .ai i {
+  filter: blur(7px);
+}
+#demo[data-look='blur'] .ai .b {
+  display: grid;
+  inset: 0;
+  place-items: center;
+}
+#demo[data-look='icon'] .ai .c {
+  display: block;
+  top: 8px;
+  right: 8px;
+  padding: 1px 9px;
+  border-radius: 10px;
+  background: var(--grain);
+  color: #14233a;
+}
+#demo[data-look='blur'] .a,
+#demo[data-look='icon'] .a,
+#demo[data-look='bar'] .ai .b,
+#demo[data-look='bar'] .ai .c {
+  display: none;
+}
+#demo[data-look='hide'] .ai {
+  display: none;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.list li:first-child {
+  border-top: 0;
+}
+.list li button {
+  flex: none;
+}
+.add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 0 14px;
+}
+.add input {
+  flex: 1 1 220px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  background: var(--page);
+}
+.add input:focus {
+  outline: 0;
+  border-color: var(--rim);
+}
+.add .problem {
+  flex-basis: 100%;
+  color: var(--soft);
+}
+.group {
+  padding: 14px 0;
+}
+.group > .two + p,
+.group > button {
+  margin-top: 10px;
+}
+.group > .add:last-child {
+  padding-bottom: 0;
+}
+.group:not([hidden]) ~ .group {
+  border-top: 1px solid var(--line);
+}
+#thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+#thumbs button {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+details > summary {
+  padding: 12px 0;
+  font-size: 21px;
+  font-weight: 700;
+  cursor: pointer;
+}
+details .panel {
+  margin-top: 4px;
+}
+
+.phone .computer {
+  display: none;
+}
+
+/* ---------- the SynthID check ---------- */
+.guide {
+  font-size: 18px;
+}
+.guide main {
+  gap: 28px;
+}
+.guide h1 {
+  margin-bottom: 12px;
+}
+.guide .panel {
+  padding: 18px 20px;
+}
+.guide p {
+  max-width: 60ch;
+}
+.guide .panel p {
+  margin: 6px 0 12px;
+}
+.guide p:empty {
+  display: none;
+}
+.guide a.button {
+  display: inline-grid;
+  align-items: center;
+  text-decoration: none;
+}
+.steps {
+  margin: 0;
+  padding-left: 44px !important;
+}
+.steps li + li {
+  margin-top: 22px;
+}
+#picture {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  margin-top: 16px;
+  border-radius: 10px;
+}

@@ -1,0 +1,662 @@
+{
+  "extName": {
+    "message": "Zeef: hide AI-made content"
+  },
+  "extDescription": {
+    "message": "Hides AI-made videos, posts and answers while you browse. Everything is checked on your own device."
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "isOn": {
+    "message": "Zeef is on"
+  },
+  "isOff": {
+    "message": "Zeef is off"
+  },
+  "turnOn": {
+    "message": "Turn on"
+  },
+  "turnOff": {
+    "message": "Turn off"
+  },
+  "pageNone": {
+    "message": "Nothing hidden on this page"
+  },
+  "pageOne": {
+    "message": "1 AI item hidden on this page"
+  },
+  "pageMany": {
+    "message": "$1 AI items hidden on this page"
+  },
+  "pageOther": {
+    "message": "Zeef hides AI posts on social media, YouTube and Google"
+  },
+  "pageBroken": {
+    "message": "Zeef can’t find any posts on $1. The site may have changed."
+  },
+  "offText": {
+    "message": "You now see everything, including AI"
+  },
+  "useOn": {
+    "message": "Use Zeef on $1"
+  },
+  "checkText": {
+    "message": "Is this text written by AI?"
+  },
+  "checkTextHint": {
+    "message": "Check the page you’re on"
+  },
+  "postAction": {
+    "message": "Hide or report a post"
+  },
+  "postActionHint": {
+    "message": "Pick a post on this page"
+  },
+  "hideChannel": {
+    "message": "Hide this channel"
+  },
+  "allowChannel": {
+    "message": "Always show"
+  },
+  "channelHidden": {
+    "message": "Videos from this channel are now hidden."
+  },
+  "channelAllowed": {
+    "message": "This channel is now always shown."
+  },
+  "notSaved": {
+    "message": "That didn’t save. Try again."
+  },
+  "textStrong": {
+    "message": "This text may be written by AI"
+  },
+  "textWeak": {
+    "message": "Only a weak sign of AI"
+  },
+  "textNone": {
+    "message": "No signs of AI found. That doesn’t prove a person wrote it."
+  },
+  "textBlocked": {
+    "message": "The browser doesn’t let extensions read this page."
+  },
+  "signSays": {
+    "message": "The page says: “$1”"
+  },
+  "signMeta": {
+    "message": "Hidden information in the page says AI made it."
+  },
+  "signAuthor": {
+    "message": "The author is given as “$1”."
+  },
+  "signLeft": {
+    "message": "Text from a chatbot was left in the page: “$1”"
+  },
+  "signLinks": {
+    "message": "Links in the page were copied from an AI assistant. That doesn’t mean AI wrote the text."
+  },
+  "welcomeTitle": {
+    "message": "Zeef is working"
+  },
+  "welcomeText": {
+    "message": "Some posts, videos and answers are made by AI and can contain false information that looks real. From now on, Zeef hides them for you."
+  },
+  "welcomePrivate": {
+    "message": "Zeef doesn’t collect anything about you."
+  },
+  "welcomeFind": {
+    "message": "You’ll find Zeef at the top right of your browser. Don’t see it? Click the puzzle piece and then the pin or eye next to Zeef."
+  },
+  "welcomeFindPhone": {
+    "message": "You’ll find Zeef in the Firefox menu, under Extensions."
+  },
+  "welcomeDone": {
+    "message": "Done"
+  },
+  "welcomeMore": {
+    "message": "More settings"
+  },
+  "lookTitle": {
+    "message": "What should happen to AI posts?"
+  },
+  "lookBar": {
+    "message": "Fold up"
+  },
+  "lookBarText": {
+    "message": "A thin bar stays. Click it to see the post."
+  },
+  "lookBlur": {
+    "message": "Blur"
+  },
+  "lookBlurText": {
+    "message": "You see that there’s a post. Click it to read it."
+  },
+  "lookIcon": {
+    "message": "Only mark"
+  },
+  "lookIconText": {
+    "message": "Everything stays visible, with an “AI” mark."
+  },
+  "lookHide": {
+    "message": "Remove"
+  },
+  "lookHideText": {
+    "message": "The post disappears completely."
+  },
+  "lookDemo": {
+    "message": "Example of a page with one AI post"
+  },
+  "findTitle": {
+    "message": "What should Zeef look for?"
+  },
+  "findChannels": {
+    "message": "AI channels on YouTube"
+  },
+  "findChannelsText": {
+    "message": "Uses a list of channels, kept by volunteers."
+  },
+  "findVoice": {
+    "message": "AI voices on YouTube"
+  },
+  "findVoiceText": {
+    "message": "Listens for a moment and pauses the video when a voice sounds like AI. It can be wrong. Uses more battery on a phone."
+  },
+  "findLabels": {
+    "message": "Posts with an AI label"
+  },
+  "findLabelsText": {
+    "message": "For example “Made with AI” on Facebook or LinkedIn."
+  },
+  "findHashtags": {
+    "message": "Posts with an AI hashtag"
+  },
+  "findHashtagsText": {
+    "message": "For example #aiart."
+  },
+  "findAnswers": {
+    "message": "AI answers in Google"
+  },
+  "findAnswersText": {
+    "message": "You see only ordinary search results."
+  },
+  "findPictures": {
+    "message": "AI marks in pictures"
+  },
+  "findPicturesText": {
+    "message": "Looks for hidden marks in pictures on social media, and for pictures you marked yourself. Your browser asks for permission first."
+  },
+  "findPages": {
+    "message": "Articles written by AI"
+  },
+  "findPagesText": {
+    "message": "Warns you on any website when there are clear signs. Your browser asks for permission first."
+  },
+  "mineTitle": {
+    "message": "What you hid yourself"
+  },
+  "mineEmpty": {
+    "message": "Nothing yet. Open Zeef on a page and choose “Hide or report a post”."
+  },
+  "mineChannels": {
+    "message": "YouTube channels"
+  },
+  "mineAccounts": {
+    "message": "Accounts on social media"
+  },
+  "minePictures": {
+    "message": "Pictures and texts"
+  },
+  "showAgain": {
+    "message": "Show again"
+  },
+  "showAgainName": {
+    "message": "Show $1 again"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "removeName": {
+    "message": "Remove $1"
+  },
+  "removePicture": {
+    "message": "Remove this picture from the list"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "addChannel": {
+    "message": "Name or link of a channel"
+  },
+  "notAChannel": {
+    "message": "That isn’t a YouTube channel. Use a link, or a name that starts with @."
+  },
+  "knownCount": {
+    "message": "$1 pictures and $2 texts"
+  },
+  "advanced": {
+    "message": "For advanced users"
+  },
+  "allowedTitle": {
+    "message": "Channels that are always shown"
+  },
+  "labelsTitle": {
+    "message": "Extra AI labels"
+  },
+  "labelsText": {
+    "message": "Does a site label a post as AI, and do you still see it? Type the label exactly as it’s written."
+  },
+  "addLabel": {
+    "message": "Text of the label"
+  },
+  "hashtagsTitle": {
+    "message": "Extra hashtags"
+  },
+  "addHashtag": {
+    "message": "Hashtag"
+  },
+  "voiceTitle": {
+    "message": "AI voices"
+  },
+  "voicePause": {
+    "message": "Pause a video that sounds like AI"
+  },
+  "voiceInfo": {
+    "message": "Listened to $1 channels, hid $2"
+  },
+  "voiceForget": {
+    "message": "Forget these results"
+  },
+  "knownTitle": {
+    "message": "List of known AI pictures and texts"
+  },
+  "knownText": {
+    "message": "You can share your list with others. The file holds only codes, not the pictures or texts. Only add files from people you trust: everything in them is hidden for you."
+  },
+  "export": {
+    "message": "Save to a file"
+  },
+  "import": {
+    "message": "Add a file"
+  },
+  "clearAll": {
+    "message": "Delete the whole list"
+  },
+  "clearSure": {
+    "message": "Delete the whole list of known AI pictures and texts? You can’t undo this."
+  },
+  "imported": {
+    "message": "$1 added, $2 in total"
+  },
+  "notADatabase": {
+    "message": "This isn’t a list from Zeef."
+  },
+  "updatesTitle": {
+    "message": "Updates"
+  },
+  "updatesText": {
+    "message": "Websites change often. Once a day, Zeef gets the newest list of AI channels and learns where to find posts."
+  },
+  "useList": {
+    "message": "Use the list of AI channels"
+  },
+  "listCredit": {
+    "message": "The list is AiSList, kept by volunteers (CC BY-NC 4.0)"
+  },
+  "autoRules": {
+    "message": "Learn about changed websites by itself"
+  },
+  "updateNow": {
+    "message": "Update now"
+  },
+  "updating": {
+    "message": "Updating…"
+  },
+  "updated": {
+    "message": "$1 channels, updated $2"
+  },
+  "neverUpdated": {
+    "message": "Not downloaded yet"
+  },
+  "updateFailed": {
+    "message": "Updating didn’t work. Check your internet connection. Zeef also tries again by itself."
+  },
+  "version": {
+    "message": "Zeef $1, website rules $2"
+  },
+  "clickToShow": {
+    "message": "click to show"
+  },
+  "whyLabel": {
+    "message": "Labelled “$1”"
+  },
+  "whyLeft": {
+    "message": "Text from a chatbot"
+  },
+  "whyAuthor": {
+    "message": "Written by an AI account"
+  },
+  "whyHashtag": {
+    "message": "Tagged #$1"
+  },
+  "whyAnswer": {
+    "message": "AI answer"
+  },
+  "whyChannel": {
+    "message": "AI channel $1"
+  },
+  "whyVoice": {
+    "message": "AI voice: $1"
+  },
+  "whyMine": {
+    "message": "Hidden by you: $1"
+  },
+  "whyAccount": {
+    "message": "Account hidden by you"
+  },
+  "whyText": {
+    "message": "AI text you marked"
+  },
+  "whyNearText": {
+    "message": "Nearly the same as an AI text you marked"
+  },
+  "whyPicture": {
+    "message": "AI picture"
+  },
+  "whyPictureEdited": {
+    "message": "Picture edited with AI"
+  },
+  "whyPictureKnown": {
+    "message": "AI picture you marked"
+  },
+  "whyVideo": {
+    "message": "AI video"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "allowAlways": {
+    "message": "Always show this channel"
+  },
+  "noteChannel": {
+    "message": "This channel mostly makes videos with AI."
+  },
+  "noteVoiceChannel": {
+    "message": "Earlier videos from this channel had an AI voice."
+  },
+  "noteMine": {
+    "message": "You hid this channel."
+  },
+  "noteLabel": {
+    "message": "YouTube says that AI was used in this video."
+  },
+  "noteBroken": {
+    "message": "Zeef can’t find any posts here. $1 may have changed, so you may see AI posts for now."
+  },
+  "noteBrokenHelp": {
+    "message": "Help fix it"
+  },
+  "noteVoice": {
+    "message": "This voice sounds like AI. Zeef isn’t always right, so you decide."
+  },
+  "keepWatching": {
+    "message": "Keep watching"
+  },
+  "noteText": {
+    "message": "This text may be written by AI."
+  },
+  "goBack": {
+    "message": "Go back"
+  },
+  "trustSite": {
+    "message": "Trust this site"
+  },
+  "voiceAI": {
+    "message": "The voice in this video sounds like AI."
+  },
+  "voiceHuman": {
+    "message": "The voice in this video sounds real."
+  },
+  "voiceWait": {
+    "message": "Zeef is waiting for speech…"
+  },
+  "voiceBusy": {
+    "message": "Zeef is listening… $1 of $2"
+  },
+  "voiceTrusted": {
+    "message": "Real voices so far on this channel."
+  },
+  "voiceShort": {
+    "message": "Too little speech to tell."
+  },
+  "voiceFailed": {
+    "message": "Listening didn’t work."
+  },
+  "menuChannel": {
+    "message": "Zeef: hide this channel"
+  },
+  "menuAccount": {
+    "message": "Zeef: hide this account"
+  },
+  "menuPicture": {
+    "message": "Zeef: is this picture made with AI?"
+  },
+  "menuRemember": {
+    "message": "Zeef: this picture is AI, hide it from now on"
+  },
+  "picMade": {
+    "message": "Made with AI. Zeef found: $1."
+  },
+  "picEdited": {
+    "message": "Edited with AI. Zeef found: $1."
+  },
+  "picKnown": {
+    "message": "You marked this picture as AI before."
+  },
+  "picMaker": {
+    "message": "This picture is on $1, a website for pictures made with AI. So it’s very likely AI."
+  },
+  "picNone": {
+    "message": "No signs of AI found. That doesn’t prove it’s real, because many sites remove these signs."
+  },
+  "picFailed": {
+    "message": "Zeef couldn’t open this picture."
+  },
+  "picPlain": {
+    "message": "This picture is too plain to recognise again."
+  },
+  "picAdded": {
+    "message": "Done. Zeef recognises this picture from now on."
+  },
+  "picAlready": {
+    "message": "Zeef already knew this picture."
+  },
+  "picSwitch": {
+    "message": "To hide it, switch on “AI marks in pictures” in the settings."
+  },
+  "markFile": {
+    "message": "information in the file"
+  },
+  "markHidden": {
+    "message": "a hidden watermark of $1"
+  },
+  "markStar": {
+    "message": "Google’s AI star in the corner"
+  },
+  "pickTitle": {
+    "message": "Which post?"
+  },
+  "pickText": {
+    "message": "Click or tap a post on the page. Hidden posts are visible for now."
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "doTitle": {
+    "message": "What do you want to do?"
+  },
+  "doCopies": {
+    "message": "Hide this post"
+  },
+  "doCopiesText": {
+    "message": "And copies of it by others"
+  },
+  "doAccount": {
+    "message": "Hide this account"
+  },
+  "doAccountText": {
+    "message": "You won’t see any posts from it"
+  },
+  "doShow": {
+    "message": "Show this post"
+  },
+  "doShowText": {
+    "message": "Zeef hid it: $1"
+  },
+  "doReport": {
+    "message": "Report a mistake"
+  },
+  "doReportText": {
+    "message": "Help the makers improve Zeef"
+  },
+  "otherPost": {
+    "message": "Choose another post"
+  },
+  "busy": {
+    "message": "One moment…"
+  },
+  "doneCopies": {
+    "message": "Done. Zeef hides this post and copies of it."
+  },
+  "doneAccount": {
+    "message": "Done. Zeef hides everything from this account."
+  },
+  "failCopies": {
+    "message": "Zeef can’t recognise this post again: there’s too little text. Hide the account instead."
+  },
+  "failAccount": {
+    "message": "Zeef can’t see who posted this."
+  },
+  "repTitle": {
+    "message": "What went wrong?"
+  },
+  "repMissed": {
+    "message": "This is AI, but I still see it"
+  },
+  "repWrong": {
+    "message": "This isn’t AI, but it was hidden"
+  },
+  "repLabels": {
+    "message": "Do you see the site’s AI label here? Tick only that one."
+  },
+  "repSee": {
+    "message": "See what’s in the report"
+  },
+  "repPrivate": {
+    "message": "Names, messages, links and pictures are left out. Nothing is sent: you copy the report yourself."
+  },
+  "repCopy": {
+    "message": "Copy the report"
+  },
+  "repCopied": {
+    "message": "Copied. You can paste it now."
+  },
+  "repCopyFail": {
+    "message": "Copying didn’t work. Open the report and copy it yourself."
+  },
+  "repLarger": {
+    "message": "Select more"
+  },
+  "repSmaller": {
+    "message": "Select less"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "updateLate": {
+    "message": "The last update didn’t work. Zeef keeps trying."
+  },
+  "uiFailed": {
+    "message": "Zeef couldn’t open this window. Close it and try again. If it keeps happening, restart your browser."
+  },
+  "menuSynthid": {
+    "message": "Zeef: check with Google SynthID (experimental)"
+  },
+  "labTitle": {
+    "message": "Experiments"
+  },
+  "synthid": {
+    "message": "Check pictures for Google’s hidden mark"
+  },
+  "synthidText": {
+    "message": "Adds a choice when you right-click a picture. Zeef then helps you check it on Google’s SynthID website."
+  },
+  "synTitle": {
+    "message": "Check a picture with Google"
+  },
+  "synIntro": {
+    "message": "Pictures made with AI from Google, OpenAI and some others contain a hidden mark called SynthID. Zeef can’t read it, but Google’s website can. This takes three steps."
+  },
+  "synSave": {
+    "message": "Save the picture"
+  },
+  "synSaveText": {
+    "message": "It goes to your Downloads folder."
+  },
+  "synSaveButton": {
+    "message": "Save picture"
+  },
+  "synFailed": {
+    "message": "Zeef can’t load this picture. Go back to it, right-click it and choose “Save image as”."
+  },
+  "synOpen": {
+    "message": "Give it to Google"
+  },
+  "synOpenText": {
+    "message": "Sign in on Google’s website and choose the picture you just saved. Google then receives the picture, so don’t use this for private photos. The number of checks per day is limited."
+  },
+  "synOpenButton": {
+    "message": "Open Google’s website"
+  },
+  "synResult": {
+    "message": "What did Google say?"
+  },
+  "synYes": {
+    "message": "It has an AI mark"
+  },
+  "synNo": {
+    "message": "No mark found"
+  },
+  "synNoText": {
+    "message": "Then it wasn’t made with one of these companies, or the mark was lost. It doesn’t prove that the picture is real."
+  },
+  "synRemember": {
+    "message": "Remember this picture as AI"
+  },
+  "pageGenerator": {
+    "message": "$1 is a website for pictures made with AI"
+  },
+  "synWebsite": {
+    "message": "Very likely made with AI"
+  },
+  "noteTitle": {
+    "message": "The title says that this is AI content."
+  },
+  "whyYoutube": {
+    "message": "YouTube says: made with AI"
+  },
+  "whyTitle": {
+    "message": "The title says: AI"
+  },
+  "findTitles": {
+    "message": "AI in the title on YouTube"
+  },
+  "findTitlesText": {
+    "message": "Hides videos that say so themselves, such as “Top 10 AI songs”. Videos about AI stay."
+  },
+  "videosTitle": {
+    "message": "Videos with YouTube’s AI label"
+  },
+  "videosInfo": {
+    "message": "Zeef saw the label on $1 videos and hides them in lists."
+  }
+}

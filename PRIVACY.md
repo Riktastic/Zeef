@@ -1,0 +1,37 @@
+# Privacy
+
+Zeef collects nothing and has no server.
+
+**Connections Zeef makes**
+- Once a day it downloads the community channel list from `raw.githubusercontent.com`. If that fails, it tries again every half hour. GitHub sees your IP address, as with any download. You can turn this off in the settings.
+- Once a day it downloads new site rules (`rules.json`) from this project on GitHub. You can turn this off in the settings.
+- YouTube doesn't always say in a list which channel made a video. Zeef then asks YouTube itself, without your login. YouTube already knows which videos it put on your page.
+- If you right-click an image and ask Zeef to check it, Zeef downloads that image again from the site it came from.
+- If you switch on "AI marks in pictures", Zeef downloads the pictures in your feed again from the same servers, without your login.
+- The experimental SynthID guide downloads the picture you chose, from the site it came from. **You** then add it on Google's website. Zeef sends Google nothing, but Google receives the picture from you.
+
+**What stays on your device**
+- The IDs of videos where YouTube showed its AI label while you watched, at most 3,000. You can clear them in the settings.
+- Your settings, your lists (including accounts you hide), and for each YouTube channel the voice check judged: the channel name and up to ten video IDs. "Forget these results" in the settings deletes these.
+- Sound is held in memory for a few seconds and then discarded. It is never saved or sent.
+
+- Your database of known AI content: fingerprints of the pictures and texts you marked, and tiny previews of the pictures. An exported file contains only the fingerprints, which can't be turned back into the picture or text. Somebody who has the same picture can tell that it's in the file.
+
+**Reports**
+
+"Report a mistake" sends nothing. It shows a report of one post's technical structure, and you copy it yourself. It contains element names, technical names such as `class`, and AI labels you tick. Other text, names, links, pictures and long numbers are left out. Look it over before you share it.
+
+**Permissions**
+
+| Permission | Why |
+|---|---|
+| The supported sites | To find and hide AI posts there |
+| `raw.githubusercontent.com/Override92` | To download the community list |
+| `raw.githubusercontent.com`, this project | To download new site rules |
+| Storage, unlimited storage | For your settings and the list |
+| Alarms | For the daily update |
+| Context menus | For the right-click options |
+| Active tab, scripting | To check a page or show an image result when you ask |
+| Offscreen (Edge only) | To run the voice model outside the page |
+| Picture servers of the social sites (optional) | Only asked if you switch on the picture check for feeds |
+| All websites (optional) | Only asked if you check an image or switch on "Articles written by AI" |

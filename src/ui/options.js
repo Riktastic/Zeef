@@ -1,0 +1,227 @@
+/* Zeef - the settings, and the welcome page after installing ("options.html#welcome"). Started by ui.js.
+ * Everything saves itself at once, so there is no "Save" button to forget. */
+Zeef.settings = async function () {
+  const Z = Zeef,
+    {
+      t,
+      ui: { api, store, cfg, phone, make, $ }
+    } = Z;
+
+  // An edition without the voice check doesn't show its settings.
+  if (!Z.HAS_VOICE) for (const el of document.querySelectorAll('[data-voice]')) el.hidden = true;
+
+  /* ---------- welcome ---------- */
+  document.body.classList.toggle('welcome', location.hash === '#welcome');
+  $('find').textContent = t(phone ? 'welcomeFindPhone' : 'welcomeFind');
+  $('more').onclick = () => {
+    history.replaceState(null, '', location.pathname);
+    document.body.classList.remove('welcome');
+    scrollTo(0, 0);
+  };
+  $('done').onclick = async () => {
+    const tab = await api.tabs.getCurrent();
+    tab ? api.tabs.remove(tab.id) : close();
+  };
+
+  /* ---------- the four looks, with an example ---------- */
+  $('looks').setAttribute('aria-label', t('lookTitle'));
+  $('demo').setAttribute('aria-label', t('lookDemo'));
+  $('looks').append(
+    ...[
+      ['bar', 'lookBar'],
+      ['blur', 'lookBlur'],
+      ['icon', 'lookIcon'],
+      ['hide', 'lookHide']
+    ].map(([look, name]) =>
+      make(
+        'label',
+        { className: 'look' },
+        make('input', {
+          type: 'radio',
+          name: 'look',
+          value: look,
+          checked: cfg.mode === look,
+          onchange: () => {
+            store.set({ mode: look });
+            $('demo').dataset.look = look;
+          }
+        }),
+        make('b', {}, t(name)),
+        make('span', { className: 'soft' }, t(`${name}Text`))
+      )
+    )
+  );
+  $('demo').dataset.look = cfg.mode;
+  document.querySelector('#demo .a').textContent = document.querySelector('#demo .b').textContent = `AI, ${t('clickToShow')}`;
+
+  /* ---------- lists: accounts, channels, labels, hashtags ---------- */
+  // How a line is shown, and how typed text is checked. '' means: not valid.
+  const SHOW = {
+    accounts: a => {
+      const [id, path] = a.split(/:\/(.*)/);
+      return `${path}, ${Z.SITES.find(s => s.id === id)?.name || id}`;
+    },
+    extraHashtags: h => `#${h.replace(/^#/, '')}`
+  };
+  const READ = { blocked: Z.channelKey, allowed: Z.channelKey, extraLabels: s => s.trim(), extraHashtags: s => s.trim().replace(/^#/, '') };
+  function lists() {
+    for (const box of document.querySelectorAll('[data-list]')) {
+      const key = box.dataset.list,
+        mine = ['accounts', 'blocked'].includes(key);
+      const save = change => Z.read(key).then(s => store.set({ [key]: change(s[key]) })); // read again: another tab may have changed it
+      const ul = box.querySelector('ul') || box.appendChild(make('ul', { className: 'list' }));
+      ul.replaceChildren(
+        ...cfg[key].map(item => {
+          const name = SHOW[key]?.(item) ?? item,
+            b = make('button', { className: 'plain', onclick: () => save(a => a.filter(x => x !== item)) }, t(mine ? 'showAgain' : 'remove'));
+          b.setAttribute('aria-label', t(mine ? 'showAgainName' : 'removeName', name));
+          return make('li', {}, name, b);
+        })
+      );
+      if (box.dataset.add && !box.querySelector('form')) {
+        const input = make('input', { type: 'text', placeholder: t(box.dataset.add), autocapitalize: 'off', spellcheck: false }),
+          problem = make('p', { className: 'problem', hidden: true });
+        input.setAttribute('aria-label', t(box.dataset.add));
+        problem.setAttribute('role', 'status');
+        const form = make('form', { className: 'add' }, input, make('button', { className: 'button' }, t('add')), problem);
+        form.onsubmit = async e => {
+          e.preventDefault();
+          if (!input.value.trim()) return;
+          // Somebody may type a name without "@". A name with spaces isn't a handle, and guessing would hide another channel.
+          const typed = input.value.trim(),
+            value = READ[key](typed) || (/\s/.test(typed) ? '' : READ[key](`@${typed}`));
+          problem.hidden = !!value;
+          problem.textContent = value ? '' : t('notAChannel');
+          if (!value) return;
+          if (await save(a => (a.includes(value) ? a : [...a, value]))) input.value = ''; // keep what was typed when it didn't save
+        };
+        box.append(form);
+      }
+      if (key === 'accounts') box.hidden = !cfg[key].length;
+    }
+    $('mineEmpty').hidden = !!(cfg.accounts.length + cfg.blocked.length + pictures);
+  }
+
+  /* ---------- pictures and texts you marked ---------- */
+  let pictures = 0;
+  async function known() {
+    const s = await Z.read('knownImages', 'knownTexts', 'knownThumbs');
+    pictures = s.knownImages.length + s.knownTexts.length;
+    $('known').hidden = !pictures;
+    $('knownInfo').textContent = t('knownCount', s.knownImages.length.toLocaleString(), s.knownTexts.length.toLocaleString());
+    $('thumbs').replaceChildren(
+      ...Object.entries(s.knownThumbs)
+        .filter(([, src]) => src)
+        .slice(-60)
+        .reverse()
+        .map(([print, src]) => {
+          const b = make(
+            'button',
+            {
+              title: t('removePicture'),
+              onclick: async () => {
+                const now = await Z.read('knownImages', 'knownThumbs');
+                delete now.knownThumbs[print];
+                store.set({ knownImages: now.knownImages.filter(p => p !== print), knownThumbs: now.knownThumbs });
+              }
+            },
+            make('img', { src, alt: '' })
+          );
+          b.setAttribute('aria-label', t('removePicture'));
+          return b;
+        })
+    );
+    lists();
+  }
+  $('exportKnown').onclick = async () => {
+    const s = await Z.read('knownImages', 'knownTexts');
+    const a = make('a', {
+      href: URL.createObjectURL(new Blob([Z.writeDatabase(s.knownImages, s.knownTexts)], { type: 'application/json' })),
+      download: 'zeef-list.json'
+    });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  };
+  $('importKnown').onclick = () => $('knownFile').click();
+  $('knownFile').onchange = async e => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const add = Z.readDatabase(await file.text()),
+        s = await Z.read('knownImages', 'knownTexts');
+      const images = [...new Set([...s.knownImages, ...add.images])],
+        texts = [...new Set([...s.knownTexts, ...add.texts])],
+        total = images.length + texts.length;
+      if (!(await store.set({ knownImages: images, knownTexts: texts }))) return;
+      $('fileInfo').textContent = t('imported', (total - s.knownImages.length - s.knownTexts.length).toLocaleString(), total.toLocaleString());
+    } catch {
+      $('fileInfo').textContent = t('notADatabase');
+    }
+  };
+  $('clearKnown').onclick = () => {
+    if (confirm(t('clearSure'))) store.set({ knownImages: [], knownTexts: [], knownThumbs: {} });
+  };
+
+  /* ---------- switches that need a permission ---------- */
+  // The browser only allows the question directly after a click, so nothing may come before it.
+  for (const [key, origins] of [
+    ['everyPage', ['*://*/*']],
+    ['images', Z.pictureOrigins()]
+  ]) {
+    api.permissions.contains({ origins }).then(yes => {
+      $(key).checked = !!cfg[key] && yes;
+    });
+    $(key).onchange = async () => {
+      const want = $(key).checked && (await api.permissions.request({ origins }).catch(() => false));
+      $(key).checked = want;
+      store.set({ [key]: want });
+    };
+  }
+
+  /* ---------- voices and updates ---------- */
+  function heard() {
+    const all = Object.values(cfg.heard);
+    $('heardInfo').textContent = t('voiceInfo', all.length, all.filter(Z.soundsAI).length);
+    $('forget').hidden = !all.length;
+  }
+  function videos() {
+    $('videosInfo').textContent = t('videosInfo', cfg.aiVideos.length.toLocaleString());
+    $('forgetVideos').hidden = !cfg.aiVideos.length;
+  }
+  $('forgetVideos').onclick = () => store.set({ aiVideos: [] });
+  $('forget').onclick = () => store.set({ heard: {} });
+  async function updates() {
+    const s = await store.get(['listInfo', 'listFailed', 'rules']);
+    $('listInfo').textContent = s.listInfo
+      ? t('updated', s.listInfo.count.toLocaleString(), new Date(s.listInfo.at).toLocaleString())
+      : t('neverUpdated');
+    if (s.listFailed && cfg.community) $('listInfo').textContent += ` ${t('updateLate')}`;
+    let version = Z.RULES_VERSION;
+    try {
+      version = Z.applyRules(cfg.autoRules && s.rules ? Z.checkRules(s.rules) : null);
+    } catch {
+      /* damaged: the built-in rules are in use */
+    }
+    $('version').textContent = t('version', api.runtime.getManifest().version, version);
+  }
+  $('refresh').onclick = async () => {
+    $('listInfo').textContent = t('updating');
+    const [list] = await Promise.all(['refresh', 'refreshRules'].map(type => api.runtime.sendMessage({ type }).catch(() => null)));
+    if (list?.ok || !cfg.community) updates();
+    else $('listInfo').textContent = t('updateFailed');
+  };
+
+  heard();
+  videos();
+  await Promise.all([known(), updates()]);
+  // Something changed here or in another tab: show it.
+  api.storage.onChanged.addListener(changes => {
+    for (const [k, c] of Object.entries(changes)) if (k in Z.DEFAULTS) Object.assign(cfg, Z.clean({ [k]: c.newValue }, [k]));
+    if (changes.knownImages || changes.knownTexts) known();
+    else lists();
+    if (changes.heard) heard();
+    if (changes.aiVideos) videos();
+    if (changes.listInfo || changes.listFailed || changes.rules || changes.autoRules) updates();
+  });
+};

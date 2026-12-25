@@ -1,0 +1,662 @@
+{
+  "extName": {
+    "message": "Zeef: verberg AI-content"
+  },
+  "extDescription": {
+    "message": "Verbergt video’s, berichten en antwoorden die met AI zijn gemaakt. Alles wordt op je eigen apparaat gecontroleerd."
+  },
+  "settings": {
+    "message": "Instellingen"
+  },
+  "isOn": {
+    "message": "Zeef staat aan"
+  },
+  "isOff": {
+    "message": "Zeef staat uit"
+  },
+  "turnOn": {
+    "message": "Zet aan"
+  },
+  "turnOff": {
+    "message": "Zet uit"
+  },
+  "pageNone": {
+    "message": "Niets verborgen op deze pagina"
+  },
+  "pageOne": {
+    "message": "1 AI-item verborgen op deze pagina"
+  },
+  "pageMany": {
+    "message": "$1 AI-items verborgen op deze pagina"
+  },
+  "pageOther": {
+    "message": "Zeef verbergt AI-berichten op sociale media, YouTube en Google"
+  },
+  "pageBroken": {
+    "message": "Zeef vindt geen berichten op $1. Misschien is de site veranderd."
+  },
+  "offText": {
+    "message": "Je ziet nu alles, ook AI"
+  },
+  "useOn": {
+    "message": "Gebruik Zeef op $1"
+  },
+  "checkText": {
+    "message": "Is deze tekst door AI geschreven?"
+  },
+  "checkTextHint": {
+    "message": "Controleer de pagina waar je nu bent"
+  },
+  "postAction": {
+    "message": "Bericht verbergen of melden"
+  },
+  "postActionHint": {
+    "message": "Kies een bericht op deze pagina"
+  },
+  "hideChannel": {
+    "message": "Verberg dit kanaal"
+  },
+  "allowChannel": {
+    "message": "Altijd tonen"
+  },
+  "channelHidden": {
+    "message": "Video’s van dit kanaal zijn nu verborgen."
+  },
+  "channelAllowed": {
+    "message": "Dit kanaal wordt nu altijd getoond."
+  },
+  "notSaved": {
+    "message": "Dat is niet opgeslagen. Probeer het opnieuw."
+  },
+  "textStrong": {
+    "message": "Deze tekst is mogelijk door AI geschreven"
+  },
+  "textWeak": {
+    "message": "Alleen een zwak teken van AI"
+  },
+  "textNone": {
+    "message": "Geen tekenen van AI gevonden. Dat bewijst niet dat een mens het schreef."
+  },
+  "textBlocked": {
+    "message": "De browser laat extensies deze pagina niet lezen."
+  },
+  "signSays": {
+    "message": "De pagina zegt: “$1”"
+  },
+  "signMeta": {
+    "message": "Verborgen informatie in de pagina zegt dat AI dit maakte."
+  },
+  "signAuthor": {
+    "message": "Als schrijver staat er “$1”."
+  },
+  "signLeft": {
+    "message": "Er is tekst van een chatbot blijven staan: “$1”"
+  },
+  "signLinks": {
+    "message": "Links op de pagina zijn gekopieerd uit een AI-assistent. Dat betekent niet dat AI de tekst schreef."
+  },
+  "welcomeTitle": {
+    "message": "Zeef werkt"
+  },
+  "welcomeText": {
+    "message": "Sommige berichten, video’s en antwoorden zijn door AI gemaakt en kunnen onjuiste informatie bevatten die echt lijkt. Zeef verbergt ze vanaf nu voor je."
+  },
+  "welcomePrivate": {
+    "message": "Zeef verzamelt niets over jou."
+  },
+  "welcomeFind": {
+    "message": "Je vindt Zeef rechtsboven in je browser. Zie je hem niet? Klik op het puzzelstukje en dan op de punaise of het oogje naast Zeef."
+  },
+  "welcomeFindPhone": {
+    "message": "Je vindt Zeef in het menu van Firefox, onder Extensies."
+  },
+  "welcomeDone": {
+    "message": "Klaar"
+  },
+  "welcomeMore": {
+    "message": "Meer instellingen"
+  },
+  "lookTitle": {
+    "message": "Wat moet er met AI-berichten gebeuren?"
+  },
+  "lookBar": {
+    "message": "Inklappen"
+  },
+  "lookBarText": {
+    "message": "Er blijft een dun balkje over. Klik erop om het bericht te zien."
+  },
+  "lookBlur": {
+    "message": "Vervagen"
+  },
+  "lookBlurText": {
+    "message": "Je ziet dat er iets staat. Klik erop om het te lezen."
+  },
+  "lookIcon": {
+    "message": "Alleen markeren"
+  },
+  "lookIconText": {
+    "message": "Alles blijft zichtbaar, met het merkje “AI”."
+  },
+  "lookHide": {
+    "message": "Weghalen"
+  },
+  "lookHideText": {
+    "message": "Het bericht verdwijnt helemaal."
+  },
+  "lookDemo": {
+    "message": "Voorbeeld van een pagina met één AI-bericht"
+  },
+  "findTitle": {
+    "message": "Waar moet Zeef op letten?"
+  },
+  "findChannels": {
+    "message": "AI-kanalen op YouTube"
+  },
+  "findChannelsText": {
+    "message": "Gebruikt een lijst met kanalen die vrijwilligers bijhouden."
+  },
+  "findVoice": {
+    "message": "AI-stemmen op YouTube"
+  },
+  "findVoiceText": {
+    "message": "Luistert even mee en zet de video op pauze als een stem op AI lijkt. Dat kan fout zijn. Kost op een telefoon meer batterij."
+  },
+  "findLabels": {
+    "message": "Berichten met een AI-label"
+  },
+  "findLabelsText": {
+    "message": "Bijvoorbeeld “Gemaakt met AI” op Facebook of LinkedIn."
+  },
+  "findHashtags": {
+    "message": "Berichten met een AI-hashtag"
+  },
+  "findHashtagsText": {
+    "message": "Bijvoorbeeld #aiart."
+  },
+  "findAnswers": {
+    "message": "AI-antwoorden in Google"
+  },
+  "findAnswersText": {
+    "message": "Je ziet alleen gewone zoekresultaten."
+  },
+  "findPictures": {
+    "message": "AI-kenmerken in foto’s"
+  },
+  "findPicturesText": {
+    "message": "Zoekt naar verborgen kenmerken in foto’s op sociale media en naar foto’s die je zelf hebt gemarkeerd. Je browser vraagt eerst om toestemming."
+  },
+  "findPages": {
+    "message": "Artikelen die door AI zijn geschreven"
+  },
+  "findPagesText": {
+    "message": "Waarschuwt je op elke website als er duidelijke tekenen zijn. Je browser vraagt eerst om toestemming."
+  },
+  "mineTitle": {
+    "message": "Wat je zelf hebt verborgen"
+  },
+  "mineEmpty": {
+    "message": "Nog niets. Open Zeef op een pagina en kies “Bericht verbergen of melden”."
+  },
+  "mineChannels": {
+    "message": "YouTube-kanalen"
+  },
+  "mineAccounts": {
+    "message": "Accounts op sociale media"
+  },
+  "minePictures": {
+    "message": "Foto’s en teksten"
+  },
+  "showAgain": {
+    "message": "Weer tonen"
+  },
+  "showAgainName": {
+    "message": "Toon $1 weer"
+  },
+  "remove": {
+    "message": "Verwijderen"
+  },
+  "removeName": {
+    "message": "Verwijder $1"
+  },
+  "removePicture": {
+    "message": "Haal deze foto uit de lijst"
+  },
+  "add": {
+    "message": "Toevoegen"
+  },
+  "addChannel": {
+    "message": "Naam of link van een kanaal"
+  },
+  "notAChannel": {
+    "message": "Dat is geen YouTube-kanaal. Gebruik een link of een naam die begint met @."
+  },
+  "knownCount": {
+    "message": "$1 foto’s en $2 teksten"
+  },
+  "advanced": {
+    "message": "Voor gevorderden"
+  },
+  "allowedTitle": {
+    "message": "Kanalen die altijd worden getoond"
+  },
+  "labelsTitle": {
+    "message": "Extra AI-labels"
+  },
+  "labelsText": {
+    "message": "Zet een site een AI-label bij een bericht, maar zie je het toch? Typ het label precies over."
+  },
+  "addLabel": {
+    "message": "Tekst van het label"
+  },
+  "hashtagsTitle": {
+    "message": "Extra hashtags"
+  },
+  "addHashtag": {
+    "message": "Hashtag"
+  },
+  "voiceTitle": {
+    "message": "AI-stemmen"
+  },
+  "voicePause": {
+    "message": "Zet een video die op AI lijkt op pauze"
+  },
+  "voiceInfo": {
+    "message": "$1 kanalen beluisterd, $2 verborgen"
+  },
+  "voiceForget": {
+    "message": "Vergeet deze resultaten"
+  },
+  "knownTitle": {
+    "message": "Lijst met bekende AI-foto’s en -teksten"
+  },
+  "knownText": {
+    "message": "Je kunt je lijst met anderen delen. In het bestand staan alleen codes, niet de foto’s of teksten. Voeg alleen bestanden toe van mensen die je vertrouwt: alles wat erin staat, wordt voor je verborgen."
+  },
+  "export": {
+    "message": "Opslaan als bestand"
+  },
+  "import": {
+    "message": "Bestand toevoegen"
+  },
+  "clearAll": {
+    "message": "Hele lijst wissen"
+  },
+  "clearSure": {
+    "message": "De hele lijst met bekende AI-foto’s en -teksten wissen? Dit kun je niet ongedaan maken."
+  },
+  "imported": {
+    "message": "$1 toegevoegd, $2 in totaal"
+  },
+  "notADatabase": {
+    "message": "Dit is geen lijst van Zeef."
+  },
+  "updatesTitle": {
+    "message": "Updates"
+  },
+  "updatesText": {
+    "message": "Websites veranderen vaak. Eén keer per dag haalt Zeef de nieuwste lijst met AI-kanalen op en leert waar berichten staan."
+  },
+  "useList": {
+    "message": "Gebruik de lijst met AI-kanalen"
+  },
+  "listCredit": {
+    "message": "De lijst is AiSList, bijgehouden door vrijwilligers (CC BY-NC 4.0)"
+  },
+  "autoRules": {
+    "message": "Leer vanzelf over veranderde websites"
+  },
+  "updateNow": {
+    "message": "Nu bijwerken"
+  },
+  "updating": {
+    "message": "Bezig met bijwerken…"
+  },
+  "updated": {
+    "message": "$1 kanalen, bijgewerkt op $2"
+  },
+  "neverUpdated": {
+    "message": "Nog niet opgehaald"
+  },
+  "updateFailed": {
+    "message": "Bijwerken lukte niet. Controleer je internetverbinding. Zeef probeert het ook zelf opnieuw."
+  },
+  "version": {
+    "message": "Zeef $1, websiteregels $2"
+  },
+  "clickToShow": {
+    "message": "klik om te tonen"
+  },
+  "whyLabel": {
+    "message": "Label “$1”"
+  },
+  "whyLeft": {
+    "message": "Tekst van een chatbot"
+  },
+  "whyAuthor": {
+    "message": "Geschreven door een AI-account"
+  },
+  "whyHashtag": {
+    "message": "Hashtag #$1"
+  },
+  "whyAnswer": {
+    "message": "AI-antwoord"
+  },
+  "whyChannel": {
+    "message": "AI-kanaal $1"
+  },
+  "whyVoice": {
+    "message": "AI-stem: $1"
+  },
+  "whyMine": {
+    "message": "Door jou verborgen: $1"
+  },
+  "whyAccount": {
+    "message": "Account door jou verborgen"
+  },
+  "whyText": {
+    "message": "AI-tekst die je hebt gemarkeerd"
+  },
+  "whyNearText": {
+    "message": "Bijna gelijk aan een AI-tekst die je hebt gemarkeerd"
+  },
+  "whyPicture": {
+    "message": "AI-foto"
+  },
+  "whyPictureEdited": {
+    "message": "Foto bewerkt met AI"
+  },
+  "whyPictureKnown": {
+    "message": "AI-foto die je hebt gemarkeerd"
+  },
+  "whyVideo": {
+    "message": "AI-video"
+  },
+  "close": {
+    "message": "Sluiten"
+  },
+  "allowAlways": {
+    "message": "Dit kanaal altijd tonen"
+  },
+  "noteChannel": {
+    "message": "Dit kanaal maakt vooral video’s met AI."
+  },
+  "noteVoiceChannel": {
+    "message": "Eerdere video’s van dit kanaal hadden een AI-stem."
+  },
+  "noteMine": {
+    "message": "Je hebt dit kanaal verborgen."
+  },
+  "noteLabel": {
+    "message": "YouTube zegt dat er AI is gebruikt in deze video."
+  },
+  "noteBroken": {
+    "message": "Zeef vindt hier geen berichten. $1 is misschien veranderd, dus je kunt nu AI-berichten zien."
+  },
+  "noteBrokenHelp": {
+    "message": "Help dit oplossen"
+  },
+  "noteVoice": {
+    "message": "Deze stem lijkt op AI. Zeef heeft niet altijd gelijk, dus jij beslist."
+  },
+  "keepWatching": {
+    "message": "Verder kijken"
+  },
+  "noteText": {
+    "message": "Deze tekst is mogelijk door AI geschreven."
+  },
+  "goBack": {
+    "message": "Ga terug"
+  },
+  "trustSite": {
+    "message": "Vertrouw deze site"
+  },
+  "voiceAI": {
+    "message": "De stem in deze video lijkt op AI."
+  },
+  "voiceHuman": {
+    "message": "De stem in deze video klinkt echt."
+  },
+  "voiceWait": {
+    "message": "Zeef wacht op spraak…"
+  },
+  "voiceBusy": {
+    "message": "Zeef luistert… $1 van $2"
+  },
+  "voiceTrusted": {
+    "message": "Tot nu toe echte stemmen op dit kanaal."
+  },
+  "voiceShort": {
+    "message": "Te weinig spraak om het te weten."
+  },
+  "voiceFailed": {
+    "message": "Luisteren is niet gelukt."
+  },
+  "menuChannel": {
+    "message": "Zeef: verberg dit kanaal"
+  },
+  "menuAccount": {
+    "message": "Zeef: verberg dit account"
+  },
+  "menuPicture": {
+    "message": "Zeef: is deze foto met AI gemaakt?"
+  },
+  "menuRemember": {
+    "message": "Zeef: deze foto is AI, verberg hem voortaan"
+  },
+  "picMade": {
+    "message": "Gemaakt met AI. Zeef vond: $1."
+  },
+  "picEdited": {
+    "message": "Bewerkt met AI. Zeef vond: $1."
+  },
+  "picKnown": {
+    "message": "Je hebt deze foto eerder als AI gemarkeerd."
+  },
+  "picMaker": {
+    "message": "Deze foto staat op $1, een website voor foto’s die met AI zijn gemaakt. De kans is dus groot dat dit AI is."
+  },
+  "picNone": {
+    "message": "Geen tekenen van AI gevonden. Dat bewijst niet dat de foto echt is, want veel sites halen die tekenen weg."
+  },
+  "picFailed": {
+    "message": "Zeef kon deze foto niet openen."
+  },
+  "picPlain": {
+    "message": "Deze foto is te effen om later te herkennen."
+  },
+  "picAdded": {
+    "message": "Klaar. Zeef herkent deze foto voortaan."
+  },
+  "picAlready": {
+    "message": "Zeef kende deze foto al."
+  },
+  "picSwitch": {
+    "message": "Zet “AI-kenmerken in foto’s” aan in de instellingen om hem te verbergen."
+  },
+  "markFile": {
+    "message": "informatie in het bestand"
+  },
+  "markHidden": {
+    "message": "een verborgen watermerk van $1"
+  },
+  "markStar": {
+    "message": "de AI-ster van Google in de hoek"
+  },
+  "pickTitle": {
+    "message": "Welk bericht?"
+  },
+  "pickText": {
+    "message": "Klik of tik op een bericht op de pagina. Verborgen berichten zijn nu even zichtbaar."
+  },
+  "cancel": {
+    "message": "Annuleren"
+  },
+  "doTitle": {
+    "message": "Wat wil je doen?"
+  },
+  "doCopies": {
+    "message": "Verberg dit bericht"
+  },
+  "doCopiesText": {
+    "message": "En kopieën ervan door anderen"
+  },
+  "doAccount": {
+    "message": "Verberg dit account"
+  },
+  "doAccountText": {
+    "message": "Je ziet er geen berichten meer van"
+  },
+  "doShow": {
+    "message": "Toon dit bericht"
+  },
+  "doShowText": {
+    "message": "Zeef verborg het: $1"
+  },
+  "doReport": {
+    "message": "Meld een fout"
+  },
+  "doReportText": {
+    "message": "Help de makers om Zeef te verbeteren"
+  },
+  "otherPost": {
+    "message": "Kies een ander bericht"
+  },
+  "busy": {
+    "message": "Een moment…"
+  },
+  "doneCopies": {
+    "message": "Klaar. Zeef verbergt dit bericht en kopieën ervan."
+  },
+  "doneAccount": {
+    "message": "Klaar. Zeef verbergt alles van dit account."
+  },
+  "failCopies": {
+    "message": "Zeef kan dit bericht niet herkennen: er staat te weinig tekst in. Verberg dan het account."
+  },
+  "failAccount": {
+    "message": "Zeef ziet niet wie dit heeft geplaatst."
+  },
+  "repTitle": {
+    "message": "Wat ging er mis?"
+  },
+  "repMissed": {
+    "message": "Dit is AI, maar ik zie het toch"
+  },
+  "repWrong": {
+    "message": "Dit is geen AI, maar het was verborgen"
+  },
+  "repLabels": {
+    "message": "Zie je hier het AI-label van de site? Vink alleen dat aan."
+  },
+  "repSee": {
+    "message": "Bekijk wat er in de melding staat"
+  },
+  "repPrivate": {
+    "message": "Namen, berichten, links en foto’s zitten er niet in. Er wordt niets verstuurd: je kopieert de melding zelf."
+  },
+  "repCopy": {
+    "message": "Kopieer de melding"
+  },
+  "repCopied": {
+    "message": "Gekopieerd. Je kunt de melding nu plakken."
+  },
+  "repCopyFail": {
+    "message": "Kopiëren is niet gelukt. Open de melding en kopieer hem zelf."
+  },
+  "repLarger": {
+    "message": "Meer selecteren"
+  },
+  "repSmaller": {
+    "message": "Minder selecteren"
+  },
+  "back": {
+    "message": "Terug"
+  },
+  "updateLate": {
+    "message": "De laatste keer bijwerken lukte niet. Zeef blijft het proberen."
+  },
+  "uiFailed": {
+    "message": "Zeef kan dit venster niet openen. Sluit het en probeer het opnieuw. Blijft het misgaan? Start dan je browser opnieuw op."
+  },
+  "menuSynthid": {
+    "message": "Zeef: controleer met Google SynthID (experiment)"
+  },
+  "labTitle": {
+    "message": "Experimenten"
+  },
+  "synthid": {
+    "message": "Foto’s controleren op het verborgen merk van Google"
+  },
+  "synthidText": {
+    "message": "Geeft een extra keuze als je met rechts op een foto klikt. Zeef helpt je dan de foto te controleren op de SynthID-website van Google."
+  },
+  "synTitle": {
+    "message": "Een foto controleren bij Google"
+  },
+  "synIntro": {
+    "message": "Foto’s die zijn gemaakt met AI van Google, OpenAI en enkele andere bevatten een verborgen merk: SynthID. Zeef kan het niet lezen, maar de website van Google wel. Dat gaat in drie stappen."
+  },
+  "synSave": {
+    "message": "Bewaar de foto"
+  },
+  "synSaveText": {
+    "message": "Hij komt in je map Downloads."
+  },
+  "synSaveButton": {
+    "message": "Foto bewaren"
+  },
+  "synFailed": {
+    "message": "Zeef kan deze foto niet laden. Ga terug, klik met rechts op de foto en kies “Afbeelding opslaan als”."
+  },
+  "synOpen": {
+    "message": "Geef hem aan Google"
+  },
+  "synOpenText": {
+    "message": "Log in op de website van Google en kies de foto die je net hebt bewaard. Google ontvangt de foto dan, dus gebruik dit niet voor privéfoto’s. Je kunt maar een beperkt aantal foto’s per dag controleren."
+  },
+  "synOpenButton": {
+    "message": "Website van Google openen"
+  },
+  "synResult": {
+    "message": "Wat zei Google?"
+  },
+  "synYes": {
+    "message": "Er zit een AI-merk in"
+  },
+  "synNo": {
+    "message": "Geen merk gevonden"
+  },
+  "synNoText": {
+    "message": "Dan is hij niet met AI van een van deze bedrijven gemaakt, of is het merk verdwenen. Het bewijst niet dat de foto echt is."
+  },
+  "synRemember": {
+    "message": "Onthoud deze foto als AI"
+  },
+  "pageGenerator": {
+    "message": "$1 is een website voor foto’s die met AI zijn gemaakt"
+  },
+  "synWebsite": {
+    "message": "Zeer waarschijnlijk met AI gemaakt"
+  },
+  "noteTitle": {
+    "message": "De titel zegt dat dit AI-content is."
+  },
+  "whyYoutube": {
+    "message": "YouTube zegt: gemaakt met AI"
+  },
+  "whyTitle": {
+    "message": "De titel zegt: AI"
+  },
+  "findTitles": {
+    "message": "AI in de titel op YouTube"
+  },
+  "findTitlesText": {
+    "message": "Verbergt video’s die het zelf zeggen, zoals “Top 10 AI songs”. Video’s over AI blijven staan."
+  },
+  "videosTitle": {
+    "message": "Video’s met het AI-label van YouTube"
+  },
+  "videosInfo": {
+    "message": "Zeef zag het label bij $1 video’s en verbergt die in lijsten."
+  }
+}

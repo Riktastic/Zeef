@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Zeef</title>
+<link rel="icon" href="/assets/icon48.png"><link rel="stylesheet" href="ui.css">
+<body class="settings">
+<main>
+  <!-- After installing: only this part and the choice of a look. -->
+  <section id="welcome" class="first">
+    <img src="/assets/icon128.png" alt="">
+    <h1 data-t="welcomeTitle"></h1>
+    <p data-t="welcomeText"></p>
+    <p class="soft" data-t="welcomePrivate"></p>
+  </section>
+  <h1 class="later" data-t="settings"></h1>
+
+  <section>
+    <h2 data-t="lookTitle"></h2>
+    <div class="looks" id="looks" role="radiogroup"></div>
+    <div id="demo" role="img">
+      <div><i></i><i></i><i></i><i></i></div>
+      <div class="ai"><i></i><i></i><i></i><i></i><span class="a"></span><span class="b"></span><span class="c">AI</span></div>
+      <div><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="first">
+    <p id="find"></p>
+    <div class="two"><button id="done" class="button main" data-t="welcomeDone"></button><button id="more" class="button" data-t="welcomeMore"></button></div>
+  </section>
+
+  <section class="later">
+    <h2 data-t="findTitle"></h2>
+    <div class="panel">
+      <label class="switch"><b data-t="findLabels"></b><span class="soft" data-t="findLabelsText"></span><input type="checkbox" data-key="labels"></label>
+      <label class="switch"><b data-t="findChannels"></b><span class="soft" data-t="findChannelsText"></span><input type="checkbox" data-key="channels"></label>
+      <label class="switch"><b data-t="findTitles"></b><span class="soft" data-t="findTitlesText"></span><input type="checkbox" data-key="titles"></label>
+      <label class="switch"><b data-t="findAnswers"></b><span class="soft" data-t="findAnswersText"></span><input type="checkbox" data-key="answers"></label>
+      <label class="switch"><b data-t="findHashtags"></b><span class="soft" data-t="findHashtagsText"></span><input type="checkbox" data-key="hashtags"></label>
+      <label class="switch" data-voice><b data-t="findVoice"></b><span class="soft" data-t="findVoiceText"></span><input type="checkbox" data-key="voice"></label>
+      <label class="switch"><b data-t="findPictures"></b><span class="soft" data-t="findPicturesText"></span><input type="checkbox" id="images"></label>
+      <label class="switch"><b data-t="findPages"></b><span class="soft" data-t="findPagesText"></span><input type="checkbox" id="everyPage"></label>
+    </div>
+  </section>
+
+  <!-- data-list: a list that somebody can change. The name is the setting it belongs to. -->
+  <section class="later">
+    <h2 data-t="mineTitle"></h2>
+    <div class="panel">
+      <p id="mineEmpty" class="soft group" data-t="mineEmpty"></p>
+      <div class="group" data-list="accounts"><h3 data-t="mineAccounts"></h3></div>
+      <div class="group" data-list="blocked" data-add="addChannel"><h3 data-t="mineChannels"></h3></div>
+      <div class="group" id="known"><h3 data-t="minePictures"></h3><p id="knownInfo" class="soft" role="status"></p><div id="thumbs"></div></div>
+    </div>
+  </section>
+
+  <details class="later">
+    <summary data-t="advanced"></summary>
+    <div class="panel">
+      <div class="group" data-list="allowed" data-add="addChannel"><h3 data-t="allowedTitle"></h3></div>
+      <div class="group" data-list="extraLabels" data-add="addLabel"><h3 data-t="labelsTitle"></h3><p class="soft" data-t="labelsText"></p></div>
+      <div class="group" data-list="extraHashtags" data-add="addHashtag"><h3 data-t="hashtagsTitle"></h3></div>
+      <div class="group" data-voice><h3 data-t="voiceTitle"></h3>
+        <label class="switch"><b data-t="voicePause"></b><input type="checkbox" data-key="voicePause"></label>
+        <p id="heardInfo" class="soft"></p><button id="forget" class="plain" data-t="voiceForget" hidden></button></div>
+      <div class="group"><h3 data-t="videosTitle"></h3><p id="videosInfo" class="soft"></p><button id="forgetVideos" class="plain" data-t="voiceForget" hidden></button></div>
+      <!-- Needs the right-click menu, so it is hidden on phones. -->
+      <div class="group computer"><h3 data-t="labTitle"></h3>
+        <label class="switch"><b data-t="synthid"></b><span class="soft" data-t="synthidText"></span><input type="checkbox" data-key="synthid"></label></div>
+      <div class="group"><h3 data-t="knownTitle"></h3><p class="soft" data-t="knownText"></p>
+        <div class="two"><button id="exportKnown" class="button" data-t="export"></button><button id="importKnown" class="button" data-t="import"></button><button id="clearKnown" class="plain" data-t="clearAll"></button></div>
+        <p id="fileInfo" class="soft" role="status"></p><input type="file" id="knownFile" accept=".json,application/json" hidden></div>
+      <div class="group"><h3 data-t="updatesTitle"></h3><p class="soft" data-t="updatesText"></p>
+        <label class="switch"><b data-t="useList"></b><input type="checkbox" data-key="community"></label>
+        <label class="switch"><b data-t="autoRules"></b><input type="checkbox" data-key="autoRules"></label>
+        <p id="listInfo" class="soft" role="status"></p><div class="two"><button id="refresh" class="button" data-t="updateNow"></button></div>
+        <p class="soft"><a href="https://github.com/Override92/AiSList" data-t="listCredit"></a></p><p id="version" class="soft"></p></div>
+    </div>
+  </details>
+</main>
+<script src="/config.js"></script>
+<script src="/shared/settings.js"></script>
+<script src="/shared/words.js"></script>
+<script src="/shared/channels.js"></script>
+<script src="/shared/sites.js"></script>
+<script src="/shared/rules.js"></script>
+<script src="/shared/prints.js"></script>
+<script src="/voice/score.js"></script>
+<script src="options.js"></script><script src="ui.js"></script>
+</body>
+</html>

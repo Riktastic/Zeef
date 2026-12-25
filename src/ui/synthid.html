@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Zeef</title>
+<link rel="icon" href="/assets/icon48.png"><link rel="stylesheet" href="/ui/ui.css">
+<!-- Experimental: guides somebody through a check on Google's own SynthID website. -->
+<body class="settings guide">
+<main>
+  <section><h1 data-t="synTitle"></h1><p data-t="synIntro"></p><img id="picture" alt="" hidden></section>
+
+  <!-- Only for pictures from a website for AI pictures: then there is no need to ask. -->
+  <section id="known" class="panel" hidden>
+    <h2 data-t="synWebsite"></h2>
+    <p id="explain"></p>
+    <button id="remember" class="button" data-t="synRemember"></button>
+    <p id="remembered" role="status"></p>
+  </section>
+
+  <section>
+    <ol class="panel steps">
+      <li><b data-t="synSave"></b><p id="saveText" data-t="synSaveText"></p><button id="save" class="button" data-t="synSaveButton" disabled></button></li>
+      <li><b data-t="synOpen"></b><p data-t="synOpenText"></p><a id="google" class="button" href="https://synthid.com/" target="_blank" rel="noreferrer" data-t="synOpenButton"></a></li>
+      <li><b data-t="synResult"></b><div class="two"><button id="yes" class="button" data-t="synYes"></button><button id="no" class="button" data-t="synNo"></button></div><p id="result" role="status"></p></li>
+    </ol>
+  </section>
+</main>
+<script src="/config.js"></script>
+<script src="/shared/settings.js"></script>
+<script src="/shared/generators.js"></script>
+<script src="/ui/synthid.js"></script>
+<script src="/ui/ui.js"></script>
+</body>
+</html>

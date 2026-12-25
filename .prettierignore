@@ -1,0 +1,8 @@
+dist/
+release/
+src/vendor/
+src/voice/model/
+rules.json
+*.md
+*.html
+*.yml

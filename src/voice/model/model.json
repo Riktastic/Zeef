@@ -1,0 +1,14 @@
+{
+  "parts": [
+    "model.1.bin",
+    "model.2.bin",
+    "model.3.bin"
+  ],
+  "sampleRate": 16000,
+  "samples": 64000,
+  "minSpeech": 0.5,
+  "limits": {
+    "ai": 2.51,
+    "human": -0.9
+  }
+}

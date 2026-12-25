@@ -1,0 +1,35 @@
+// Reading saved settings, also when they are damaged.
+const test = require('node:test');
+const eq = require('node:assert').strictEqual;
+const same = require('node:assert').deepStrictEqual;
+require('../../src/shared/settings.js');
+const Z = globalThis.Zeef;
+
+test('damaged settings get their standard value back, good ones stay', () => {
+  const c = Z.clean({
+    enabled: 'yes',
+    mode: 'purple',
+    voice: 1,
+    blocked: ['@a', 5, null],
+    accounts: { a: 1 },
+    heard: { '@a': { ai: ['v', 3] }, '@b': 'x' },
+    knownThumbs: [],
+    sitesOff: null
+  });
+  same(
+    [c.enabled, c.mode, c.voice, c.blocked, c.accounts, c.heard, c.knownThumbs, c.sitesOff],
+    [true, 'bar', null, ['@a'], [], { '@a': { ai: ['v'], human: [] } }, {}, []]
+  );
+  const good = {
+    ...Z.DEFAULTS,
+    enabled: false,
+    mode: 'icon',
+    voice: false,
+    blocked: ['@a'],
+    heard: { '@a': { ai: [], human: ['v'] } },
+    knownImages: ['x'],
+    knownThumbs: { x: 'y' }
+  };
+  same(Z.clean(good), good);
+  eq(Z.clean(undefined).mode, 'bar');
+});

@@ -1,0 +1,30 @@
+// Links and names of channels and accounts.
+const test = require('node:test');
+const eq = require('node:assert').strictEqual;
+require('../../src/shared/channels.js');
+const Z = globalThis.Zeef;
+const ID = 'UC' + 'a1_-'.repeat(5) + 'Zz'; // looks like a real channel id
+
+test('channel keys', () => {
+  eq(Z.channelKey('@SomeName'), '@somename');
+  eq(Z.channelKey('/@SomeName/videos'), '@somename');
+  eq(Z.channelKey('https://www.youtube.com/@Some.Name?x=1'), '@some.name');
+  eq(Z.channelKey('/@%C3%89t%C3%A9'), '@été');
+  eq(Z.channelKey(`/channel/${ID}/about`), ID);
+  eq(Z.channelKey(ID), ID);
+  for (const s of ['', '/watch?v=1', 'hello', 'mail@example.com']) eq(Z.channelKey(s), '');
+});
+
+test('list parsing', () => eq([...Z.parseList(`# c\n! c\n@A\r\n@a\n${ID}\nhttps://youtube.com/@B\njunk`)].join(), `@a,${ID},@b`));
+
+test('accounts', () => {
+  const k = Z.accountKey;
+  eq(k('x', '/JanJansen'), 'x:/janjansen');
+  eq(k('x', '/JanJansen/status/12'), 'x:/janjansen');
+  eq(k('linkedin', 'https://nl.linkedin.com/in/Jan-Jansen-1?x=1'), 'linkedin:/in/jan-jansen-1');
+  eq(k('facebook', 'https://www.facebook.com/profile.php?id=12&x=1'), 'facebook:/12');
+  eq(k('facebook', '/groups/5/'), '');
+  eq(k('linkedin', '/in/'), '');
+  eq(k('reddit', '/user/Bot9/'), 'reddit:/user/bot9');
+  eq(k('x', '/'), '');
+});

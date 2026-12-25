@@ -1,0 +1,179 @@
+# Zeef
+
+**Hides AI-made videos, posts and answers while you browse.** For Microsoft Edge (and Chrome), Firefox, and Firefox on Android.
+
+AI-made content can contain false information that looks real. Zeef (Dutch for *sieve*) takes it out of your feeds, so more of what you read and hear comes from people. It isn't against AI tools: it leaves them alone and only filters what they publish as information.
+
+Everything is checked on your own device. There is no account, no server and no tracking.
+
+[Install](#install) | [Use](#use) | [What it can't do](#what-it-cant-do) | [If something goes wrong](#if-something-goes-wrong) | [How it works](#how-it-works) | [Libraries and sources](#libraries-and-sources) | [For developers](#for-developers)
+
+## What it does
+
+| Where | What Zeef hides or tells you |
+|---|---|
+| YouTube | Channels on a community list of AI channels, channels you choose, and YouTube's own AI video summaries |
+| YouTube, search results and recommendations | Videos whose title says they are AI, and videos where you saw YouTube's AI label before |
+| YouTube, the open video | A message when YouTube labels it as AI, or when its own title says so |
+| YouTube, while you watch | Listens to a few seconds and pauses the video if the voice sounds like AI |
+| Facebook, Instagram, Threads, TikTok, X, Reddit, LinkedIn, Pinterest | Posts the site labels as AI, posts by Grok, and posts with hashtags such as #aiart |
+| The same social sites | Every post from an account you choose to hide, and posts with chatbot text left in them |
+| Google Search | AI answers above the results |
+| Your own database | Copies of pictures and texts you marked as AI, also when a picture was resized or a few words were changed. You can export and import it |
+| Any website, when you ask | Whether the **text** shows signs of AI |
+| Social feeds, if you switch it on | Pictures with an AI mark, and videos with Google's AI star in the corner |
+| Any image, when you ask | Whether the file or its pixels carry an AI mark, including Content Credentials (C2PA) |
+| Any image, as an experiment | Helps you check Google's hidden SynthID mark on Google's own website |
+
+You choose what happens to an AI post:
+
+| Choice | What you see |
+|---|---|
+| **Fold up** (standard) | A thin bar with the reason. Click it to see the post |
+| **Blur** | The post keeps its size but can't be read. Click it to see it |
+| **Only mark** | Everything stays readable, with a small "AI" mark at the top right |
+| **Remove** | The post is gone |
+
+![Zeef's popup: a sieve with the number of AI items it caught](docs/img/popup.png)
+
+Zeef speaks English and Dutch, and follows the language of your browser.
+
+## Install
+
+Zeef isn't in the stores yet. Download the file for your browser from the *Releases* page.
+
+**Edge or Chrome**
+1. Unzip `zeef-edge-<version>.zip` in a folder you will keep.
+2. Open `edge://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the folder.
+
+**Firefox on a computer**
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on** and choose `zeef-firefox-<version>.zip`.
+
+Firefox removes temporary add-ons when it closes. To keep Zeef, and to use it on Android, it must be signed by Mozilla first. See [Publishing](docs/publishing.md).
+
+Zeef needs Firefox 149 or newer, or Edge/Chrome 116 or newer.
+
+## Use
+
+Zeef works as soon as it is installed. Its button opens a small window:
+
+- Click the **sieve** to switch Zeef on or off.
+- **Hide or report a post**: pick a post on the page, then hide it (and its copies), hide the whole account, or show it again.
+- **Is this text written by AI?** checks the page you're on.
+
+**Settings** has the four looks, what Zeef looks for, and everything you hid yourself with a button to show it again. Changes are saved at once. On a computer you can also right-click a channel, an account or a picture.
+
+On phones, listening for AI voices starts switched off, because it uses more battery and about 500 MB of memory while it works.
+
+## When something is wrong
+
+- **A mistake?** Click Zeef's button and choose **Hide or report a post**. Pick the post, choose **Report a mistake**, check what will be copied, and paste it in a [new issue](../../issues/new/choose). Names, messages, links and pictures are left out.
+- **A site changed?** If Zeef finds no posts on a page that should have them, it tells you.
+- **Repairs arrive by themselves.** Zeef checks once a day for new site rules, so most repairs don't need a new version.
+
+## What it can't do
+
+Please read this before you trust it.
+
+- **It misses things.** Unlabelled AI posts and pictures stay visible.
+- **AI voices: careful, not complete.** In our tests it recognised a little over half (56%) of the short samples from voice generators it learned from, and fewer from generators it didn't know. It flagged none of 60 recorded business calls. Popular paid services such as ElevenLabs were not tested. [All numbers](docs/voice.md).
+- **Pictures: only marked ones.** Most AI pictures carry no mark that survives sharing. Zeef can't read Google's invisible SynthID mark itself. An experiment under *For advanced users* guides you through a check at Google. [Details](docs/images.md).
+- **Text: evidence only.** Zeef never judges writing style, because such detectors accuse many real writers. "No signs found" doesn't mean a person wrote it.
+- **A site built with AI is fine.** Zeef looks at the content and not at how the page was designed.
+- **AI doesn't mean false, and human doesn't mean true.** Zeef only tells you where something came from.
+- **Sites change.** When one changes its layout, that part can stop working until the site rules are updated.
+
+## If something goes wrong
+
+Zeef follows one rule: **when in doubt, show the post.** A fault may never hide something by accident, and "I couldn't check this" is never shown as "no signs of AI".
+
+| What you see | What to do |
+|---|---|
+| Zeef's button is missing | Click the puzzle piece in your browser and then the pin (Edge) or eye next to Zeef |
+| Nothing is hidden on a website | Open Zeef's button: is the sieve on, and is Zeef on for this website? Reload the page |
+| "Zeef can't find any posts" | The website changed. Use **Report a mistake**. Everything stays visible until it's repaired |
+| "The last update didn't work" | Check your internet connection. Zeef keeps the old list and tries again every half hour |
+| "That didn't save" | Your disk may be full. Free some space and try again |
+| "Listening didn't work" | Reload the page. The voice check needs about 500 MB of free memory |
+| "Zeef couldn't open this picture" | The website doesn't let Zeef download it, or it's too large |
+| Zeef pauses videos too often | Settings, *For advanced users*, *Pause a video that sounds like AI* |
+
+[How Zeef handles failures](docs/failures.md) describes every case, for developers.
+
+## How it works
+
+```mermaid
+flowchart LR
+  subgraph page [In the web page]
+    content[page/content.js: finds and hides posts]
+    listen[voice/listen.js: takes sound samples]
+    feed[marks/feed.js: looks at pictures]
+  end
+  subgraph ext [In the extension]
+    background[background/: lists and settings]
+    voice[voice/worker.js: AI voice model]
+    marks[marks/worker.js: marks in pictures]
+  end
+  store[(Storage on your device)]
+  github[GitHub: channel list and site rules]
+  content <--> background
+  listen --> background --> voice
+  feed --> background --> marks
+  background <--> store
+  github -- once a day --> background
+```
+
+The only regular downloads are two text files from GitHub. Nothing about you or the pages you visit is sent. [How it works](docs/how-it-works.md) follows one post from page to verdict.
+
+## Libraries and sources
+
+**Included in Zeef**
+
+| What | Used for | Version | Licence |
+|---|---|---|---|
+| [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), Microsoft | Runs the voice models in your browser | 1.31.1 | MIT |
+| [Silero VAD](https://github.com/snakers4/silero-vad), Silero Team | Hears whether somebody is speaking | 6.3 | MIT |
+| [XLS-R 300M](https://huggingface.co/facebook/wav2vec2-xls-r-300m), Meta AI | First five layers: turns speech into numbers for our own classifier | | Apache 2.0 |
+| [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), Braille Institute | The letters in the popup and settings | | SIL OFL 1.1 |
+
+**Downloaded by your browser**
+
+| What | Used for | Licence |
+|---|---|---|
+| [AiSList](https://github.com/Override92/AiSList), Override92 and contributors | List of AI channels on YouTube | CC BY-NC 4.0: not for commercial use |
+
+**Methods and research we built on**
+
+- [invisible-watermark](https://github.com/ShieldMnt/invisible-watermark): how the hidden watermark of Stable Diffusion is made. Zeef reads it with its own code.
+- [Detecting Audio Deepfakes on the Edge](https://arxiv.org/abs/2606.30780) (Pascu, Oneata, Cucu and Müller, 2026): a few layers of a speech model with a simple classifier.
+- [XLS-R](https://arxiv.org/abs/2111.09296) (Babu and others, 2021): the speech model itself.
+
+Everything else is written for Zeef and uses no framework. The recordings used for training, the tools for testing and all remarks about licences are in [THIRD_PARTY.md](THIRD_PARTY.md). The full licence texts are in [`licenses/`](licenses) and travel with every download.
+
+## For developers
+
+You need [Node.js](https://nodejs.org) 22.2 or newer. The extension itself has no dependencies; `npm install` only fetches the tools that check the code.
+
+```bash
+npm run build           # writes dist/edge and dist/firefox
+npm test                # quick tests
+npm run package         # makes the files for the stores, in release/
+```
+
+| Guide | About |
+|---|---|
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Where things are, repairing a site, adding a language, all tests |
+| [How it works](docs/how-it-works.md) | The route of a post, messages, saved data, design choices |
+| [Failures](docs/failures.md) | What can go wrong and what Zeef does then |
+| [Voices](docs/voice.md) | The voice check and its measurements |
+| [Pictures and texts](docs/images.md) | Marks, fingerprints and their measurements |
+| [Publishing](docs/publishing.md) | GitHub, Firefox and Edge stores |
+| [Store texts](store/listing.md) | Descriptions, permission answers and screenshots for the stores |
+| [Security](SECURITY.md) | Reporting a leak, and what protects users |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
+
+## Licence
+
+Zeef's own code has the [MIT licence](LICENSE). The channel list may not be used commercially, so a commercial version of Zeef needs another list. [Privacy](PRIVACY.md) explains what stays on your device.

@@ -1,0 +1,43 @@
+# Changes
+
+## 0.12.0
+- Only well-known projects from now on. The offline pattern detector from 0.10.0 is gone: it was a few days old and hardly known. The check on Google's own website stays.
+
+## 0.11.0
+- YouTube search results and recommendations: hides videos whose title says they are AI, and videos where YouTube showed its AI label when you opened them.
+- Recommendations beside a video: finds hidden channels again. YouTube no longer links to the channel there.
+- Shorts in lists are checked too.
+
+## 0.10.1
+- Websites for AI pictures, such as Civitai and Midjourney, are recognised by the address of the page. The popup, both picture checks and the check of every page now say so.
+- A message on YouTube when the title of a video calls its own content AI, such as "Top 10 AI songs".
+- Finds YouTube's own AI label in its new places: in the player, and on top of Shorts.
+
+## 0.10.0
+- Experiment: looks for the invisible patterns of Google's and OpenAI's picture AI, such as SynthID, on your own computer. It also helps with the official check at Google.
+- An edition without the voice check: about 2 MB in place of 91 MB.
+- The source is sorted into folders by task, with one list of what loads where.
+- Stricter tests, checks of the code style, and pictures for the tests that everybody may use.
+- Texts and pictures for the stores.
+
+## 0.9.1
+- No internet: Zeef tries again every half hour, and the settings say when an update failed.
+- A damaged setting no longer stops Zeef. It gets its standard value back.
+- Downloads that never finish are given up, so they don't hold up other checks.
+- A picture that can't be opened is no longer reported as "no signs of AI".
+- One strange post no longer stops the check of a page.
+- Clear messages when saving fails or a window can't open.
+- Licence texts of all libraries are included. New guides: how it works, and failures.
+
+## 0.9.0
+- New popup: one large sieve switches Zeef on or off and shows how many AI items it caught.
+- New settings in plain words, which save themselves, and a short welcome page.
+- Two new looks: blur, and a small "AI" mark.
+- "Hide or report a post" replaces "Zeef got this wrong", with one button for each choice. "Show this post" also takes its account or channel off your list.
+- Dutch next to English.
+
+## 0.8.0
+- Recognises near-copies of texts you marked as AI.
+
+## 0.7.0
+- Your own database of known AI pictures and texts, with export and import.

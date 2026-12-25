@@ -1,0 +1,9 @@
+# Checks the Python files (tests and voice tools): ruff check . && ruff format .
+line-length = 150
+[lint]
+select = ["E4", "E7", "E9", "F", "I"]
+ignore = ["E731", "E741"]        # short lambdas are fine in tests
+[lint.per-file-ignores]
+"tools/voice/*" = ["E402", "F403", "F405"]   # small scripts that build on each other
+[format]
+quote-style = "preserve"

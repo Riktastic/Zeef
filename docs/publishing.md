@@ -1,0 +1,53 @@
+# Publishing
+
+## Which edition?
+
+`npm run package` makes four files in `release/`:
+
+| Edition | Size | Ready for a store? |
+|---|---|---|
+| **without-voice** | 0.2 MB | Yes, after the checklist below |
+| complete | 89 MB | Not yet. Part of the voice model has no clear licence, see [THIRD_PARTY.md](../THIRD_PARTY.md) |
+
+Start with the edition without voices. You can add the voice check in a later version: settings stay as they are.
+
+The list of AI channels (AiSList) is for non-commercial use only. Zeef must stay free, without paid extras or adverts, or use another list.
+
+## On GitHub
+
+1. Push to `main`. GitHub runs the tests.
+2. `package.json` has your project under `zeef.github`. Installed copies download `rules.json` from there, so **that only works when the repository is public**.
+3. Protect `main` (*Settings*, *Rules*): that file reaches every user.
+4. To release: describe the version in `CHANGELOG.md`, raise `version` in `package.json`, and push a tag such as `v0.10.0`. GitHub makes a release with the four files.
+
+## Checklist before every release
+
+The automatic tests use small copies of each site. They can't notice that a site changed, so check by hand, signed in:
+
+- [ ] YouTube, on a computer and a phone: a listed channel is hidden on the home page and in search
+- [ ] Facebook, Instagram, Threads, TikTok, X, Reddit, LinkedIn, Pinterest: a post labelled as AI is hidden, its neighbours aren't
+- [ ] Google: an AI answer is hidden, and all normal results are visible
+- [ ] A real Gemini picture is recognised by its star, with a right-click and in a feed
+- [ ] The popup and settings on an Android phone
+- [ ] Only the complete edition: an AI voice pauses the video, a real voice doesn't, and the sound is never interrupted
+
+## Edge
+
+1. Register at <https://partner.microsoft.com/dashboard/microsoftedge>.
+2. Upload `zeef-edge-<version>-without-voice.zip`.
+3. Copy the texts, permission answers and pictures from [`store/`](../store/listing.md).
+
+## Firefox, including Android
+
+Firefox only keeps add-ons that Mozilla signed.
+
+1. Sign in at <https://addons.mozilla.org/developers/> and submit `zeef-firefox-<version>-without-voice.zip`.
+2. Choose **On this site** to list it publicly. That's also the way to Android.
+3. Tick **Firefox for Android** only after you tested on a real phone.
+4. Mozilla asks whether the code was changed by a tool. Answer **no**: the files are copied as they are. ONNX Runtime, in the complete edition only, is an unchanged file from its makers.
+
+`npm run lint:firefox` runs Mozilla's own check first. It should report 0 errors.
+
+## Chrome
+
+The Edge file also works in Chrome. The same texts can be used at <https://chrome.google.com/webstore/devconsole>.

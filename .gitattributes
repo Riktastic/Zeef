@@ -1,0 +1,6 @@
+# The same line endings on every computer; otherwise rules.json seems changed on Windows.
+* text=auto eol=lf
+*.bin binary
+*.onnx binary
+*.wasm binary
+src/vendor/** linguist-vendored

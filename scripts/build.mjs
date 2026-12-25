@@ -1,0 +1,96 @@
+// Builds the extension: "npm run build" writes dist/edge and dist/firefox.
+//
+//   --without-voice   leaves out the voice check and its large model (see docs/publishing.md)
+//
+// The two browsers need slightly different manifests. All other files are the same, and nothing is minified.
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { BACKGROUND_EDGE, BACKGROUND_FIREFOX, EVERY_PAGE, PAGE, VOICE_ONLY } from './files.mjs';
+import '../src/shared/settings.js';
+import '../src/shared/words.js';
+import '../src/shared/sites.js';
+import '../src/shared/rules.js';
+
+process.chdir(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
+const voice = !process.argv.includes('--without-voice');
+const { version, zeef } = JSON.parse(readFileSync('package.json', 'utf8'));
+const Z = globalThis.Zeef;
+const json = data => JSON.stringify(data, null, 2) + '\n';
+
+/* ---------- site rules ---------- */
+
+// The rules that installed copies download. Commit this file: pushing it to GitHub is how a repair reaches everyone.
+writeFileSync('rules.json', json(Z.checkRules(JSON.parse(JSON.stringify(Z.bundledRules())))));
+
+// "github" in package.json is "owner/project". Without it Zeef works, but the rules don't update themselves.
+if (zeef.github && !/^[\w.-]+\/[\w.-]+$/.test(zeef.github)) throw new Error('package.json: write zeef.github as "owner/project"');
+const rulesUrl = zeef.github ? `https://raw.githubusercontent.com/${zeef.github}/${zeef.branch}/rules.json` : '';
+
+/* ---------- manifests ---------- */
+
+// Which addresses Zeef may read follows from the site list, so there is one place to edit.
+const matches = Z.SITES.flatMap(s => s.hosts.map(h => `*://${s.sub ?? '*'}.${h}/*`));
+const pageFiles = PAGE.filter(f => voice || !VOICE_ONLY.includes(f));
+
+const base = {
+  manifest_version: 3,
+  name: '__MSG_extName__',
+  short_name: 'Zeef',
+  description: '__MSG_extDescription__',
+  version,
+  default_locale: 'en',
+  icons: Object.fromEntries([16, 32, 48, 128].map(size => [size, `assets/icon${size}.png`])),
+  // What each permission is for: see PRIVACY.md.
+  permissions: ['storage', 'unlimitedStorage', 'alarms', 'contextMenus', 'activeTab', 'scripting'],
+  host_permissions: ['https://raw.githubusercontent.com/Override92/*', ...(rulesUrl ? [`https://raw.githubusercontent.com/${zeef.github}/*`] : [])],
+  optional_host_permissions: ['*://*/*'], // asked on first use of the picture check
+  action: { default_popup: 'ui/popup.html', default_title: 'Zeef' },
+  options_ui: { page: 'ui/options.html', open_in_tab: true },
+  content_scripts: [{ matches, js: pageFiles, css: ['page/content.css'], run_at: 'document_start' }],
+  // The voice model is WebAssembly, which the browser only runs with this permission.
+  content_security_policy: { extension_pages: `script-src 'self'${voice ? " 'wasm-unsafe-eval'" : ''}; object-src 'self'` }
+};
+
+const targets = {
+  edge: {
+    ...base,
+    permissions: [...base.permissions, 'offscreen'],
+    minimum_chrome_version: '116',
+    background: { service_worker: 'background/edge.js' }
+  },
+  firefox: {
+    ...base,
+    background: { scripts: BACKGROUND_FIREFOX },
+    browser_specific_settings: {
+      gecko: { id: 'zeef@rik.blue', strict_min_version: '149.0', data_collection_permissions: { required: ['none'] } },
+      gecko_android: { strict_min_version: '149.0' }
+    }
+  }
+};
+
+/* ---------- writing ---------- */
+
+for (const [name, manifest] of Object.entries(targets)) {
+  const out = `dist/${name}`;
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  cpSync('src', out, { recursive: true });
+  if (!voice) for (const file of VOICE_ONLY) rmSync(`${out}/${file}`, { recursive: true });
+
+  // The licences of the libraries ask that their texts travel with every copy.
+  for (const file of ['LICENSE', 'THIRD_PARTY.md', 'licenses']) cpSync(file, `${out}/${file}`, { recursive: true });
+
+  const config = { RULES_URL: rulesUrl, HAS_VOICE: voice, EVERY_PAGE };
+  writeFileSync(
+    `${out}/config.js`,
+    `/* Made by scripts/build.mjs. */\nglobalThis.Zeef = Object.assign(globalThis.Zeef || {}, ${JSON.stringify(config, null, 2)});\n`
+  );
+  if (name === 'edge')
+    writeFileSync(
+      `${out}/background/edge.js`,
+      `/* Made by scripts/build.mjs. */\nimportScripts(${BACKGROUND_EDGE.map(f => `'/${f}'`).join(', ')});\n`
+    );
+  writeFileSync(`${out}/manifest.json`, json(manifest));
+  console.log(`${out} is ready${voice ? '' : ' (without the voice check)'}`);
+}
