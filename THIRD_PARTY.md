@@ -17,14 +17,11 @@ The full licence texts are in [`licenses/`](licenses). `scripts/build.mjs` copie
 The hidden watermark is read with our own code, following the method of
 [invisible-watermark](https://github.com/ShieldMnt/invisible-watermark) (MIT). The star is our own drawing; no logo files are included.
 
-### Voice model: still to settle
+### Voice model
 
-The idea of using the first layers of XLS-R with a simple classifier comes from
-[*Detecting Audio Deepfakes on the Edge*](https://arxiv.org/abs/2606.30780) (Pascu, Oneata, Cucu, Müller, 2026).
-Our copy of the layers was taken from the ONNX file in the
-[authors' plugin](https://github.com/OctavianPascu97/Audio-Deepfakes-Browser-Plugin), which contains Meta's unchanged weights according to
-the paper. That repository has no licence of its own, so **before a store release, ask the authors or export the layers again from Meta's
-original**, or publish the edition without the voice check. Their code and their classifier are not used.
+The layers come from [Meta's original XLS-R 300M](https://huggingface.co/facebook/wav2vec2-xls-r-300m), revision `1a640f3`, Apache 2.0. `tools/voice/from_meta.py` takes the first five, reduces them to 8 bits and adds our own classifier.
+
+The idea of using the first layers with a simple classifier comes from [*Detecting Audio Deepfakes on the Edge*](https://arxiv.org/abs/2606.30780) (Pascu, Oneata, Cucu, Müller, 2026). Nothing of that project is included.
 
 ## Training the voice check
 

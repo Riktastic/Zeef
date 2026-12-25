@@ -36,6 +36,10 @@ Known generators average about 56%, weighted by the number of samples.
 
 **What this means:** the check is built to leave real people alone, and it pays for that by missing many AI voices, above all from generators it never heard. Not tested: ElevenLabs and other paid services, singing, voices changed by effects, and real YouTube videos. The test set is small, so treat every number as rough.
 
+## Where the model comes from
+
+`tools/voice/from_meta.py` builds it from Meta's original layers and our classifier. The measurements above were made with an earlier 8-bit version of the same layers. On 23 pieces of sound, speech scores differed by at most 0.24 from that version, where the limit for AI is 2.51. So the numbers still hold roughly.
+
 ## Making it better
 
 The scripts are in `tools/voice`. More kinds of real recordings and more voice generators help most. If you have clips you may share, open an issue.

@@ -1,5 +1,8 @@
 # Changes
 
+## 0.12.1
+- The voice model is built again from Meta's original. Zeef no longer uses a file from a small project without a clear licence.
+
 ## 0.12.0
 - Only well-known projects from now on. The offline pattern detector from 0.10.0 is gone: it was a few days old and hardly known. The check on Google's own website stays.
 

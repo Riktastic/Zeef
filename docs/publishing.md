@@ -4,12 +4,12 @@
 
 `npm run package` makes four files in `release/`:
 
-| Edition | Size | Ready for a store? |
+| Edition | Size | For |
 |---|---|---|
-| **without-voice** | 0.2 MB | Yes, after the checklist below |
-| complete | 89 MB | Not yet. Part of the voice model has no clear licence, see [THIRD_PARTY.md](../THIRD_PARTY.md) |
+| **without-voice** | 0.2 MB | The stores. A small download, and quicker to review |
+| complete | 89 MB | People who also want the check for AI voices |
 
-Start with the edition without voices. You can add the voice check in a later version: settings stay as they are.
+Both may be shared: all parts have a clear licence, see [THIRD_PARTY.md](../THIRD_PARTY.md). Starting a store with the small edition is easier. You can add the voice check in a later version: settings stay as they are.
 
 The list of AI channels (AiSList) is for non-commercial use only. Zeef must stay free, without paid extras or adverts, or use another list.
 
