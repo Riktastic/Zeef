@@ -393,6 +393,9 @@ button {
     flex-direction: column;
   }
 }
+[data-page] {
+  min-width: 0; /* a long word or choice may not make the page wider than a phone */
+}
 [data-page] > h2 ~ * {
   margin-top: 12px;
 }
@@ -683,7 +686,7 @@ body:not(.welcome) .first {
   gap: 8px;
   padding: 10px 0 14px;
 }
-.add input {
+.add :is(input, select) {
   flex: 1 1 220px;
   min-height: 44px;
   padding: 8px 14px;
@@ -691,7 +694,7 @@ body:not(.welcome) .first {
   border-radius: 22px;
   background: var(--page);
 }
-.add input:focus {
+.add :is(input, select):focus {
   outline: 0;
   border-color: var(--rim);
 }
@@ -711,6 +714,28 @@ body:not(.welcome) .first {
 }
 .group:not([hidden]) ~ .group {
   border-top: 1px solid var(--line);
+}
+/* The database: a picture, what it is, and a button. */
+.rows li > div {
+  flex: 1;
+  min-width: 0;
+}
+.rows li .soft {
+  display: block;
+  font-size: 15px;
+}
+.rows img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.add select {
+  flex: 1 1 160px;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
 }
 #thumbs {
   display: flex;

@@ -2,7 +2,7 @@
 
 import json
 
-from common import TEXT, chromium, extension, finish, ok, shot
+from common import TEXT, chromium, extension, finish, ok, presser, shot
 
 bundled = json.load(open('rules.json'))
 remote = {'body': '{}'}
@@ -60,17 +60,7 @@ with chromium(extension(own_rules), serve) as (c, sw):
     pg.wait_for_timeout(300)
     shot(pg, 'report2')
     ok('picking a post does not follow links', pg.url == url)
-    cdp = c.new_cdp_session(pg)
-    cdp.send('DOM.enable')
-    cdp.send('Accessibility.enable')
-
-    def press(name, role='button'):
-        for n in cdp.send('Accessibility.getFullAXTree')['nodes']:
-            if n.get('name', {}).get('value') and n['name']['value'].startswith(name) and n.get('backendDOMNodeId') and n['role']['value'] == role:
-                q = cdp.send('DOM.getBoxModel', {'backendNodeId': n['backendDOMNodeId']})['model']['content']
-                pg.mouse.click((q[0] + q[4]) / 2, (q[1] + q[5]) / 2)
-                pg.wait_for_timeout(150)
-                return True
+    press = presser(c, pg)
 
     press(TEXT['doReport'])
     press(TEXT['repCopy'])

@@ -56,9 +56,12 @@ const handlers = {
     return job;
   },
   /** Remembers a post: its text, and its pictures when Zeef is allowed to download them. */
-  async remember({ text, urls }) {
+  async remember({ text, words, urls }) {
     const { knownTexts } = await Z.read('knownTexts');
-    if (text && Z.findText(text, Z.packTexts(knownTexts)) !== 'same') await api.storage.local.set({ knownTexts: [...knownTexts, text] });
+    if (text && Z.findText(text, Z.packTexts(knownTexts)) !== 'same') {
+      await api.storage.local.set({ knownTexts: [...knownTexts, text] });
+      if (words) await saveName(text, words);
+    }
     let pictures = 0;
     for (const url of urls.slice(0, 10)) {
       if (!(await api.permissions.contains({ origins: [new URL(url).origin + '/*'] }))) continue;
@@ -67,15 +70,17 @@ const handlers = {
     return { text: !!text, pictures };
   },
   /** A video that YouTube labels as AI. The newest few thousand are enough. */
-  async aiVideo({ id }) {
+  async aiVideo({ id, title }) {
     const { aiVideos } = await Z.read('aiVideos');
     if (!/^[\w-]{11}$/.test(id) || aiVideos.includes(id)) return false;
     await api.storage.local.set({ aiVideos: [...aiVideos, id].slice(-3000) });
+    if (title) await saveName(`video:${id}`, title);
     return true;
   },
   async notAiVideo({ id }) {
     const { aiVideos } = await Z.read('aiVideos');
     await api.storage.local.set({ aiVideos: aiVideos.filter(v => v !== id) });
+    await forgetName(`video:${id}`);
     return true;
   },
   async unaccount({ key }) {
@@ -92,8 +97,8 @@ const handlers = {
   },
   /** One picture, from the SynthID page. Returns what rememberImage says. */
   rememberPicture: ({ url }) => rememberImage(url),
-  block: ({ key }) => put(key, 'blocked'),
-  allow: ({ key }) => put(key, 'allowed'),
+  block: ({ key, name }) => put(key, 'blocked', name),
+  allow: ({ key, name }) => put(key, 'allowed', name),
   refresh,
   refreshRules,
   /** Nothing found on a page that should have posts: a mark on the button, also after the message is closed. */

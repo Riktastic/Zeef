@@ -18,6 +18,7 @@
     <a href="#find" data-t="navFind"></a>
     <a href="#look" data-t="navLook"></a>
     <a href="#lists" data-t="navLists"></a>
+    <a href="#database" data-t="navDatabase"></a>
     <a href="#experiments" data-t="navExperiments" class="computer"></a>
     <a href="#updates" data-t="navUpdates"></a>
   </nav>
@@ -105,7 +106,22 @@
       <div class="group" data-list="extraLabels" data-add="addLabel"><h4 data-t="labelsTitle"></h4><p class="soft" data-t="labelsText"></p></div>
       <div class="group" data-list="extraHashtags" data-add="addHashtag"><h4 data-t="hashtagsTitle"></h4></div>
     </div>
-    <h3 data-t="memoryTitle"></h3>
+  </section>
+
+  <!-- Everything that is saved. Filled by database.js. -->
+  <section class="later" data-page="database">
+    <h2 data-t="dbTitle"></h2>
+    <p class="soft" data-t="dbText"></p>
+    <div class="panel">
+      <div class="group">
+        <div class="add"><input type="search" id="dbSearch" autocapitalize="off" spellcheck="false"><select id="dbKind"></select></div>
+        <p id="dbInfo" class="soft" role="status"></p>
+        <ul id="dbRows" class="list rows"></ul>
+      </div>
+    </div>
+    <h3 data-t="dbOthers"></h3>
+    <div class="panel"><div class="group"><p id="dbOthersInfo" class="soft" role="status"></p><ul id="dbOthers" class="list rows"></ul></div></div>
+    <h3 data-t="dbDelete"></h3>
     <div class="panel">
       <div class="group"><h4 data-t="videosTitle"></h4><p id="videosInfo" class="soft"></p><button id="forgetVideos" class="plain" data-t="voiceForget" hidden></button></div>
       <div class="group" data-voice><h4 data-t="voiceTitle"></h4><p id="heardInfo" class="soft"></p><button id="forget" class="plain" data-t="voiceForget" hidden></button></div>
@@ -146,9 +162,10 @@
 <script src="/sites/music/rules.js"></script>
 <script src="/sites/music/artists.js"></script>
 <script src="/sites/filters.js"></script>
+<script src="/sites/music/known-artists.js"></script>
 <script src="/sites/update.js"></script>
 <script src="/checks/voice/score.js"></script>
 <script src="/checks/text/model.js"></script>
-<script src="options.js"></script><script src="ui.js"></script>
+<script src="database.js"></script><script src="options.js"></script><script src="ui.js"></script>
 </body>
 </html>

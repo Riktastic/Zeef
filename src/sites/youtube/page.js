@@ -64,7 +64,7 @@
     if (labelSeen.id !== id) {
       labelSeen = { id, at: Date.now() };
       setTimeout(Z.page.rescan, 4200);
-    } else if (Date.now() - labelSeen.at >= 4000) Z.page.send({ type: 'aiVideo', id });
+    } else if (Date.now() - labelSeen.at >= 4000) Z.page.send({ type: 'aiVideo', id, title: document.title.replace(/^\(\d+\) | - YouTube$/g, '') });
   }
   function labelOnly(box) {
     const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);

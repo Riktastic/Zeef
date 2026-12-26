@@ -743,9 +743,6 @@
   "extraTitle": {
     "message": "Extra words to look for"
   },
-  "memoryTitle": {
-    "message": "What Zeef remembers"
-  },
   "experimentsText": {
     "message": "These checks are new and sometimes wrong. They only inform you and never hide anything."
   },
@@ -850,5 +847,74 @@
   },
   "notAFilter": {
     "message": "Use a link to a text file on GitHub that ends in .txt."
+  },
+  "navDatabase": {
+    "message": "Database"
+  },
+  "dbTitle": {
+    "message": "What’s in your database?"
+  },
+  "dbText": {
+    "message": "Everything Zeef saved for you. It’s only on this device."
+  },
+  "dbSearch": {
+    "message": "Search for a name, word or link"
+  },
+  "dbKind": {
+    "message": "What to show"
+  },
+  "dbAll": {
+    "message": "Everything"
+  },
+  "dbPictures": {
+    "message": "Pictures"
+  },
+  "dbTexts": {
+    "message": "Texts"
+  },
+  "dbNoWords": {
+    "message": "Text without saved words"
+  },
+  "dbVoice": {
+    "message": "AI in $1 videos, a person in $2."
+  },
+  "dbVoiceHidden": {
+    "message": "Hidden."
+  },
+  "dbVoiceShown": {
+    "message": "Not hidden."
+  },
+  "dbEmpty": {
+    "message": "Nothing saved yet. Open Zeef on a page and choose “Hide or report a post”."
+  },
+  "dbNone": {
+    "message": "Nothing found."
+  },
+  "dbFound": {
+    "message": "$1 found."
+  },
+  "dbFirst": {
+    "message": "These are the first $1. Search to see others."
+  },
+  "dbOthers": {
+    "message": "On the lists Zeef downloads"
+  },
+  "dbOthersText": {
+    "message": "Type at least three letters above to search the lists of AI channels and artists. Is something on them by mistake? Choose “Always show”."
+  },
+  "dbArtistList": {
+    "message": "On a list of AI artists"
+  },
+  "dbChannelList": {
+    "message": "On the list of AI channels"
+  },
+  "dbDelete": {
+    "message": "Delete a whole group"
+  },
+  "dbMine": {
+    "message": "Hidden by you."
+  },
+  "dbAlways": {
+    "message": "Always shown."
   }
 }

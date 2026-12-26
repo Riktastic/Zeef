@@ -85,3 +85,20 @@ def extension_page(browser, background, path, width=800, height=900, errors=None
     page.goto(f"chrome-extension://{background.url.split('/')[2]}/{path}")
     page.wait_for_timeout(500)
     return page
+
+
+def presser(browser, page):
+    """Zeef's panel is closed to scripts of the page, and to tests. This finds its buttons the way a screen reader does."""
+    cdp = browser.new_cdp_session(page)
+    cdp.send('DOM.enable')
+    cdp.send('Accessibility.enable')
+
+    def press(name, role='button'):
+        for n in cdp.send('Accessibility.getFullAXTree')['nodes']:
+            if n.get('name', {}).get('value') and n['name']['value'].startswith(name) and n.get('backendDOMNodeId') and n['role']['value'] == role:
+                q = cdp.send('DOM.getBoxModel', {'backendNodeId': n['backendDOMNodeId']})['model']['content']
+                page.mouse.click((q[0] + q[4]) / 2, (q[1] + q[5]) / 2)
+                page.wait_for_timeout(150)
+                return True
+
+    return press

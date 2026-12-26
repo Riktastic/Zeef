@@ -49,7 +49,8 @@
   /* ---------- when things go wrong (see docs/failures.md) ---------- */
 
   // Everything Zeef saves for you, with its standard value.
-  const STORED = { ...DEFAULTS, knownImages: [], knownThumbs: {} };
+  // "names" is what somebody can read in the database: the first words of a text you marked, the title of a video, the name of an artist.
+  const STORED = { ...DEFAULTS, knownImages: [], knownThumbs: {}, names: {} };
   const LOOKS = ['bar', 'blur', 'icon', 'hide'];
   const isObject = o => !!o && typeof o === 'object' && !Array.isArray(o),
     strings = a => (Array.isArray(a) ? a.filter(s => typeof s === 'string') : []);
@@ -89,5 +90,5 @@
     return r;
   }
 
-  root.Zeef = Object.assign(root.Zeef || {}, { DEFAULTS, t, clean, read, download });
+  root.Zeef = Object.assign(root.Zeef || {}, { DEFAULTS, STORED, t, clean, read, download });
 })(globalThis);

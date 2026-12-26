@@ -28,7 +28,8 @@ test('damaged settings get their standard value back, good ones stay', () => {
     blocked: ['@a'],
     heard: { '@a': { ai: [], human: ['v'] } },
     knownImages: ['x'],
-    knownThumbs: { x: 'y' }
+    knownThumbs: { x: 'y' },
+    names: { x: 'y' }
   };
   same(Z.clean(good), good);
   eq(Z.clean(undefined).mode, 'bar');

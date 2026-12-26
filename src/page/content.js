@@ -161,7 +161,8 @@
       .filter(i => i.naturalWidth >= 200 && i.naturalHeight >= 200)
       .map(i => i.currentSrc)
       .filter(u => /^https?:/.test(u));
-    return send({ type: 'remember', text: Z.textPrint(mainText(post)), urls });
+    const text = mainText(post);
+    return send({ type: 'remember', text: Z.textPrint(text), words: text.slice(0, 200), urls });
   }
 
   /** Looks for the site's own AI label, an AI author or an AI hashtag. Returns [name of the reason, detail], or null. */

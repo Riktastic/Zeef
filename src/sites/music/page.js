@@ -11,6 +11,9 @@
   const hitOf = post => (inLists.get(post) || []).find(k => verdicts.get(k)) || '';
   const pageArtist = () => Z.listKey(location.href);
   const player = () => document.querySelector(Z.page.site.playing);
+  /** The name of an artist, as the page has it. */
+  const nameOn = key =>
+    [...document.querySelectorAll(Z.page.site.artist)].find(a => Z.listKey(a.href) === key && a.textContent.trim())?.textContent.trim() || '';
   const nameOf = key => [...(player()?.querySelectorAll(Z.page.site.artist) || [])].find(a => Z.listKey(a.href) === key)?.textContent.trim() || '';
 
   /** Asks the background about artists we have not seen yet, all in one message. */
@@ -51,8 +54,8 @@
       return hit ? [verdicts.get(hit) === 'whyMine' ? 'whyArtistMine' : 'whyArtist'] : null;
     },
     whose: post => artistsIn(post)[0] || '',
-    hideAll: key => ({ type: 'block', key }),
-    showAgain: post => (hitOf(post) ? { type: 'allow', key: hitOf(post) } : null),
+    hideAll: key => ({ type: 'block', key, name: nameOn(key) }),
+    showAgain: post => (hitOf(post) ? { type: 'allow', key: hitOf(post), name: nameOn(hitOf(post)) } : null),
     open: pageArtist,
     openName: () => (pageArtist() ? document.querySelector('main h1, h1')?.textContent.trim() || Z.page.site.name : ''),
     clicked: (target, post) => {

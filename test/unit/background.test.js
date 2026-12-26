@@ -104,6 +104,17 @@ test('a channel is on one personal list at a time', async () => {
   assert.deepStrictEqual(zeef.saved.blocked, ['spotify:4PbKVheWA7ToOxOrqqzjol']);
 });
 
+test('readable names are saved with their item, and go away again', async () => {
+  const zeef = start(() => LIST);
+  const id = '4PbKVheWA7ToOxOrqqzjol';
+  await zeef.run(`put('spotify:${id}', 'blocked', '  The\\n Prompts ')`);
+  assert.deepStrictEqual(zeef.saved.names, { [`spotify:${id}`]: 'The Prompts' });
+  await zeef.run(`forgetName('spotify:${id}')`);
+  assert.deepStrictEqual(zeef.saved.names, {});
+  await zeef.run("saveName('x', 'a'.repeat(500))");
+  assert.strictEqual(zeef.saved.names.x.length, 100);
+});
+
 test('site rules: only a newer and correct file is used', async () => {
   let file = '';
   const zeef = start(() => file);

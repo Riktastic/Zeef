@@ -72,13 +72,14 @@ Zeef's button opens a small window:
 - **Hide or report a post**: pick a post on the page, then hide it (and its copies), hide the whole account, or show it again.
 - **Is this text written by AI?** checks the page you're on.
 
-**Settings** has five parts, and saves every change at once:
+**Settings** has six parts, and saves every change at once:
 
 | Part | What you can do there |
 |---|---|
 | What to look for | Move the slider, or switch each check on or off yourself |
 | Look | Choose what happens to AI posts |
 | Your lists | See and undo what you hid, always show a channel, share your list, add a filter list made for uBlock Origin |
+| Database | Search everything Zeef saved and the downloaded lists, see why something is hidden, and remove it |
 | Experiments | New checks that are sometimes wrong (computers only) |
 | Updates | When the lists were last updated, and the version |
 

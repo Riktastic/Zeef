@@ -13,6 +13,8 @@ const background = [
   'refresh',
   'refreshRules',
   'put',
+  'saveName',
+  'forgetName',
   'openEngine',
   'look',
   'rememberImage',

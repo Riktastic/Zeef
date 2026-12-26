@@ -19,6 +19,10 @@ Zeef collects nothing and has no server.
 On Amazon, eBay, Spotify and YouTube Music, Zeef reads the page to find AI summaries and artists. What you buy, search or play isn't saved or sent.
 
 **What stays on your device**
+
+You can see and delete all of this in the settings, under *Database*.
+
+- To make the database readable: the first words (at most 100 characters) of texts you marked, the titles of videos with YouTube's AI label, and the names of artists on your lists. An exported file doesn't contain these.
 - The IDs of videos where YouTube showed its AI label while you watched, at most 3,000. You can clear them in the settings.
 - Your settings, your lists (including accounts you hide), and for each YouTube channel the voice check judged: the channel name and up to ten video IDs. "Forget these results" in the settings deletes these.
 - Sound is held in memory for a few seconds and then discarded. It is never saved or sent.

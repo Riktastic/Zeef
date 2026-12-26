@@ -743,9 +743,6 @@
   "extraTitle": {
     "message": "Autres mots à chercher"
   },
-  "memoryTitle": {
-    "message": "Ce que Zeef retient"
-  },
   "experimentsText": {
     "message": "Ces vérifications sont nouvelles et se trompent parfois. Elles vous informent seulement et ne masquent jamais rien."
   },
@@ -850,5 +847,74 @@
   },
   "notAFilter": {
     "message": "Utilisez un lien vers un fichier texte sur GitHub qui finit par .txt."
+  },
+  "navDatabase": {
+    "message": "Base de données"
+  },
+  "dbTitle": {
+    "message": "Que contient votre base de données ?"
+  },
+  "dbText": {
+    "message": "Tout ce que Zeef a enregistré pour vous. C’est seulement sur cet appareil."
+  },
+  "dbSearch": {
+    "message": "Chercher un nom, un mot ou un lien"
+  },
+  "dbKind": {
+    "message": "Quoi afficher"
+  },
+  "dbAll": {
+    "message": "Tout"
+  },
+  "dbPictures": {
+    "message": "Images"
+  },
+  "dbTexts": {
+    "message": "Textes"
+  },
+  "dbNoWords": {
+    "message": "Texte sans mots enregistrés"
+  },
+  "dbVoice": {
+    "message": "IA dans $1 vidéos, une personne dans $2."
+  },
+  "dbVoiceHidden": {
+    "message": "Masqué."
+  },
+  "dbVoiceShown": {
+    "message": "Non masqué."
+  },
+  "dbEmpty": {
+    "message": "Rien d’enregistré pour l’instant. Ouvrez Zeef sur une page et choisissez « Masquer ou signaler une publication »."
+  },
+  "dbNone": {
+    "message": "Rien trouvé."
+  },
+  "dbFound": {
+    "message": "$1 trouvés."
+  },
+  "dbFirst": {
+    "message": "Voici les $1 premiers. Cherchez pour voir les autres."
+  },
+  "dbOthers": {
+    "message": "Sur les listes que Zeef télécharge"
+  },
+  "dbOthersText": {
+    "message": "Tapez au moins trois lettres ci-dessus pour chercher dans les listes de chaînes et d’artistes IA. Quelque chose y figure par erreur ? Choisissez « Toujours afficher »."
+  },
+  "dbArtistList": {
+    "message": "Sur une liste d’artistes IA"
+  },
+  "dbChannelList": {
+    "message": "Sur la liste des chaînes IA"
+  },
+  "dbDelete": {
+    "message": "Supprimer tout un groupe"
+  },
+  "dbMine": {
+    "message": "Masqué par vous."
+  },
+  "dbAlways": {
+    "message": "Toujours affiché."
   }
 }

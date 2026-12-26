@@ -47,6 +47,13 @@ test('artists', () => {
   eq([...Z.parseArtists(`artist,id\r\n"Band, The",${id}\r\nBand,tooshort\n`)].join(), `spotify:${id}`);
 });
 
+test('names of artists', () => {
+  const id = '4PbKVheWA7ToOxOrqqzjol';
+  const names = Z.artistNames(`artist,id\n"Band, ""The""",${id}\n`);
+  eq(names[`spotify:${id}`], 'Band, "The"');
+  eq(Object.keys(names).length, 1);
+});
+
 test('the included artists are all usable', () => {
   eq(Z.knownArtists.length > 700, true);
   eq(Z.knownArtists.filter(k => Z.listKey(k) !== k).join(), '');

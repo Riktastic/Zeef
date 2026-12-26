@@ -16,8 +16,14 @@
     return new Set([...(text || '').matchAll(/,([A-Za-z0-9]{22})\s*$/gm)].map(m => `spotify:${m[1]}`));
   }
 
+  /** The names in such a list, for people: { key: name }. */
+  function artistNames(text) {
+    const lines = (text || '').matchAll(/^(.*),([A-Za-z0-9]{22})\s*$/gm);
+    return Object.fromEntries([...lines].map(([, name, id]) => [`spotify:${id}`, name.replace(/^"|"$/g, '').replaceAll('""', '"').slice(0, 80)]));
+  }
+
   /** The key of anything that can be on your lists: a YouTube channel or an artist. */
   const listKey = input => artistKey(input) || Z.channelKey(input);
 
-  Object.assign(Z, { artistKey, parseArtists, listKey });
+  Object.assign(Z, { artistKey, parseArtists, artistNames, listKey });
 })(globalThis);

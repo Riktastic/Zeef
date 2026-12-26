@@ -743,9 +743,6 @@
   "extraTitle": {
     "message": "Más palabras que buscar"
   },
-  "memoryTitle": {
-    "message": "Lo que Zeef recuerda"
-  },
   "experimentsText": {
     "message": "Estas comprobaciones son nuevas y a veces se equivocan. Solo te informan y nunca ocultan nada."
   },
@@ -850,5 +847,74 @@
   },
   "notAFilter": {
     "message": "Usa un enlace a un archivo de texto en GitHub que termine en .txt."
+  },
+  "navDatabase": {
+    "message": "Base de datos"
+  },
+  "dbTitle": {
+    "message": "¿Qué hay en tu base de datos?"
+  },
+  "dbText": {
+    "message": "Todo lo que Zeef ha guardado para ti. Está solo en este dispositivo."
+  },
+  "dbSearch": {
+    "message": "Busca un nombre, palabra o enlace"
+  },
+  "dbKind": {
+    "message": "Qué mostrar"
+  },
+  "dbAll": {
+    "message": "Todo"
+  },
+  "dbPictures": {
+    "message": "Imágenes"
+  },
+  "dbTexts": {
+    "message": "Textos"
+  },
+  "dbNoWords": {
+    "message": "Texto sin palabras guardadas"
+  },
+  "dbVoice": {
+    "message": "IA en $1 vídeos, una persona en $2."
+  },
+  "dbVoiceHidden": {
+    "message": "Oculto."
+  },
+  "dbVoiceShown": {
+    "message": "No oculto."
+  },
+  "dbEmpty": {
+    "message": "Nada guardado todavía. Abre Zeef en una página y elige “Ocultar o informar de una publicación”."
+  },
+  "dbNone": {
+    "message": "No se ha encontrado nada."
+  },
+  "dbFound": {
+    "message": "$1 encontrados."
+  },
+  "dbFirst": {
+    "message": "Estos son los primeros $1. Busca para ver otros."
+  },
+  "dbOthers": {
+    "message": "En las listas que Zeef descarga"
+  },
+  "dbOthersText": {
+    "message": "Escribe arriba al menos tres letras para buscar en las listas de canales y artistas de IA. ¿Hay algo por error? Elige “Mostrar siempre”."
+  },
+  "dbArtistList": {
+    "message": "En una lista de artistas de IA"
+  },
+  "dbChannelList": {
+    "message": "En la lista de canales de IA"
+  },
+  "dbDelete": {
+    "message": "Borrar un grupo entero"
+  },
+  "dbMine": {
+    "message": "Oculto por ti."
+  },
+  "dbAlways": {
+    "message": "Se muestra siempre."
   }
 }

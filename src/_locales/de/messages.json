@@ -743,9 +743,6 @@
   "extraTitle": {
     "message": "Weitere Wörter, nach denen Zeef sucht"
   },
-  "memoryTitle": {
-    "message": "Was Zeef sich merkt"
-  },
   "experimentsText": {
     "message": "Diese Prüfungen sind neu und irren sich manchmal. Sie informieren dich nur und blenden nie etwas aus."
   },
@@ -850,5 +847,74 @@
   },
   "notAFilter": {
     "message": "Nimm einen Link zu einer Textdatei auf GitHub, der auf .txt endet."
+  },
+  "navDatabase": {
+    "message": "Datenbank"
+  },
+  "dbTitle": {
+    "message": "Was steht in deiner Datenbank?"
+  },
+  "dbText": {
+    "message": "Alles, was Zeef für dich gespeichert hat. Es ist nur auf diesem Gerät."
+  },
+  "dbSearch": {
+    "message": "Nach Name, Wort oder Link suchen"
+  },
+  "dbKind": {
+    "message": "Was gezeigt wird"
+  },
+  "dbAll": {
+    "message": "Alles"
+  },
+  "dbPictures": {
+    "message": "Bilder"
+  },
+  "dbTexts": {
+    "message": "Texte"
+  },
+  "dbNoWords": {
+    "message": "Text ohne gespeicherte Wörter"
+  },
+  "dbVoice": {
+    "message": "KI in $1 Videos, ein Mensch in $2."
+  },
+  "dbVoiceHidden": {
+    "message": "Ausgeblendet."
+  },
+  "dbVoiceShown": {
+    "message": "Nicht ausgeblendet."
+  },
+  "dbEmpty": {
+    "message": "Noch nichts gespeichert. Öffne Zeef auf einer Seite und wähle „Beitrag ausblenden oder melden“."
+  },
+  "dbNone": {
+    "message": "Nichts gefunden."
+  },
+  "dbFound": {
+    "message": "$1 gefunden."
+  },
+  "dbFirst": {
+    "message": "Das sind die ersten $1. Suche, um andere zu sehen."
+  },
+  "dbOthers": {
+    "message": "Auf den Listen, die Zeef herunterlädt"
+  },
+  "dbOthersText": {
+    "message": "Tippe oben mindestens drei Buchstaben, um die Listen mit KI-Kanälen und KI-Künstlern zu durchsuchen. Steht etwas zu Unrecht darauf? Wähle „Immer zeigen“."
+  },
+  "dbArtistList": {
+    "message": "Auf einer Liste mit KI-Künstlern"
+  },
+  "dbChannelList": {
+    "message": "Auf der Liste mit KI-Kanälen"
+  },
+  "dbDelete": {
+    "message": "Eine ganze Gruppe löschen"
+  },
+  "dbMine": {
+    "message": "Von dir ausgeblendet."
+  },
+  "dbAlways": {
+    "message": "Wird immer gezeigt."
   }
 }

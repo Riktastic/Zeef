@@ -139,7 +139,7 @@ Zeef.popup = async function () {
     ['allow', 'channelAllowed']
   ])
     $(type).onclick = async () => {
-      const ok = await api.runtime.sendMessage({ type, key: page.channel }).catch(() => false);
+      const ok = await api.runtime.sendMessage({ type, key: page.channel, name: page.channelName }).catch(() => false);
       $('voice').hidden = false;
       $('voice').textContent = t(ok ? done : 'notSaved');
     };

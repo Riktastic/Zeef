@@ -197,6 +197,12 @@ Zeef.settings = async function () {
     $('mineEmpty').hidden = !!(cfg.accounts.length + cfg.blocked.length + pictures);
   }
 
+  /** Saves these values, and removes the readable names that belonged to them. */
+  async function forget(values, isTheirs) {
+    const { names } = await Z.read('names');
+    return store.set({ ...values, names: Object.fromEntries(Object.entries(names).filter(([key]) => !isTheirs(key))) });
+  }
+
   /* ---------- pictures and texts you marked ---------- */
   let pictures = 0;
   async function known() {
@@ -255,7 +261,7 @@ Zeef.settings = async function () {
     }
   };
   $('clearKnown').onclick = () => {
-    if (confirm(t('clearSure'))) store.set({ knownImages: [], knownTexts: [], knownThumbs: {} });
+    if (confirm(t('clearSure'))) forget({ knownImages: [], knownTexts: [], knownThumbs: {} }, key => cfg.knownTexts.includes(key));
   };
 
   /* ---------- switches that need a permission ---------- */
@@ -318,7 +324,7 @@ Zeef.settings = async function () {
     $('videosInfo').textContent = t('videosInfo', cfg.aiVideos.length.toLocaleString());
     $('forgetVideos').hidden = !cfg.aiVideos.length;
   }
-  $('forgetVideos').onclick = () => store.set({ aiVideos: [] });
+  $('forgetVideos').onclick = () => forget({ aiVideos: [] }, key => key.startsWith('video:'));
   $('forget').onclick = () => store.set({ heard: {} });
   async function updates() {
     const s = await store.get(['listInfo', 'listFailed', 'rules', 'filters']);
@@ -351,7 +357,7 @@ Zeef.settings = async function () {
   showLevel();
   heard();
   videos();
-  await Promise.all([known(), updates()]);
+  await Promise.all([known(), updates(), Z.database()]);
   // Something changed here or in another tab: show it.
   api.storage.onChanged.addListener(changes => {
     for (const [k, c] of Object.entries(changes)) if (k in Z.DEFAULTS) Object.assign(cfg, Z.clean({ [k]: c.newValue }, [k]));

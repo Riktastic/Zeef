@@ -15,6 +15,7 @@ CLIPS = all(os.environ.get(name) for name in ('CLIP_AI', 'CLIP_HUMAN'))
 TESTS = [
     ('feeds', True, ''),
     ('lists', True, ''),
+    ('database', True, ''),
     ('settings', True, ''),
     ('report', True, ''),
     ('failures', True, ''),

@@ -743,9 +743,6 @@
   "extraTitle": {
     "message": "Extra woorden om op te letten"
   },
-  "memoryTitle": {
-    "message": "Wat Zeef onthoudt"
-  },
   "experimentsText": {
     "message": "Deze controles zijn nieuw en soms fout. Ze geven alleen informatie en verbergen nooit iets."
   },
@@ -850,5 +847,74 @@
   },
   "notAFilter": {
     "message": "Gebruik een link naar een tekstbestand op GitHub dat eindigt op .txt."
+  },
+  "navDatabase": {
+    "message": "Database"
+  },
+  "dbTitle": {
+    "message": "Wat staat er in je database?"
+  },
+  "dbText": {
+    "message": "Alles wat Zeef voor je heeft bewaard. Het staat alleen op dit apparaat."
+  },
+  "dbSearch": {
+    "message": "Zoek op naam, woord of link"
+  },
+  "dbKind": {
+    "message": "Wat je wilt zien"
+  },
+  "dbAll": {
+    "message": "Alles"
+  },
+  "dbPictures": {
+    "message": "Foto’s"
+  },
+  "dbTexts": {
+    "message": "Teksten"
+  },
+  "dbNoWords": {
+    "message": "Tekst zonder bewaarde woorden"
+  },
+  "dbVoice": {
+    "message": "AI in $1 video’s, een mens in $2."
+  },
+  "dbVoiceHidden": {
+    "message": "Verborgen."
+  },
+  "dbVoiceShown": {
+    "message": "Niet verborgen."
+  },
+  "dbEmpty": {
+    "message": "Nog niets bewaard. Open Zeef op een pagina en kies “Bericht verbergen of melden”."
+  },
+  "dbNone": {
+    "message": "Niets gevonden."
+  },
+  "dbFound": {
+    "message": "$1 gevonden."
+  },
+  "dbFirst": {
+    "message": "Dit zijn de eerste $1. Zoek om andere te zien."
+  },
+  "dbOthers": {
+    "message": "Op de lijsten die Zeef ophaalt"
+  },
+  "dbOthersText": {
+    "message": "Typ hierboven minstens drie letters om de lijsten met AI-kanalen en AI-artiesten te doorzoeken. Staat iets er ten onrechte op? Kies “Altijd tonen”."
+  },
+  "dbArtistList": {
+    "message": "Op een lijst met AI-artiesten"
+  },
+  "dbChannelList": {
+    "message": "Op de lijst met AI-kanalen"
+  },
+  "dbDelete": {
+    "message": "Een hele groep wissen"
+  },
+  "dbMine": {
+    "message": "Door jou verborgen."
+  },
+  "dbAlways": {
+    "message": "Wordt altijd getoond."
   }
 }

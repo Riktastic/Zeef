@@ -1,5 +1,10 @@
 # Changes
 
+## 0.18.0
+- A page with everything in your database, under *Settings, Database*. Search it, see why something is hidden, and remove it.
+- The same page searches the downloaded lists of AI channels and artists, and can always show somebody who is on them by mistake.
+- From now on Zeef remembers the first words of a text you mark, the title of a video with YouTube's label, and the name of an artist, so you can recognise them. Only on your own device.
+
 ## 0.17.0
 - Zeef also speaks German, French and Spanish. It follows the language of the browser.
 - A video is no longer hidden because of AI in its title. Who wants that can switch it on in the settings.

@@ -24,6 +24,7 @@ const LISTS = {
     saved: 'listArtists',
     least: 500,
     read: Z.parseArtists,
+    names: Z.artistNames,
     urls: ['https://raw.githubusercontent.com/gounetmusic/loved-music-ai-artists/HEAD/ai-artists.csv']
   }
 };
@@ -59,12 +60,15 @@ async function refresh() {
   for (const [name, list] of wanted)
     try {
       const all = new Set();
+      let names = null;
       for (const url of list.urls) {
         const r = await Z.download(url, 60, { cache: 'no-cache' });
-        for (const k of list.read(await r.text())) all.add(k);
+        const text = await r.text();
+        for (const k of list.read(text)) all.add(k);
+        if (list.names) names = list.names(text);
       }
       if (all.size < list.least) throw new Error('The new list looks empty, so the old one was kept.');
-      await api.storage.local.set({ [list.saved]: [...all].join('\n') });
+      await api.storage.local.set({ [list.saved]: [...all].join('\n'), ...(names && { artistNames: names }) });
       Object.assign(listInfo, { [name]: all.size, at: Date.now() });
     } catch (e) {
       console.warn(`Zeef: the list of ${name} was not updated.`, e);
@@ -113,14 +117,29 @@ async function refreshRules() {
   }
 }
 
+/** Saves something readable for the database. The newest few thousand are enough. */
+async function saveName(key, name) {
+  const { names } = await Z.read('names');
+  delete names[key]; // so that it becomes the newest
+  names[key] = String(name).replace(/\s+/g, ' ').trim().slice(0, 100);
+  await api.storage.local.set({ names: Object.fromEntries(Object.entries(names).slice(-6000)) });
+}
+async function forgetName(key) {
+  const { names } = await Z.read('names');
+  if (!(key in names)) return;
+  delete names[key];
+  await api.storage.local.set({ names });
+}
+
 /** Puts a channel on one personal list and takes it off the other. */
-async function put(input, to) {
+async function put(input, to, name = '') {
   const key = Z.listKey(input);
   if (!key) return false;
   const s = await Z.read('blocked', 'allowed');
   const from = to === 'blocked' ? 'allowed' : 'blocked';
   const without = list => list.filter(x => Z.listKey(x) !== key);
   await api.storage.local.set({ [to]: [...without(s[to]), key], [from]: without(s[from]) });
+  if (name && name !== key) await saveName(key, name);
   return true;
 }
 
