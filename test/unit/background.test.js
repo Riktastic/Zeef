@@ -48,7 +48,7 @@ const ARTISTS = 'artist,id\n' + Array.from({ length: 600 }, (_, i) => `"Band, Th
 const both =
   (channels, artists = ARTISTS) =>
   url =>
-    url.endsWith('.csv') ? artists : channels;
+    url.includes('Blocklist.txt') ? 'www.ebay.com##.made-up' : url.endsWith('.csv') ? artists : channels;
 const LIST = Array.from({ length: 150 }, (_, i) => `@channel${i}`).join('\n');
 
 test('a good list is saved, and a planned retry is cancelled', async () => {
@@ -88,7 +88,7 @@ test('nothing is downloaded when the lists are off', async () => {
       asked++;
       return LIST;
     },
-    { community: false, artists: false }
+    { community: false, artists: false, filterLists: [] }
   );
   await zeef.run('refresh()');
   assert.strictEqual(asked, 0);

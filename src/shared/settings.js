@@ -22,6 +22,9 @@
     everyPage: false, // check the text of every page; needs an extra permission
     trustedSites: [], // websites whose text is not checked automatically
     autoRules: true, // download newer site rules once a day
+    // Extra filter lists on GitHub, in the format of uBlock Origin. These are on for everybody.
+    // Stevo's AI Blocklist, by Stevoisiak, MIT. It is downloaded by each user and is not part of this project.
+    filterLists: ['https://raw.githubusercontent.com/Stevoisiak/Stevos-AI-Blocklist/main/GenAI-Blocklist.txt'],
     sitesOff: [], // site ids where the extension is paused
     blocked: [], // your own YouTube channels (@handle or UC... id) and artists (spotify:id)
     accounts: [], // accounts you hide on other sites, such as "x:/name"
@@ -67,7 +70,7 @@
                 .map(([c, h]) => [c, { ai: strings(h.ai), human: strings(h.human) }])
             )
           : {};
-      else if (Array.isArray(standard)) out[k] = strings(v);
+      else if (Array.isArray(standard)) out[k] = Array.isArray(v) ? strings(v) : [...standard];
       else if (isObject(standard)) out[k] = isObject(v) ? v : {};
       else out[k] = typeof v === typeof standard ? v : standard;
     }

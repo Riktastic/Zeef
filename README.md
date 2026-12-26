@@ -78,7 +78,7 @@ Zeef's button opens a small window:
 |---|---|
 | What to look for | Move the slider, or switch each check on or off yourself |
 | Look | Choose what happens to AI posts |
-| Your lists | See and undo what you hid, always show a channel, share your list |
+| Your lists | See and undo what you hid, always show a channel, share your list, add a filter list made for uBlock Origin |
 | Experiments | New checks that are sometimes wrong (computers only) |
 | Updates | When the lists were last updated, and the version |
 
@@ -177,6 +177,7 @@ The only regular downloads are a few text files from GitHub. Nothing about you o
 |---|---|---|
 | [AiSList](https://github.com/Override92/AiSList), Override92 and contributors | List of AI channels on YouTube | CC BY-NC 4.0: not for commercial use |
 | [AI artists](https://github.com/gounetmusic/loved-music-ai-artists), [loved.music](https://loved.music) | List of AI artists on Spotify, checked by hand | CC BY 4.0 |
+| [Stevo's AI Blocklist](https://github.com/Stevoisiak/Stevos-AI-Blocklist), Stevoisiak | More AI summaries and AI buttons to hide, on the websites Zeef knows. You can remove it under *Your lists* | MIT |
 | [SlopTotal, small multilingual model](https://huggingface.co/sloptotal/multilingual-fast-ai-detector-small) | Experiment: guesses whether a text was written by AI. Only when you click *Download* | MIT |
 
 The pattern detector and SlopTotal are young projects with few users. That is why both are experiments, start switched off, and never hide anything.

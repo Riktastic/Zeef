@@ -75,6 +75,7 @@ licenses/       licence texts of the libraries
 
 ## Adding a website
 
+- **A filter list for everybody:** put its address in `filterLists` in `src/shared/settings.js`, and its name and licence in `THIRD_PARTY.md` and the README. Only lines that hide something with ordinary CSS on a known website are used, see `src/sites/filters.js`.
 - **A social website or search engine:** add it to `rules.js` in `src/sites/social/` or `src/sites/search/`, with a small copy of its page in `test/browser/pages.py`. Nothing else is needed.
 - **Another kind of website:** make a folder in `src/sites/` with a `rules.js` and a `page.js`, and list both in `scripts/files.mjs`. The top of `src/page/content.js` explains what `page.js` can do.
 

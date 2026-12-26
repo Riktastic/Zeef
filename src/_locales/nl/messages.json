@@ -835,5 +835,20 @@
   },
   "spotifyArtist": {
     "message": "Spotify-artiest $1"
+  },
+  "filterTitle": {
+    "message": "Extra filterlijsten"
+  },
+  "filterText": {
+    "message": "Voor lijsten die zijn gemaakt voor uBlock Origin. Zeef gebruikt alleen de regels die iets verbergen op websites die het kent, en werkt ze elke dag bij. Een lijst kan ook AI-knoppen verbergen."
+  },
+  "filterInfo": {
+    "message": "Zeef gebruikt $1 regels."
+  },
+  "addFilter": {
+    "message": "Link naar een lijst op GitHub (.txt)"
+  },
+  "notAFilter": {
+    "message": "Gebruik een link naar een tekstbestand op GitHub dat eindigt op .txt."
   }
 }

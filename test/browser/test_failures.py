@@ -36,6 +36,8 @@ net = {'up': False}
 
 def serve(r):
     u = r.request.url
+    if 'AI-Blocklist' in u and net['up']:
+        return r.fulfill(body='www.ebay.com##.madeup\n')
     if 'githubusercontent' in u:
         artists = u.endswith('.csv')
         return r.fulfill(body=''.join(f'x,{i:022}\n' if artists else f'@f{i}\n' for i in range(600 if artists else 200))) if net['up'] else r.abort()

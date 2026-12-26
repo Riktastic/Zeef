@@ -160,7 +160,7 @@ async function openSynthid(url, page = '') {
 
 api.storage.onChanged.addListener(c => {
   if (c.blocked || c.allowed || c.heard || c.community || c.artists || c.listText || c.listArtists) sets = null;
-  if (c.community?.newValue === true || c.artists?.newValue === true) refresh();
+  if (c.community?.newValue === true || c.artists?.newValue === true || c.filterLists) refresh();
   if (c.autoRules?.newValue === true) refreshRules();
   if (c.knownImages) known = null;
   if (c.synthid) syncSynthid().catch(e => console.warn('Zeef: the menu could not be changed.', e));

@@ -9,6 +9,8 @@ def serve(r):
     if '/oembed?' in r.request.url:  # YouTube's answer to: whose video is this?
         owner = '@SlopFarm' if 'AAAAAAAAAA3' in r.request.url else '@Human'
         return r.fulfill(json={'author_url': f'https://www.youtube.com/{owner}'})
+    if u.endswith('AI-Blocklist.txt'):
+        return r.fulfill(body='www.ebay.com##.madeup\n')
     if u.endswith('_blocklist.txt'):
         return r.fulfill(body=LIST)
     if u.endswith('ai-artists.csv'):

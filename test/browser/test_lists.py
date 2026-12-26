@@ -1,7 +1,9 @@
 """Pictures from AI websites, summaries in web shops and AI artists, on copies of the pages (Chromium)."""
 
-from common import TEXT, chromium, extension, finish, ok, shot
+from common import TEXT, chromium, extension, extension_page, finish, ok, shot
 from pages import AI_ARTIST, ARTISTS, LIST, LIST_IDS, PERSON, P
+
+FILTERS = 'www.google.*###r2\nwww.google.*##:::broken\nwww.google.*##body\nwww.google.com##+js(evil)\n##h1\nother.example##h1\n'
 
 
 def serve(r):
@@ -9,6 +11,10 @@ def serve(r):
     for end, body in (('_blocklist.txt', LIST), ('_channelids.txt', LIST_IDS), ('ai-artists.csv', ARTISTS)):
         if u.endswith(end):
             return r.fulfill(body=body)
+    if u.endswith('Blocklist.txt'):
+        return r.fulfill(body='www.ebay.com##.madeup\n')
+    if u.endswith('Test-List.txt'):
+        return r.fulfill(body=FILTERS)
     if 'udm=2' in r.request.url:
         u = 'www.google.com/imagesearch'
     r.fulfill(body='<!doctype html><body>' + P.get(u, ''), content_type='text/html; charset=utf-8')
@@ -108,5 +114,21 @@ with chromium(extension(), serve) as (c, sw):
     put({'artists': False})
     go('open.spotify.com/playlist/1')
     ok('the switch for artists works', not st('#ai2') and st('#human'))
+    # a filter list that somebody adds
+    o = extension_page(c, sw, 'ui/options.html#lists')
+    box = '[data-list=filterLists] '
+    o.fill(box + 'input', 'https://example.com/list.txt')
+    o.press(box + 'input', 'Enter')
+    ok('filter list: another address is refused', TEXT['notAFilter'] in o.inner_text(box) and not get('filterLists').get('filterLists'))
+    ok('filter list: one is on from the start', o.locator(box + 'li').count() == 1 and 'Stevos-AI-Blocklist' in o.inner_text(box), o.inner_text(box))
+    o.fill(box + 'input', 'https://github.com/somebody/Lists/blob/main/Test-List.txt')
+    o.press(box + 'input', 'Enter')
+    o.wait_for_timeout(1500)
+    ok('filter list: added and counted', TEXT['filterInfo'].replace('$1', '4') in o.inner_text(box), o.inner_text(box))
+    go('www.google.com/search?q=x')
+    ok('filter list: hides what it names, and never the page', not pg.is_visible('#r2') and pg.is_visible('#r1'))
+    o.click(box + 'li:last-child button')
+    pg.wait_for_timeout(800)
+    ok('filter list: removed again', pg.is_visible('#r2') and len(get('filters')['filters']) == 1, get('filters'))
     ok('no errors in the pages', not errs, errs)
 finish()

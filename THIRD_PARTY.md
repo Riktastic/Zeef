@@ -16,6 +16,7 @@ The full licence texts are in [`licenses/`](licenses). `scripts/build.mjs` copie
 | [Soul Over AI](https://github.com/xoundbyte/soul-over-ai), version of 11 March 2026: only the artists who say themselves that they use AI | CC BY 4.0 | `src/sites/music/known-artists.js`, made by `tools/music/from_soul_over_ai.py` |
 | [Huge AI Blocklist](https://github.com/laylavish/uBlockOrigin-HUGE-AI-Blocklist), laylavish and contributors, version of 2 October 2025: about 50 websites for AI pictures, picked by hand | CC0 1.0 | `src/anywhere/generators.js` |
 | [AI artists](https://github.com/gounetmusic/loved-music-ai-artists) of [loved.music](https://loved.music) | CC BY 4.0 | not included; downloaded by each user |
+| [Stevo's AI Blocklist](https://github.com/Stevoisiak/Stevos-AI-Blocklist), Stevoisiak. Its maintainer doesn't want AI agents to work with the list, so the lines themselves are only read by Zeef in the user's browser | MIT | not included; downloaded by each user |
 | [AiSList](https://github.com/Override92/AiSList), Override92 and contributors | CC BY-NC 4.0 | not included; downloaded by each user |
 
 ## Methods
@@ -57,7 +58,6 @@ Only needed by developers: [ESLint](https://eslint.org) and [Prettier](https://p
 - [Spotify AI Blocker](https://github.com/CennoxX/spotify-ai-blocker) (MIT) has five times as many artists, but one automatic check above 50% is enough to be added. Zeef only hides what is certain.
 - The other artists of Soul Over AI are suspicions, without a statement by the artist.
 - The rest of the Huge AI Blocklist also has ordinary websites, chatbots and tools.
-- Stevo's AI Blocklist asks that AI agents don't use it. Zeef is partly made with one, so nothing of it is included.
 
 ## Adding something
 

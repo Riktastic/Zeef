@@ -12,6 +12,8 @@ Zeef collects nothing and has no server.
 
 - If you download the text check, it comes from `huggingface.co`, which then sees your IP address. After that the check needs no internet, and the texts stay on your computer.
 
+- Once a day it downloads the filter lists under *Your lists* from GitHub: Stevo's AI Blocklist, and any list you add yourself. You can remove them there.
+
 **Shops and music**
 
 On Amazon, eBay, Spotify and YouTube Music, Zeef reads the page to find AI summaries and artists. What you buy, search or play isn't saved or sent.
@@ -34,6 +36,7 @@ On Amazon, eBay, Spotify and YouTube Music, Zeef reads the page to find AI summa
 | The supported sites | To find and hide AI posts there |
 | `raw.githubusercontent.com/Override92` | To download the list of AI channels |
 | `raw.githubusercontent.com/gounetmusic` | To download the list of AI artists |
+| `raw.githubusercontent.com/Stevoisiak` | To download Stevo's AI Blocklist |
 | `raw.githubusercontent.com`, this project | To download new site rules |
 | Storage, unlimited storage | For your settings and the list |
 | Alarms | For the daily update |

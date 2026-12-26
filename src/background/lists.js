@@ -51,7 +51,8 @@ async function getSets() {
 async function refresh() {
   const cfg = await Z.read(...Object.values(LISTS).map(l => l.setting));
   const wanted = Object.entries(LISTS).filter(([, l]) => cfg[l.setting]);
-  if (!wanted.length) return { ok: false, error: 'The lists are turned off.' };
+  const { filterLists } = await Z.read('filterLists');
+  if (!wanted.length && !filterLists.length) return { ok: false, error: 'The lists are turned off.' };
   const { listInfo: old } = await api.storage.local.get('listInfo'),
     listInfo = { ...old };
   let error = '';
@@ -69,8 +70,22 @@ async function refresh() {
       console.warn(`Zeef: the list of ${name} was not updated.`, e);
       error = String(e.message || e);
     }
+  // Extra filter lists. What a list gave before stays when it can't be downloaded; a list that was removed goes.
+  const { filters: before = {} } = await api.storage.local.get('filters'),
+    filters = {};
+  for (const url of filterLists)
+    try {
+      const text = await (await Z.download(url, 60, { cache: 'no-cache' })).text();
+      if (text.length > 5e6 || !text.includes('##')) throw new Error('This is not a filter list.');
+      filters[url] = Z.parseFilters(text);
+      listInfo.at = Date.now();
+    } catch (e) {
+      console.warn('Zeef: an extra filter list was not updated.', e);
+      error = String(e.message || e);
+      if (before[url]) filters[url] = before[url];
+    }
   try {
-    await api.storage.local.set({ listInfo, listFailed: error ? Date.now() : 0 }); // shown in the settings
+    await api.storage.local.set({ filters, listInfo, listFailed: error ? Date.now() : 0 }); // shown in the settings
   } catch (e) {
     error = String(e.message || e);
   }

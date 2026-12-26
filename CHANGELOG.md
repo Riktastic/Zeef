@@ -1,5 +1,9 @@
 # Changes
 
+## 0.16.0
+- Uses Stevo's AI Blocklist, which hides more AI summaries and AI buttons on the websites Zeef knows. You can remove it under *Your lists*.
+- Extra filter lists: add a list on GitHub that was made for uBlock Origin, under *Your lists*. Zeef updates it every day and uses the lines that hide something on the websites it knows.
+
 ## 0.15.0
 - Google and Bing: hides pictures from websites for AI pictures, such as Midjourney and Civitai, when you search for pictures.
 - Amazon and eBay: hides summaries written by AI. The reviews that people wrote stay.

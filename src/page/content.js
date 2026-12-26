@@ -97,7 +97,7 @@
   async function load() {
     cfg = await Z.read();
     on = cfg.enabled && !cfg.sitesOff.includes(site.id);
-    const saved = await api.storage.local.get({ rules: null });
+    const saved = await api.storage.local.get({ rules: null, filters: null });
     let fresh = null;
     try {
       if (cfg.autoRules && saved.rules) fresh = Z.checkRules(saved.rules);
@@ -110,6 +110,12 @@
     texts = Z.packTexts(cfg.knownTexts);
     adapter.load(cfg);
     style.textContent = on && cfg.answers && site.css ? `${site.css.join(',')}{display:none!important}` : '';
+    // Every line of a filter list is a rule of its own, so one that the browser doesn't understand can't stop the others.
+    const extra = on ? Object.entries(saved.filters || {}).flatMap(([url, list]) => (cfg.filterLists.includes(url) ? list[site.id] || [] : [])) : [];
+    style.textContent += extra
+      .filter(usable)
+      .map(s => `\n${s}{display:none!important}`)
+      .join('');
     if (!style.isConnected) (document.head || document.documentElement).append(style);
   }
 
@@ -431,7 +437,7 @@
       for (const el of site.posts ? document.querySelectorAll(site.posts) : []) state.delete(el);
       queue();
     }
-    if (!Object.keys(changes).some(k => k in Z.DEFAULTS || ['listInfo', 'rules'].includes(k))) return;
+    if (!Object.keys(changes).some(k => k in Z.DEFAULTS || ['listInfo', 'rules', 'filters'].includes(k))) return;
     const all = Object.keys(changes).some(k => k !== 'heard');
     await load();
     if (all) clearAll();

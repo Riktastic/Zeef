@@ -51,6 +51,7 @@ const base = {
   host_permissions: [
     'https://raw.githubusercontent.com/Override92/*',
     'https://raw.githubusercontent.com/gounetmusic/*',
+    'https://raw.githubusercontent.com/Stevoisiak/*',
     ...(rulesUrl ? [`https://raw.githubusercontent.com/${zeef.github}/*`] : [])
   ],
   optional_host_permissions: ['*://*/*'], // asked on first use of the picture check

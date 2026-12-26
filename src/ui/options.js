@@ -147,11 +147,18 @@ Zeef.settings = async function () {
       const [id, path] = a.split(/:\/(.*)/);
       return `${path}, ${Z.SITES.find(s => s.id === id)?.name || id}`;
     },
-    extraHashtags: h => `#${h.replace(/^#/, '')}`
+    extraHashtags: h => `#${h.replace(/^#/, '')}`,
+    filterLists: url => decodeURIComponent(url.split('/').slice(3, 5).concat(url.split('/').pop()).join(' / '))
   };
   const artist = key => (key.startsWith('spotify:') ? t('spotifyArtist', key.slice(8)) : key);
   SHOW.blocked = SHOW.allowed = artist;
-  const READ = { blocked: Z.listKey, allowed: Z.listKey, extraLabels: s => s.trim(), extraHashtags: s => s.trim().replace(/^#/, '') };
+  const READ = {
+    blocked: Z.listKey,
+    allowed: Z.listKey,
+    filterLists: Z.filterAddress,
+    extraLabels: s => s.trim(),
+    extraHashtags: s => s.trim().replace(/^#/, '')
+  };
   function lists() {
     for (const box of document.querySelectorAll('[data-list]')) {
       const key = box.dataset.list,
@@ -179,7 +186,7 @@ Zeef.settings = async function () {
           const typed = input.value.trim(),
             value = READ[key](typed) || (/\s/.test(typed) ? '' : READ[key](`@${typed}`));
           problem.hidden = !!value;
-          problem.textContent = value ? '' : t('notAChannel');
+          problem.textContent = value ? '' : t(key === 'filterLists' ? 'notAFilter' : 'notAChannel');
           if (!value) return;
           if (await save(a => (a.includes(value) ? a : [...a, value]))) input.value = ''; // keep what was typed when it didn't save
         };
@@ -314,7 +321,9 @@ Zeef.settings = async function () {
   $('forgetVideos').onclick = () => store.set({ aiVideos: [] });
   $('forget').onclick = () => store.set({ heard: {} });
   async function updates() {
-    const s = await store.get(['listInfo', 'listFailed', 'rules']);
+    const s = await store.get(['listInfo', 'listFailed', 'rules', 'filters']);
+    const lines = Object.values(s.filters || {}).flatMap(list => Object.values(list).flat());
+    $('filterInfo').textContent = cfg.filterLists.length ? t('filterInfo', new Set(lines).size.toLocaleString()) : '';
     $('listInfo').textContent = s.listInfo?.at
       ? t(
           'updated',
@@ -354,6 +363,6 @@ Zeef.settings = async function () {
     else lists();
     if (changes.heard) heard();
     if (changes.aiVideos) videos();
-    if (changes.listInfo || changes.listFailed || changes.rules || changes.autoRules) updates();
+    if (changes.listInfo || changes.listFailed || changes.filters || changes.rules || changes.autoRules) updates();
   });
 };

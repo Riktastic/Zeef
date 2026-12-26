@@ -835,5 +835,20 @@
   },
   "spotifyArtist": {
     "message": "Spotify artist $1"
+  },
+  "filterTitle": {
+    "message": "Extra filter lists"
+  },
+  "filterText": {
+    "message": "For lists made for uBlock Origin. Zeef uses only the lines that hide something on the websites it knows, and updates them every day. A list may also hide AI buttons."
+  },
+  "filterInfo": {
+    "message": "Zeef uses $1 lines."
+  },
+  "addFilter": {
+    "message": "Link to a list on GitHub (.txt)"
+  },
+  "notAFilter": {
+    "message": "Use a link to a text file on GitHub that ends in .txt."
   }
 }

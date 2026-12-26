@@ -62,6 +62,7 @@ const BACKGROUND = [
   'checks/text/judge.js',
   'checks/marks/file-marks.js',
   'sites/music/known-artists.js',
+  'sites/filters.js',
   'background/lists.js',
   'background/pictures.js',
   'background/background.js'
