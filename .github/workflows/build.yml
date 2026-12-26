@@ -46,5 +46,7 @@ jobs:
         with: { node-version: 22 }
       - run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - run: npm run package
-      - run: gh release create "$GITHUB_REF_NAME" release/*.zip --generate-notes
+      - run: node scripts/notes.mjs > notes.md
+      # A beta. The file for Safari stays out until somebody has tested it.
+      - run: gh release create "$GITHUB_REF_NAME" release/zeef-chromium-*.zip release/zeef-firefox-*.zip --prerelease --title "Zeef ${GITHUB_REF_NAME#v} (beta)" --notes-file notes.md
         env: { GH_TOKEN: '${{ github.token }}' }

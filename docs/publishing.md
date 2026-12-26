@@ -18,7 +18,7 @@ The list of AI channels (AiSList) is for non-commercial use only. Zeef must stay
 1. Push to `main`. GitHub runs the tests.
 2. `package.json` has your project under `zeef.github`. Installed copies download `rules.json` from there, so **that only works when the repository is public**.
 3. Protect `main` (*Settings*, *Rules*): that file reaches every user.
-4. To release: describe the version in `CHANGELOG.md`, raise `version` in `package.json`, and push a tag such as `v0.10.0`. GitHub makes a release with all files.
+4. To release: describe the version in `CHANGELOG.md`, raise `version` in `package.json`, and push a tag such as `v0.10.0`. GitHub makes a release with the files for Chromium and Firefox, marked as beta. The file for Safari stays out until it's tested.
 
 ## The website
 
