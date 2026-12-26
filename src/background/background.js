@@ -133,7 +133,8 @@ const handlers = {
   /** Nothing found on a page that should have posts: a mark on the button, also after the message is closed. */
   async broken(_msg, sender) {
     if (sender.tab) await api.action.setBadgeText({ tabId: sender.tab.id, text: '!' }).catch(() => {});
-    update(); // perhaps the repair is already there
+    // Perhaps the repair is already there. Only the rules: new lists would close the message on the page.
+    if (!(await Z.read('offline')).offline) refreshRules();
     return true;
   },
   async count({ count }, sender) {
