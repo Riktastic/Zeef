@@ -31,7 +31,7 @@ with chromium(extension(), serve) as (c, sw):
     q = extension_page(c, sw, 'ui/options.html#share', 900, 1000, errs)
     rows = lambda: q.locator('#shareRows > li')
     ok('nothing hidden: says how it works', q.is_visible('#shareNone') and rows().count() == 0)
-    ok('the makers are named', q.locator('#makers li').count() == 5 and 'AiSList' in q.inner_text('#makers'))
+    ok('the makers are named', q.locator('#makers li').count() == 5 and 'AiSList' in q.text_content('#makers'))
     put(
         {
             'blocked': ['@slopfarm', '@newslop', '@noisy', f'spotify:{PERSON}'],
@@ -82,7 +82,8 @@ with chromium(extension(), serve) as (c, sw):
     )
     q.bring_to_front()
     q.wait_for_timeout(400)
-    ok('it moves to "already shared"', rows().count() == 3 and '@newslop' in q.inner_text('#shareDoneRows'))
+    ok('it moves to "already shared"', rows().count() == 3 and '@newslop' in q.text_content('#shareDoneRows'))
+    q.click('#shareDone summary')
     q.click('#shareDoneRows button')
     q.wait_for_timeout(400)
     ok('and can be put back', rows().count() == 4 and not q.is_visible('#shareDone'))

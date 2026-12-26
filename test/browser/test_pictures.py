@@ -125,10 +125,11 @@ with chromium(
     fp.wait_for_timeout(300)
     ok(
         'settings show the database',
-        fp.inner_text('#knownInfo') == TEXT['knownCount'].replace('$1', '1').replace('$2', '1')
-        and fp.locator('#thumbs img').evaluate('i=>i.naturalWidth') > 20,
-        fp.inner_text('#knownInfo'),
+        fp.text_content('#knownInfo') == TEXT['knownCount'].replace('$1', '1').replace('$2', '1')
+        and fp.locator('#dbRows img').evaluate('i=>i.naturalWidth') > 20,
+        fp.text_content('#knownInfo'),
     )
+    fp.evaluate("document.querySelector('#exportKnown').closest('details').open = true")
     fp.locator('#knownInfo').scroll_into_view_if_needed()
     shot(fp, 'known')
     pg.bring_to_front()
@@ -146,7 +147,7 @@ with chromium(
     ok('export holds fingerprints only', sorted(d) == ['format', 'images', 'texts'] and len(d['images']) == 1 and len(d['texts']) == 1, d)
     fp.click('#clearKnown')
     fp.wait_for_timeout(400)
-    ok('delete all', not fp.is_visible('#clearKnown') and not fp.locator('#thumbs img').count())
+    ok('delete all', not fp.is_visible('#clearKnown') and not fp.locator('#dbRows img').count())
     fp.set_input_files('#knownFile', f)
     fp.wait_for_timeout(500)
     ok('import', fp.inner_text('#fileInfo') == TEXT['imported'].replace('$1', '2').replace('$2', '2'), fp.inner_text('#fileInfo'))

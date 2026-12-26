@@ -48,7 +48,7 @@ def serve(r):
 errs = []
 with chromium(extension(small_model, all_sites=True), serve) as (c, sw):
     page = extension_page(c, sw, 'ui/options.html', errors=errs)
-    page.click('#menu [href="#experiments"]')
+    page.goto(page.url.split('#')[0] + '#experiments')
     page.click('#getText')
     until(page, lambda: page.inner_text('#textInfo') == TEXT['guessFailed'])
     ok('a damaged download is refused', sw.evaluate('Zeef.read("aiText")')['aiText'] is False and page.is_visible('#getText'))

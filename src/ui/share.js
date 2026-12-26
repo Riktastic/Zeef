@@ -11,6 +11,7 @@
   const MAKERS = {
     channels: {
       name: 'AiSList',
+      licence: 'CC BY-NC 4.0',
       what: 'makerChannels',
       home: 'https://github.com/Override92/AiSList',
       rules: 'https://github.com/Override92/AiSList#how-to-contribute',
@@ -18,6 +19,7 @@
     },
     artists: {
       name: 'loved.music',
+      licence: 'CC BY 4.0',
       what: 'makerArtists',
       home: 'https://loved.music',
       rules: 'https://github.com/gounetmusic/loved-music-ai-artists#how-artists-get-on-the-list',
@@ -25,12 +27,13 @@
     },
     pictures: {
       name: 'Huge AI Blocklist',
+      licence: 'CC0',
       what: 'makerPictures',
       home: 'https://github.com/laylavish/uBlockOrigin-HUGE-AI-Blocklist',
       rules: 'https://github.com/laylavish/uBlockOrigin-HUGE-AI-Blocklist#contributing'
     },
-    filters: { name: 'Stevo’s AI Blocklist', what: 'makerFilters', home: 'https://github.com/Stevoisiak/Stevos-AI-Blocklist' },
-    known: { name: 'Zoundhub', what: 'makerKnown', home: 'https://github.com/xoundbyte/zoundhub' }
+    filters: { name: 'Stevo’s AI Blocklist', licence: 'MIT', what: 'makerFilters', home: 'https://github.com/Stevoisiak/Stevos-AI-Blocklist' },
+    known: { name: 'Zoundhub', licence: 'CC BY 4.0', what: 'makerKnown', home: 'https://github.com/xoundbyte/zoundhub' }
   };
   // In English, because the makers work in English.
   const REASONS = { voice: 'AI voice', visuals: 'AI visuals', scripts: 'AI scripts', music: 'AI music', mass: 'mass-produced content' };
@@ -248,7 +251,7 @@
         make(
           'li',
           {},
-          make('div', {}, outside(m.home, m.name), make('span', { className: 'soft' }, t(m.what))),
+          make('div', {}, outside(m.home, m.name), make('span', { className: 'soft' }, `${t(m.what)} (${m.licence})`)),
           ...(m.support ? [make('a', { className: 'button', href: m.support, target: '_blank', rel: 'noreferrer' }, t('makerSupport'))] : [])
         )
       )

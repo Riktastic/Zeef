@@ -66,7 +66,7 @@ with chromium(extension(all_sites=True), serve, ['--no-proxy-server']) as (c, sw
     o.on('pageerror', lambda e: errs.append(str(e)))
     o.goto('chrome-extension://' + sw.url.split('/')[2] + '/ui/options.html')
     o.wait_for_timeout(400)
-    o.click('#menu [href="#updates"]')
+    o.goto(o.url.split('#')[0] + '#updates')
     ok('offline: the settings say so', o.inner_text('#listInfo') == TEXT['neverUpdated'] + ' ' + TEXT['updateLate'], o.inner_text('#listInfo'))
     net['up'] = True
     r = sw.evaluate('refresh()')
@@ -90,10 +90,10 @@ with chromium(extension(all_sites=True), serve, ['--no-proxy-server']) as (c, sw
     )
     o.reload()
     o.wait_for_timeout(500)
-    ok('damaged settings: the settings page opens', o.locator('#looks input').count() == 4 and o.locator('[data-list=blocked] li').count() == 1)
+    ok('damaged settings: the settings page opens', o.locator('#looks input').count() == 4 and o.locator('#dbRows li').count() == 2)
     # 4. storage is full or refuses
     o.evaluate('()=>{chrome.storage.local.set=()=>Promise.reject(new Error("full"))}')
-    o.click('#menu [href="#look"]')
+    o.click('#menu [href="#find"]')
     o.check('input[value=blur]')
     o.wait_for_timeout(300)
     ok(

@@ -13,16 +13,12 @@
   </section>
   <h1 class="later" data-t="settings"></h1>
 
-  <!-- The menu. Each link opens the section with that data-page; see options.js. -->
+  <!-- The menu: four pages. What people rarely need is folded up inside them. Each link opens the section with that data-page; see options.js. -->
   <nav class="later" id="menu">
     <a href="#find" data-t="navFind"></a>
-    <a href="#look" data-t="navLook"></a>
-    <a href="#lists" data-t="navLists"></a>
     <a href="#database" data-t="navDatabase"></a>
-    <a href="#stats" data-t="navStats"></a>
     <a href="#share" data-t="navShare"></a>
-    <a href="#experiments" data-t="navExperiments" class="computer"></a>
-    <a href="#updates" data-t="navUpdates"></a>
+    <a href="#more" data-t="navMore"></a>
   </nav>
 
   <!-- The two questions of the welcome page: how much, and what then? Both are also part of the settings. -->
@@ -33,11 +29,11 @@
       <div id="levelNames"></div>
       <p id="levelText" role="status"></p>
       <button id="levelAllow" class="button main" data-t="levelAllow" hidden></button>
-      <ul id="levelFinds"></ul>
+      <details class="first" id="levelMore"><summary data-t="levelMore"></summary><ul id="levelFinds"></ul></details>
     </div>
   </section>
 
-  <section data-page="look">
+  <section data-page="find" data-part="look">
     <h2 data-t="lookTitle"></h2>
     <div class="looks" id="looks" role="radiogroup"></div>
     <div id="demo" role="img">
@@ -55,62 +51,35 @@
   <!-- What Zeef looks for, sorted by the place where people see it. "sub" belongs to the switch above it. -->
   <section class="later" data-page="find">
     <h2 data-t="findTitle"></h2>
-    <p class="soft" data-t="findOwn"></p>
-    <h3 data-t="placeSocial"></h3>
-    <div class="panel">
-      <label class="switch"><b data-t="findLabels"></b><span class="soft" data-t="findLabelsText"></span><input type="checkbox" data-key="labels"></label>
-      <label class="switch"><b data-t="findHashtags"></b><span class="soft" data-t="findHashtagsText"></span><input type="checkbox" data-key="hashtags"></label>
-      <label class="switch"><b data-t="findPictures"></b><span class="soft" data-t="findPicturesText"></span><input type="checkbox" id="images"></label>
-    </div>
-    <h3>YouTube</h3>
-    <div class="panel">
+    <div class="folds">
+      <details class="fold"><summary><b data-t="placeOther"></b><span class="soft count"></span></summary><div>
+      <label class="switch"><b data-t="findAnswers"></b><span class="soft" data-t="findAnswersText"></span><input type="checkbox" data-key="answers"></label>
+      <label class="switch"><b data-t="findSites"></b><span class="soft" data-t="findSitesText"></span><input type="checkbox" data-key="aiSites"></label>
+      <label class="switch"><b data-t="findPages"></b><span class="soft" data-t="findPagesText"></span><input type="checkbox" id="everyPage"></label>
+      </div></details>
+      <details class="fold"><summary><b>YouTube</b><span class="soft count"></span></summary><div>
       <label class="switch"><b data-t="findChannels"></b><span class="soft" data-t="findChannelsText"></span><input type="checkbox" data-key="channels"></label>
       <label class="switch sub"><b data-t="useList"></b><input type="checkbox" data-key="community"></label>
       <label class="switch"><b data-t="findTitles"></b><span class="soft" data-t="findTitlesText"></span><input type="checkbox" data-key="titles"></label>
       <label class="switch" data-voice><b data-t="findVoice"></b><span class="soft" data-t="findVoiceText"></span><input type="checkbox" data-key="voice"></label>
       <label class="switch sub" data-voice><b data-t="voicePause"></b><input type="checkbox" data-key="voicePause"></label>
-    </div>
-    <h3 data-t="placeMusic"></h3>
-    <div class="panel">
+      </div></details>
+      <details class="fold"><summary><b data-t="placeSocial"></b><span class="soft count"></span></summary><div>
+      <label class="switch"><b data-t="findLabels"></b><span class="soft" data-t="findLabelsText"></span><input type="checkbox" data-key="labels"></label>
+      <label class="switch"><b data-t="findHashtags"></b><span class="soft" data-t="findHashtagsText"></span><input type="checkbox" data-key="hashtags"></label>
+      <label class="switch"><b data-t="findPictures"></b><span class="soft" data-t="findPicturesText"></span><input type="checkbox" id="images"></label>
+      </div></details>
+      <details class="fold"><summary><b data-t="placeMusic"></b><span class="soft count"></span></summary><div>
       <label class="switch"><b data-t="findArtists"></b><span class="soft" data-t="findArtistsText"></span><input type="checkbox" data-key="artists"></label>
-    </div>
-    <h3 data-t="placeShops"></h3>
-    <div class="panel">
+      </div></details>
+      <details class="fold"><summary><b data-t="placeShops"></b><span class="soft count"></span></summary><div>
       <label class="switch"><b data-t="findSummaries"></b><span class="soft" data-t="findSummariesText"></span><input type="checkbox" data-key="summaries"></label>
-    </div>
-    <h3 data-t="placeOther"></h3>
-    <div class="panel">
-      <label class="switch"><b data-t="findAnswers"></b><span class="soft" data-t="findAnswersText"></span><input type="checkbox" data-key="answers"></label>
-      <label class="switch"><b data-t="findSites"></b><span class="soft" data-t="findSitesText"></span><input type="checkbox" data-key="aiSites"></label>
-      <label class="switch"><b data-t="findPages"></b><span class="soft" data-t="findPagesText"></span><input type="checkbox" id="everyPage"></label>
+      </div></details>
     </div>
   </section>
 
-  <!-- data-list: a list that somebody can change. The name is the setting it belongs to. -->
-  <section class="later" data-page="lists">
-    <h2 data-t="navLists"></h2>
-    <h3 data-t="mineTitle"></h3>
-    <div class="panel">
-      <p id="mineEmpty" class="soft group" data-t="mineEmpty"></p>
-      <div class="group" data-list="accounts"><h4 data-t="mineAccounts"></h4></div>
-      <div class="group" data-list="blocked" data-add="addChannel"><h4 data-t="mineChannels"></h4></div>
-      <div class="group"><h4 data-t="minePictures"></h4><p id="knownInfo" class="soft" role="status"></p><div id="thumbs"></div>
-        <p class="soft" data-t="knownText"></p>
-        <div class="two"><button id="exportKnown" class="button" data-t="export"></button><button id="importKnown" class="button" data-t="import"></button><button id="clearKnown" class="plain" data-t="clearAll"></button></div>
-        <p id="fileInfo" class="soft" role="status"></p><input type="file" id="knownFile" accept=".json,application/json" hidden></div>
-    </div>
-    <h3 data-t="allowedTitle"></h3>
-    <div class="panel"><div class="group" data-list="allowed" data-add="addChannel"></div></div>
-    <h3 data-t="filterTitle"></h3>
-    <div class="panel"><div class="group" data-list="filterLists" data-add="addFilter"><p class="soft" data-t="filterText"></p><p id="filterInfo" class="soft" role="status"></p></div></div>
-    <h3 data-t="extraTitle"></h3>
-    <div class="panel">
-      <div class="group" data-list="extraLabels" data-add="addLabel"><h4 data-t="labelsTitle"></h4><p class="soft" data-t="labelsText"></p></div>
-      <div class="group" data-list="extraHashtags" data-add="addHashtag"><h4 data-t="hashtagsTitle"></h4></div>
-    </div>
-  </section>
-
-  <!-- Everything that is saved. Filled by database.js. -->
+  <!-- Everything that is saved. Filled by database.js and stats.js. data-list: a list that somebody can change; the name is
+       the setting it belongs to. "bare" means that its items are shown somewhere else. -->
   <section class="later" data-page="database">
     <h2 data-t="dbTitle"></h2>
     <p class="soft" data-t="dbText"></p>
@@ -119,24 +88,30 @@
         <div class="add"><input type="search" id="dbSearch" autocapitalize="off" spellcheck="false"><select id="dbKind"></select></div>
         <p id="dbInfo" class="soft" role="status"></p>
         <ul id="dbRows" class="list rows"></ul>
+        <button id="dbMore" class="plain" data-t="dbMore" hidden></button>
       </div>
+      <div class="group" id="dbListed" hidden><h4 data-t="dbOthers"></h4><ul id="dbOthers" class="list rows"></ul>
+        <button id="dbOthersMore" class="plain" data-t="dbMore" hidden></button></div>
     </div>
-    <h3 data-t="dbOthers"></h3>
-    <div class="panel"><div class="group"><p id="dbOthersInfo" class="soft" role="status"></p><ul id="dbOthers" class="list rows"></ul></div></div>
-    <h3 data-t="dbDelete"></h3>
-    <div class="panel">
-      <div class="group"><h4 data-t="videosTitle"></h4><p id="videosInfo" class="soft"></p><button id="forgetVideos" class="plain" data-t="voiceForget" hidden></button></div>
-      <div class="group" data-voice><h4 data-t="voiceTitle"></h4><p id="heardInfo" class="soft"></p><button id="forget" class="plain" data-t="voiceForget" hidden></button></div>
-    </div>
-  </section>
-
-  <!-- How much was caught. Filled by stats.js. -->
-  <section class="later" data-page="stats">
-    <h2 data-t="navStats"></h2>
-    <p class="soft" id="statsSince"></p>
-    <div class="panel"><table id="statsTable"></table>
-      <label class="switch line"><b data-t="statsKeep"></b><span class="soft" data-t="statsKeepText"></span><input type="checkbox" data-key="countStats"></label>
-      <div class="group"><button id="statsClear" class="plain" data-t="statsClear"></button></div>
+    <div class="folds">
+      <details class="fold" data-part="stats"><summary><b data-t="navStats"></b><span class="soft" id="statsLine"></span></summary><div>
+        <p class="soft" id="statsSince"></p>
+        <table id="statsTable"></table>
+        <label class="switch"><b data-t="statsKeep"></b><span class="soft" data-t="statsKeepText"></span><input type="checkbox" data-key="countStats"></label>
+        <button id="statsClear" class="plain" data-t="statsClear"></button>
+      </div></details>
+      <details class="fold" data-part="lists"><summary><b data-t="dbAdd"></b></summary><div>
+        <div class="group" data-list="blocked" data-add="addChannel" data-bare><h4 data-t="dbAddHide"></h4></div>
+        <div class="group" data-list="allowed" data-add="addChannel" data-bare><h4 data-t="allowChannel"></h4></div>
+      </div></details>
+      <details class="fold"><summary><b data-t="dbKeep"></b></summary><div>
+        <div class="group"><h4 data-t="dbKnown"></h4><p id="knownInfo" class="soft" role="status"></p>
+          <p class="soft" data-t="knownText"></p>
+          <div class="two"><button id="exportKnown" class="button" data-t="export"></button><button id="importKnown" class="button" data-t="import"></button><button id="clearKnown" class="plain" data-t="clearAll"></button></div>
+          <p id="fileInfo" class="soft" role="status"></p><input type="file" id="knownFile" accept=".json,application/json" hidden></div>
+        <div class="group"><h4 data-t="videosTitle"></h4><p id="videosInfo" class="soft"></p><button id="forgetVideos" class="plain" data-t="voiceForget" hidden></button></div>
+        <div class="group" data-voice><h4 data-t="voiceTitle"></h4><p id="heardInfo" class="soft"></p><button id="forget" class="plain" data-t="voiceForget" hidden></button></div>
+      </div></details>
     </div>
   </section>
 
@@ -144,33 +119,42 @@
   <section class="later" data-page="share">
     <h2 data-t="shareTitle"></h2>
     <p class="soft" data-t="shareText"></p>
-    <h3 data-t="shareCan"></h3>
     <div class="panel"><div class="group"><p id="shareNone" class="soft" data-t="shareNone"></p><ul id="shareRows" class="list rows"></ul></div></div>
-    <div id="shareDone" hidden><h3 data-t="shareDone"></h3>
-      <div class="panel"><div class="group"><ul id="shareDoneRows" class="list rows"></ul></div></div></div>
-    <h3 data-t="shareMakers"></h3>
-    <div class="panel"><div class="group"><ul id="makers" class="list rows"></ul></div></div>
-  </section>
-
-  <!-- Hidden on phones: one needs the right-click menu, the other too much memory. -->
-  <section class="later computer" data-page="experiments">
-    <h2 data-t="navExperiments"></h2>
-    <p class="soft" data-t="experimentsText"></p>
-    <div class="panel"><label class="switch"><b data-t="synthid"></b><span class="soft" data-t="synthidText"></span><input type="checkbox" data-key="synthid"></label></div>
-    <div class="panel"><div class="group"><h3 data-t="guessTitle"></h3><p class="soft" data-t="guessText"></p><p class="soft" data-t="guessAbout"></p>
-      <div class="two"><button id="getText" class="button"></button><button id="removeText" class="plain" data-t="guessRemove" hidden></button></div>
-      <p id="textInfo" class="soft" role="status"></p></div></div>
-  </section>
-
-  <section class="later" data-page="updates">
-    <h2 data-t="navUpdates"></h2>
-    <div class="panel">
-      <p class="soft group" data-t="updatesText"></p>
-      <div class="group"><p id="listInfo" role="status"></p><div class="two"><button id="refresh" class="button" data-t="updateNow"></button></div></div>
-      <label class="switch line"><b data-t="autoRules"></b><input type="checkbox" data-key="autoRules"></label>
+    <div class="folds">
+      <details class="fold" id="shareDone" hidden><summary><b data-t="shareDone"></b></summary><div>
+        <ul id="shareDoneRows" class="list rows"></ul>
+      </div></details>
+      <details class="fold"><summary><b data-t="shareMakers"></b></summary><div>
+        <ul id="makers" class="list rows"></ul>
+      </div></details>
     </div>
-    <p class="soft"><a href="https://github.com/Override92/AiSList" data-t="listCredit"></a><br><a href="https://loved.music" data-t="artistCredit"></a><br><a href="https://github.com/xoundbyte/soul-over-ai" data-t="artistCreditKnown"></a></p>
-    <p id="version" class="soft"></p>
+  </section>
+
+  <!-- What most people never need. Experiments are hidden on phones: one needs the right-click menu, the other too much memory. -->
+  <section class="later" data-page="more">
+    <h2 data-t="navMore"></h2>
+    <div class="folds">
+      <details class="fold" data-part="updates"><summary><b data-t="navUpdates"></b></summary><div>
+        <p class="soft" data-t="updatesText"></p>
+        <div class="group"><p id="listInfo" role="status"></p><div class="two"><button id="refresh" class="button" data-t="updateNow"></button></div></div>
+        <label class="switch line"><b data-t="autoRules"></b><input type="checkbox" data-key="autoRules"></label>
+      </div></details>
+      <details class="fold computer" data-part="experiments"><summary><b data-t="navExperiments"></b></summary><div>
+        <p class="soft" data-t="experimentsText"></p>
+        <label class="switch"><b data-t="synthid"></b><span class="soft" data-t="synthidText"></span><input type="checkbox" data-key="synthid"></label>
+        <div class="group line"><h4 data-t="guessTitle"></h4><p class="soft" data-t="guessText"></p><p class="soft" data-t="guessAbout"></p>
+          <div class="two"><button id="getText" class="button"></button><button id="removeText" class="plain" data-t="guessRemove" hidden></button></div>
+          <p id="textInfo" class="soft" role="status"></p></div>
+      </div></details>
+      <details class="fold" data-part="filters"><summary><b data-t="filterTitle"></b></summary><div>
+        <div class="group" data-list="filterLists" data-add="addFilter"><p class="soft" data-t="filterText"></p><p id="filterInfo" class="soft" role="status"></p></div>
+      </div></details>
+      <details class="fold"><summary><b data-t="extraTitle"></b></summary><div>
+        <div class="group" data-list="extraLabels" data-add="addLabel"><h4 data-t="labelsTitle"></h4><p class="soft" data-t="labelsText"></p></div>
+        <div class="group" data-list="extraHashtags" data-add="addHashtag"><h4 data-t="hashtagsTitle"></h4></div>
+      </div></details>
+    </div>
+    <p class="soft"><span id="version"></span></p>
   </section>
 </main>
 <script src="/config.js"></script>

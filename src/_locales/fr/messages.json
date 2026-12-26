@@ -191,35 +191,20 @@
   "findPagesText": {
     "message": "Vous avertit sur tous les sites quand il y a des signes clairs. Votre navigateur demande d’abord l’autorisation."
   },
-  "mineTitle": {
-    "message": "Ce que vous avez masqué vous-même"
-  },
-  "mineEmpty": {
-    "message": "Rien pour l’instant. Ouvrez Zeef sur une page et choisissez « Masquer ou signaler une publication »."
-  },
   "mineChannels": {
     "message": "Chaînes YouTube et artistes"
   },
   "mineAccounts": {
     "message": "Comptes sur les réseaux sociaux"
   },
-  "minePictures": {
-    "message": "Images et textes"
-  },
   "showAgain": {
     "message": "Afficher à nouveau"
-  },
-  "showAgainName": {
-    "message": "Afficher à nouveau $1"
   },
   "remove": {
     "message": "Retirer"
   },
   "removeName": {
     "message": "Retirer $1"
-  },
-  "removePicture": {
-    "message": "Retirer cette image de la liste"
   },
   "add": {
     "message": "Ajouter"
@@ -289,9 +274,6 @@
   },
   "useList": {
     "message": "Utiliser aussi la liste des bénévoles"
-  },
-  "listCredit": {
-    "message": "La liste des chaînes est AiSList, tenue par des bénévoles (CC BY-NC 4.0)"
   },
   "autoRules": {
     "message": "S’adapter seul aux sites qui changent"
@@ -719,14 +701,8 @@
   "guessBroken": {
     "message": "Le style n’a pas pu être vérifié."
   },
-  "navLook": {
-    "message": "Apparence"
-  },
   "navFind": {
-    "message": "Que chercher"
-  },
-  "navLists": {
-    "message": "Vos listes"
+    "message": "Masquer"
   },
   "navExperiments": {
     "message": "Expériences"
@@ -779,9 +755,6 @@
   "levelOff": {
     "message": "désactivé"
   },
-  "findOwn": {
-    "message": "Le curseur règle ceci pour vous. Changez ce que vous voulez."
-  },
   "findSites": {
     "message": "Images de sites IA"
   },
@@ -824,15 +797,6 @@
   "notePlaying": {
     "message": "Vous écoutez un artiste IA : $1."
   },
-  "artistCredit": {
-    "message": "La liste des artistes vient de loved.music (CC BY 4.0)"
-  },
-  "artistCreditKnown": {
-    "message": "Artistes qui disent eux-mêmes utiliser l’IA : Soul Over AI (CC BY 4.0)"
-  },
-  "spotifyArtist": {
-    "message": "Artiste Spotify $1"
-  },
   "filterTitle": {
     "message": "Autres listes de filtres"
   },
@@ -855,7 +819,7 @@
     "message": "Que contient votre base de données ?"
   },
   "dbText": {
-    "message": "Tout ce que Zeef a enregistré pour vous. C’est seulement sur cet appareil."
+    "message": "Tout ce que Zeef a enregistré pour vous, seulement sur cet appareil. La recherche regarde aussi dans les listes que Zeef télécharge."
   },
   "dbSearch": {
     "message": "Chercher un nom, un mot ou un lien"
@@ -893,23 +857,14 @@
   "dbFound": {
     "message": "$1 trouvés."
   },
-  "dbFirst": {
-    "message": "Voici les $1 premiers. Cherchez pour voir les autres."
-  },
   "dbOthers": {
     "message": "Sur les listes que Zeef télécharge"
-  },
-  "dbOthersText": {
-    "message": "Tapez au moins trois lettres ci-dessus pour chercher dans les listes de chaînes et d’artistes IA. Quelque chose y figure par erreur ? Choisissez « Toujours afficher »."
   },
   "dbArtistList": {
     "message": "Sur une liste d’artistes IA"
   },
   "dbChannelList": {
     "message": "Sur la liste des chaînes IA"
-  },
-  "dbDelete": {
-    "message": "Supprimer tout un groupe"
   },
   "dbMine": {
     "message": "Masqué par vous."
@@ -1018,9 +973,6 @@
   },
   "shareText": {
     "message": "Zeef utilise des listes que d’autres font gratuitement. Vous avez trouvé de l’IA qui y manque, ou une erreur ? Zeef remplit leur formulaire pour vous. Vous le lisez et l’envoyez vous-même."
-  },
-  "shareCan": {
-    "message": "Ce que vous pouvez partager"
   },
   "shareNone": {
     "message": "Rien à partager pour l’instant. Quand vous masquez vous-même une chaîne ou un artiste IA, il apparaît ici."
@@ -1156,5 +1108,29 @@
   },
   "sharePopup": {
     "message": "Proposer aussi aux créateurs de la liste"
+  },
+  "navMore": {
+    "message": "Plus"
+  },
+  "foldOn": {
+    "message": "$1 sur $2 activés"
+  },
+  "levelMore": {
+    "message": "Que masque Zeef alors ?"
+  },
+  "dbMore": {
+    "message": "Afficher plus"
+  },
+  "dbAdd": {
+    "message": "Ajouter une chaîne ou un artiste"
+  },
+  "dbAddHide": {
+    "message": "Toujours masquer"
+  },
+  "dbKeep": {
+    "message": "Enregistrer, partager ou supprimer"
+  },
+  "dbKnown": {
+    "message": "Images et textes que vous avez marqués"
   }
 }

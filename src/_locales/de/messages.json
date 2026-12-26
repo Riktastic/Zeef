@@ -191,35 +191,20 @@
   "findPagesText": {
     "message": "Warnt dich auf jeder Website, wenn es klare Anzeichen gibt. Dein Browser fragt zuerst um Erlaubnis."
   },
-  "mineTitle": {
-    "message": "Was du selbst ausgeblendet hast"
-  },
-  "mineEmpty": {
-    "message": "Noch nichts. Öffne Zeef auf einer Seite und wähle „Beitrag ausblenden oder melden“."
-  },
   "mineChannels": {
     "message": "YouTube-Kanäle und Künstler"
   },
   "mineAccounts": {
     "message": "Konten in sozialen Medien"
   },
-  "minePictures": {
-    "message": "Bilder und Texte"
-  },
   "showAgain": {
     "message": "Wieder zeigen"
-  },
-  "showAgainName": {
-    "message": "$1 wieder zeigen"
   },
   "remove": {
     "message": "Entfernen"
   },
   "removeName": {
     "message": "$1 entfernen"
-  },
-  "removePicture": {
-    "message": "Dieses Bild von der Liste entfernen"
   },
   "add": {
     "message": "Hinzufügen"
@@ -289,9 +274,6 @@
   },
   "useList": {
     "message": "Auch die Liste der Freiwilligen verwenden"
-  },
-  "listCredit": {
-    "message": "Die Liste der Kanäle ist AiSList, gepflegt von Freiwilligen (CC BY-NC 4.0)"
   },
   "autoRules": {
     "message": "Geänderte Websites selbst dazulernen"
@@ -719,14 +701,8 @@
   "guessBroken": {
     "message": "Der Schreibstil konnte nicht geprüft werden."
   },
-  "navLook": {
-    "message": "Aussehen"
-  },
   "navFind": {
-    "message": "Wonach Zeef sucht"
-  },
-  "navLists": {
-    "message": "Deine Listen"
+    "message": "Ausblenden"
   },
   "navExperiments": {
     "message": "Experimente"
@@ -779,9 +755,6 @@
   "levelOff": {
     "message": "aus"
   },
-  "findOwn": {
-    "message": "Der Regler stellt das für dich ein. Ändere, was du möchtest."
-  },
   "findSites": {
     "message": "Bilder von KI-Websites"
   },
@@ -824,15 +797,6 @@
   "notePlaying": {
     "message": "Du hörst einen KI-Künstler: $1."
   },
-  "artistCredit": {
-    "message": "Die Liste der Künstler kommt von loved.music (CC BY 4.0)"
-  },
-  "artistCreditKnown": {
-    "message": "Künstler, die selbst sagen, dass sie KI verwenden: Soul Over AI (CC BY 4.0)"
-  },
-  "spotifyArtist": {
-    "message": "Spotify-Künstler $1"
-  },
   "filterTitle": {
     "message": "Weitere Filterlisten"
   },
@@ -855,7 +819,7 @@
     "message": "Was steht in deiner Datenbank?"
   },
   "dbText": {
-    "message": "Alles, was Zeef für dich gespeichert hat. Es ist nur auf diesem Gerät."
+    "message": "Alles, was Zeef für dich gespeichert hat, nur auf diesem Gerät. Die Suche schaut auch in die Listen, die Zeef herunterlädt."
   },
   "dbSearch": {
     "message": "Nach Name, Wort oder Link suchen"
@@ -893,23 +857,14 @@
   "dbFound": {
     "message": "$1 gefunden."
   },
-  "dbFirst": {
-    "message": "Das sind die ersten $1. Suche, um andere zu sehen."
-  },
   "dbOthers": {
     "message": "Auf den Listen, die Zeef herunterlädt"
-  },
-  "dbOthersText": {
-    "message": "Tippe oben mindestens drei Buchstaben, um die Listen mit KI-Kanälen und KI-Künstlern zu durchsuchen. Steht etwas zu Unrecht darauf? Wähle „Immer zeigen“."
   },
   "dbArtistList": {
     "message": "Auf einer Liste mit KI-Künstlern"
   },
   "dbChannelList": {
     "message": "Auf der Liste mit KI-Kanälen"
-  },
-  "dbDelete": {
-    "message": "Eine ganze Gruppe löschen"
   },
   "dbMine": {
     "message": "Von dir ausgeblendet."
@@ -1018,9 +973,6 @@
   },
   "shareText": {
     "message": "Zeef verwendet Listen, die andere kostenlos machen. Hast du KI gefunden, die dort fehlt, oder einen Fehler? Zeef füllt ihr Formular für dich aus. Du liest es und schickst es selbst ab."
-  },
-  "shareCan": {
-    "message": "Was du teilen kannst"
   },
   "shareNone": {
     "message": "Im Moment gibt es nichts zu teilen. Wenn du selbst einen KI-Kanal oder KI-Künstler ausblendest, erscheint er hier."
@@ -1156,5 +1108,29 @@
   },
   "sharePopup": {
     "message": "Auch den Machern der Liste vorschlagen"
+  },
+  "navMore": {
+    "message": "Mehr"
+  },
+  "foldOn": {
+    "message": "$1 von $2 an"
+  },
+  "levelMore": {
+    "message": "Was blendet Zeef dann aus?"
+  },
+  "dbMore": {
+    "message": "Mehr zeigen"
+  },
+  "dbAdd": {
+    "message": "Kanal oder Künstler hinzufügen"
+  },
+  "dbAddHide": {
+    "message": "Immer ausblenden"
+  },
+  "dbKeep": {
+    "message": "Speichern, teilen oder löschen"
+  },
+  "dbKnown": {
+    "message": "Bilder und Texte, die du markiert hast"
   }
 }

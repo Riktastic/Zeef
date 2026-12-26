@@ -55,27 +55,41 @@ with chromium(extension(), serve) as (c, sw):
     ok('slider: back to the middle by its name', on() == usual and q.input_value('#level') == '2', on())
     q.click('#more')
     ok('welcome: more settings', q.is_visible('#menu') and not q.is_visible('#done'))
-    q.click('#menu [href="#look"]')
     q.check('input[value=blur]')
     q.wait_for_timeout(200)
     ok('settings: a look is saved at once', get('mode')['mode'] == 'blur' and q.get_attribute('#demo', 'data-look') == 'blur')
-    seen = {}
-    for name in ('find', 'look', 'lists', 'database', 'stats', 'share', 'experiments', 'updates'):
+    ok('menu: four pages', q.locator('#menu a').count() == 4)
+    ok('everything rare is folded up', q.locator('details[open]').count() == 0)
+    for name in ('find', 'database', 'share', 'more'):
         q.click(f'#menu [href="#{name}"]')
-        q.wait_for_timeout(100)
-        seen[name] = q.evaluate('[...document.querySelectorAll("[data-page]")].filter(s => s.offsetHeight).map(s => s.dataset.page)')
+        q.wait_for_timeout(150)
+        seen = set(q.evaluate('[...document.querySelectorAll("[data-page]")].filter(s => s.offsetHeight).map(s => s.dataset.page)'))
         current = q.evaluate('[...document.querySelectorAll("#menu [aria-current]")].map(a => a.hash)')
-        ok(f'menu: {name}', set(seen[name]) == {name} and current == [f'#{name}'], (seen[name], current))
+        ok(f'menu: {name}', seen == {name} and current == [f'#{name}'], (seen, current))
+        height = q.evaluate('document.documentElement.scrollHeight')
+        ok(f'a short page: {name}', height < 1100, height)
         shot(q, f'settings-{name}', full_page=True)
     q.go_back()
     q.wait_for_timeout(100)
-    ok('menu: the Back button works', q.is_visible('[data-page=experiments]'))
+    ok('menu: the Back button works', q.is_visible('[data-page=share]'))
+    for part, page_ in (('stats', 'database'), ('experiments', 'more'), ('updates', 'more')):
+        q.goto(q.url.split('#')[0] + '#' + part)
+        q.wait_for_timeout(200)
+        ok(f'an address opens its folded part: {part}', q.locator(f'[data-page={page_}] [data-part={part}][open]').count() == 1)
     q.click('#menu [href="#find"]')
+    youtube = q.locator('details', has=q.locator('[data-key=channels]'))
+    ok(
+        'a folded part says how much is on',
+        youtube.locator('.count').inner_text() == TEXT['foldOn'].replace('$1', '2').replace('$2', '3'),
+        youtube.locator('.count').inner_text(),
+    )
+    youtube.locator('summary').click()
     q.uncheck('[data-key=channels]')
     ok('settings: a detail goes with its switch', not q.is_visible('[data-key=community]') and q.is_visible('[data-key=voicePause]'))
     ok('settings: an own choice is recognised', q.inner_text('#levelText') == TEXT['levelOwn'])
+    ok('and the number changes with it', youtube.locator('.count').inner_text().startswith('1'), youtube.locator('.count').inner_text())
     q.check('[data-key=channels]')
-    q.click('#menu [href="#lists"]')
+    q.goto(q.url.split('#')[0] + '#lists')
     box = q.locator('[data-list=blocked]')
 
     def add(t):
@@ -88,9 +102,9 @@ with chromium(extension(), serve) as (c, sw):
     ok('settings: add a channel by address or name', get('blocked')['blocked'][-2:] == ['@two', '@three'], get('blocked'))
     add('not a channel!')
     ok('settings: a wrong name is explained', box.locator('.problem').is_visible() and len(get('blocked')['blocked']) == 3, get('blocked'))
-    box.locator('li button').last.click()
+    q.locator('#dbRows li', has_text='@three').locator('button').click()
     q.wait_for_timeout(300)
-    ok('settings: show again', '@three' not in get('blocked')['blocked'] and box.locator('li').count() == 2)
+    ok('settings: show again', '@three' not in get('blocked')['blocked'] and q.locator('#dbRows li').count() == 2)
     q.set_viewport_size({'width': 360, 'height': 740})
     ok('settings fit on a phone', q.evaluate('document.documentElement.scrollWidth') <= 360, q.evaluate('document.documentElement.scrollWidth'))
     shot(q, 'settings-phone', full_page=True)
@@ -110,7 +124,7 @@ for language, state in (('nl', 'Zeef staat aan'), ('de', 'Zeef ist an'), ('fr', 
         shot(q, f'popup-dark-{language}')
         q = extension_page(c, sw, 'ui/options.html#welcome', 360, 740)
         wide = []
-        for page in ('welcome', 'find', 'look', 'lists', 'database', 'stats', 'share', 'experiments', 'updates'):
+        for page in ('welcome', 'find', 'database', 'stats', 'lists', 'share', 'experiments', 'updates', 'filters'):
             q.goto(q.url.split('#')[0] + '#' + page)
             q.reload()
             q.wait_for_timeout(300)

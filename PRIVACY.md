@@ -12,7 +12,7 @@ Zeef collects nothing and has no server.
 
 - If you download the text check, it comes from `huggingface.co`, which then sees your IP address. After that the check needs no internet, and the texts stay on your computer.
 
-- Once a day it downloads the filter lists under *Your lists* from GitHub: Stevo's AI Blocklist, and any list you add yourself. You can remove them there.
+- Once a day it downloads the filter lists under *More* from GitHub: Stevo's AI Blocklist, and any list you add yourself. You can remove them there.
 
 **Shops and music**
 
@@ -24,7 +24,7 @@ Zeef never shares anything by itself. On the page *Give back*, you choose one ch
 
 **What stays on your device**
 
-You can see and delete all of this in the settings, under *Database* and *Statistics*.
+You can see and delete all of this in the settings, under *Database*.
 
 - Statistics: how many things of each kind Zeef caught on each day, for 400 days. Not what they were or where you saw them. To count nothing twice, short codes of what was counted stay in the browser's memory until you close it. You can switch this off.
 - IDs of videos you marked as AI.

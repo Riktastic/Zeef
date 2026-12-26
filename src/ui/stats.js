@@ -18,6 +18,7 @@ Zeef.showStats = async function () {
   const all = [1, 2, 3].map(i => rows.reduce((n, r) => n + r[i], 0));
 
   $('statsSince').textContent = all[2] ? t('statsSince', new Date(`${stats.since}T12:00`).toLocaleDateString()) : t('statsNone');
+  $('statsLine').textContent = all[2] ? t('statsPopup', all[2].toLocaleString()) : '';
   $('statsTable').hidden = $('statsClear').hidden = !all[2];
   const line = (cell, [name, ...numbers]) =>
     make('tr', {}, make('th', { scope: 'row' }, name), ...numbers.map(n => make(cell, {}, typeof n === 'number' ? n.toLocaleString() : n)));

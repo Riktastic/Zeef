@@ -191,35 +191,20 @@
   "findPagesText": {
     "message": "Te avisa en cualquier web cuando hay señales claras. Tu navegador pide permiso primero."
   },
-  "mineTitle": {
-    "message": "Lo que ocultaste tú"
-  },
-  "mineEmpty": {
-    "message": "Nada todavía. Abre Zeef en una página y elige “Ocultar o informar de una publicación”."
-  },
   "mineChannels": {
     "message": "Canales de YouTube y artistas"
   },
   "mineAccounts": {
     "message": "Cuentas en redes sociales"
   },
-  "minePictures": {
-    "message": "Imágenes y textos"
-  },
   "showAgain": {
     "message": "Mostrar de nuevo"
-  },
-  "showAgainName": {
-    "message": "Mostrar de nuevo $1"
   },
   "remove": {
     "message": "Quitar"
   },
   "removeName": {
     "message": "Quitar $1"
-  },
-  "removePicture": {
-    "message": "Quitar esta imagen de la lista"
   },
   "add": {
     "message": "Añadir"
@@ -289,9 +274,6 @@
   },
   "useList": {
     "message": "Usar también la lista de los voluntarios"
-  },
-  "listCredit": {
-    "message": "La lista de canales es AiSList, mantenida por voluntarios (CC BY-NC 4.0)"
   },
   "autoRules": {
     "message": "Adaptarse solo a las webs que cambian"
@@ -719,14 +701,8 @@
   "guessBroken": {
     "message": "No se ha podido comprobar la forma de escribir."
   },
-  "navLook": {
-    "message": "Aspecto"
-  },
   "navFind": {
-    "message": "Qué buscar"
-  },
-  "navLists": {
-    "message": "Tus listas"
+    "message": "Ocultar"
   },
   "navExperiments": {
     "message": "Experimentos"
@@ -779,9 +755,6 @@
   "levelOff": {
     "message": "desactivado"
   },
-  "findOwn": {
-    "message": "El control deslizante ajusta esto por ti. Cambia lo que quieras."
-  },
   "findSites": {
     "message": "Imágenes de webs de IA"
   },
@@ -824,15 +797,6 @@
   "notePlaying": {
     "message": "Estás escuchando a un artista de IA: $1."
   },
-  "artistCredit": {
-    "message": "La lista de artistas viene de loved.music (CC BY 4.0)"
-  },
-  "artistCreditKnown": {
-    "message": "Artistas que dicen ellos mismos que usan IA: Soul Over AI (CC BY 4.0)"
-  },
-  "spotifyArtist": {
-    "message": "Artista de Spotify $1"
-  },
   "filterTitle": {
     "message": "Más listas de filtros"
   },
@@ -855,7 +819,7 @@
     "message": "¿Qué hay en tu base de datos?"
   },
   "dbText": {
-    "message": "Todo lo que Zeef ha guardado para ti. Está solo en este dispositivo."
+    "message": "Todo lo que Zeef ha guardado para ti, solo en este dispositivo. La búsqueda también mira en las listas que Zeef descarga."
   },
   "dbSearch": {
     "message": "Busca un nombre, palabra o enlace"
@@ -893,23 +857,14 @@
   "dbFound": {
     "message": "$1 encontrados."
   },
-  "dbFirst": {
-    "message": "Estos son los primeros $1. Busca para ver otros."
-  },
   "dbOthers": {
     "message": "En las listas que Zeef descarga"
-  },
-  "dbOthersText": {
-    "message": "Escribe arriba al menos tres letras para buscar en las listas de canales y artistas de IA. ¿Hay algo por error? Elige “Mostrar siempre”."
   },
   "dbArtistList": {
     "message": "En una lista de artistas de IA"
   },
   "dbChannelList": {
     "message": "En la lista de canales de IA"
-  },
-  "dbDelete": {
-    "message": "Borrar un grupo entero"
   },
   "dbMine": {
     "message": "Oculto por ti."
@@ -1018,9 +973,6 @@
   },
   "shareText": {
     "message": "Zeef usa listas que otros hacen gratis. ¿Has encontrado IA que falta, o un error? Zeef rellena su formulario por ti. Tú lo lees y lo envías."
-  },
-  "shareCan": {
-    "message": "Lo que puedes compartir"
   },
   "shareNone": {
     "message": "Ahora no hay nada que compartir. Cuando ocultes tú un canal o artista de IA, aparecerá aquí."
@@ -1156,5 +1108,29 @@
   },
   "sharePopup": {
     "message": "Proponerlo también a los creadores de la lista"
+  },
+  "navMore": {
+    "message": "Más"
+  },
+  "foldOn": {
+    "message": "$1 de $2 activados"
+  },
+  "levelMore": {
+    "message": "¿Qué oculta Zeef entonces?"
+  },
+  "dbMore": {
+    "message": "Mostrar más"
+  },
+  "dbAdd": {
+    "message": "Añadir un canal o artista"
+  },
+  "dbAddHide": {
+    "message": "Ocultar siempre"
+  },
+  "dbKeep": {
+    "message": "Guardar, compartir o borrar"
+  },
+  "dbKnown": {
+    "message": "Imágenes y textos que marcaste"
   }
 }

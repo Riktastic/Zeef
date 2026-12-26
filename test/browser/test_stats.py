@@ -142,6 +142,7 @@ with chromium(extension(all_sites=True), serve) as (c, sw):
         q.inner_text('#dbRows'),
     )
     q.goto(q.url.split('#')[0] + '#stats')
+    q.wait_for_timeout(200)
     q.click('[data-key=countStats]')
     before = total()
     go('www.google.com/search?q=table')

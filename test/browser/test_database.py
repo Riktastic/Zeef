@@ -70,7 +70,11 @@ with chromium(extension(), serve) as (c, sw):
     )
     q.wait_for_timeout(600)
     all_rows = '\n'.join(rows())
-    ok('every kind is shown', len(rows()) == 10, all_rows)
+    ok('only a few rows at first', len(rows()) == 8 and q.is_visible('#dbMore'), len(rows()))
+    q.click('#dbMore')
+    q.wait_for_timeout(300)
+    all_rows = '\n'.join(rows())
+    ok('every kind is shown', len(rows()) == 10 and not q.is_visible('#dbMore'), all_rows)
     ok('names are shown, and never become HTML', 'Dreamy castles <b>compilation</b>' in all_rows and 'The Prompts' in all_rows, all_rows)
     ok(
         'a voice says what was heard',
@@ -114,7 +118,7 @@ with chromium(extension(), serve) as (c, sw):
     # the downloaded lists
     others = lambda: q.locator('#dbOthers li').all_inner_texts()
     search('fi')
-    ok('lists: two letters are too few', not others() and q.inner_text('#dbOthersInfo') == TEXT['dbOthersText'])
+    ok('lists: two letters are too few', not others() and not q.is_visible('#dbListed'))
     search('filler12')
     ok('lists: channels', len(others()) >= 1 and TEXT['dbChannelList'] in others()[0], others()[:2])
     search('the prompts')
@@ -133,10 +137,13 @@ with chromium(extension(), serve) as (c, sw):
     q.select_option('#dbKind', 'videos')
     q.wait_for_timeout(800)
     ok(
-        '3000 videos: the first 100, with an explanation',
-        len(rows()) == 100 and TEXT['dbFirst'].replace('$1', '100') in info(),
+        '3000 videos: the first few, and more when asked',
+        len(rows()) == 8 and info() == TEXT['dbFound'].replace('$1', '3,000'),
         (len(rows()), info()),
     )
+    q.click('#dbMore')
+    q.wait_for_timeout(400)
+    ok('show more', len(rows()) == 58, len(rows()))
     start = time.time()
     q.fill('#dbSearch', 'V0000002999')
     while q.locator('#dbRows li').count() != 1 and time.time() - start < 5:

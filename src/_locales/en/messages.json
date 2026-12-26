@@ -191,35 +191,20 @@
   "findPagesText": {
     "message": "Warns you on any website when there are clear signs. Your browser asks for permission first."
   },
-  "mineTitle": {
-    "message": "What you hid yourself"
-  },
-  "mineEmpty": {
-    "message": "Nothing yet. Open Zeef on a page and choose “Hide or report a post”."
-  },
   "mineChannels": {
     "message": "YouTube channels and artists"
   },
   "mineAccounts": {
     "message": "Accounts on social media"
   },
-  "minePictures": {
-    "message": "Pictures and texts"
-  },
   "showAgain": {
     "message": "Show again"
-  },
-  "showAgainName": {
-    "message": "Show $1 again"
   },
   "remove": {
     "message": "Remove"
   },
   "removeName": {
     "message": "Remove $1"
-  },
-  "removePicture": {
-    "message": "Remove this picture from the list"
   },
   "add": {
     "message": "Add"
@@ -289,9 +274,6 @@
   },
   "useList": {
     "message": "Also use the volunteers’ list"
-  },
-  "listCredit": {
-    "message": "The list of channels is AiSList, kept by volunteers (CC BY-NC 4.0)"
   },
   "autoRules": {
     "message": "Learn about changed websites by itself"
@@ -719,14 +701,8 @@
   "guessBroken": {
     "message": "The writing could not be checked."
   },
-  "navLook": {
-    "message": "Look"
-  },
   "navFind": {
-    "message": "What to look for"
-  },
-  "navLists": {
-    "message": "Your lists"
+    "message": "Blocking"
   },
   "navExperiments": {
     "message": "Experiments"
@@ -779,9 +755,6 @@
   "levelOff": {
     "message": "off"
   },
-  "findOwn": {
-    "message": "The slider sets these for you. Change what you like."
-  },
   "findSites": {
     "message": "Pictures from AI websites"
   },
@@ -824,15 +797,6 @@
   "notePlaying": {
     "message": "You’re listening to an AI artist: $1."
   },
-  "artistCredit": {
-    "message": "The list of artists comes from loved.music (CC BY 4.0)"
-  },
-  "artistCreditKnown": {
-    "message": "Artists who say themselves that they use AI: Soul Over AI (CC BY 4.0)"
-  },
-  "spotifyArtist": {
-    "message": "Spotify artist $1"
-  },
   "filterTitle": {
     "message": "Extra filter lists"
   },
@@ -855,7 +819,7 @@
     "message": "What’s in your database?"
   },
   "dbText": {
-    "message": "Everything Zeef saved for you. It’s only on this device."
+    "message": "Everything Zeef saved for you, only on this device. The search also looks in the lists that Zeef downloads."
   },
   "dbSearch": {
     "message": "Search for a name, word or link"
@@ -893,23 +857,14 @@
   "dbFound": {
     "message": "$1 found."
   },
-  "dbFirst": {
-    "message": "These are the first $1. Search to see others."
-  },
   "dbOthers": {
     "message": "On the lists Zeef downloads"
-  },
-  "dbOthersText": {
-    "message": "Type at least three letters above to search the lists of AI channels and artists. Is something on them by mistake? Choose “Always show”."
   },
   "dbArtistList": {
     "message": "On a list of AI artists"
   },
   "dbChannelList": {
     "message": "On the list of AI channels"
-  },
-  "dbDelete": {
-    "message": "Delete a whole group"
   },
   "dbMine": {
     "message": "Hidden by you."
@@ -1018,9 +973,6 @@
   },
   "shareText": {
     "message": "Zeef uses lists that others make for free. Did you find AI that they’re missing, or a mistake? Zeef fills in their form for you. You read it and send it yourself."
-  },
-  "shareCan": {
-    "message": "What you can share"
   },
   "shareNone": {
     "message": "Nothing to share right now. When you hide an AI channel or artist yourself, it appears here."
@@ -1156,5 +1108,29 @@
   },
   "sharePopup": {
     "message": "Also suggest it to the list makers"
+  },
+  "navMore": {
+    "message": "More"
+  },
+  "foldOn": {
+    "message": "$1 of $2 on"
+  },
+  "levelMore": {
+    "message": "What does Zeef hide then?"
+  },
+  "dbMore": {
+    "message": "Show more"
+  },
+  "dbAdd": {
+    "message": "Add a channel or artist"
+  },
+  "dbAddHide": {
+    "message": "Always hide"
+  },
+  "dbKeep": {
+    "message": "Save, share or delete"
+  },
+  "dbKnown": {
+    "message": "Pictures and texts you marked"
   }
 }

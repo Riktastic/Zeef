@@ -76,6 +76,7 @@ Zeef.settings = async function () {
         return li;
       })
     );
+    countSwitches();
   }
   async function setLevel(i) {
     const { images, everyPage, ...rest } = LEVELS[i].values;
@@ -92,19 +93,32 @@ Zeef.settings = async function () {
     else $('levelText').textContent = t('levelRefused');
   };
 
+  /** "2 of 3 on", beside the name of a folded part. Only the main switches count. */
+  function countSwitches() {
+    for (const count of document.querySelectorAll('.count')) {
+      const inputs = [...count.closest('details').querySelectorAll('.switch:not(.sub, [hidden]) input')];
+      count.textContent = t('foldOn', inputs.filter(i => cfg[i.dataset.key || i.id]).length, inputs.length);
+    }
+  }
+
   /* ---------- the menu ---------- */
-  // The address says which section is open, so the Back button and bookmarks work.
+  // The address says which page is open, so the Back button and bookmarks work. It can also name a part of a page
+  // (data-part), which is then unfolded.
   const sections = [...document.querySelectorAll('[data-page]')];
   $('menu').setAttribute('aria-label', t('settings'));
   function openSection() {
-    const welcome = document.body.classList.contains('welcome');
-    const open = sections.find(s => `#${s.dataset.page}` === location.hash) || sections[0];
-    for (const s of sections) s.hidden = !welcome && s.dataset.page !== open.dataset.page;
+    const welcome = document.body.classList.contains('welcome'),
+      name = location.hash.slice(1);
+    const part = document.querySelector(`[data-part="${CSS.escape(name)}"]`),
+      page = (part?.closest('[data-page]') || sections.find(s => s.dataset.page === name) || sections[0]).dataset.page;
+    for (const s of sections) s.hidden = !welcome && s.dataset.page !== page;
     for (const link of $('menu').children) {
-      if (link.hash === `#${open.dataset.page}`) link.setAttribute('aria-current', 'page');
+      if (link.hash === `#${page}`) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
-    scrollTo(0, 0);
+    if (part?.localName === 'details') part.open = true;
+    if (part) part.scrollIntoView();
+    else scrollTo(0, 0);
   }
   addEventListener('hashchange', openSection);
   openSection();
@@ -143,15 +157,9 @@ Zeef.settings = async function () {
   /* ---------- lists: accounts, channels, labels, hashtags ---------- */
   // How a line is shown, and how typed text is checked. '' means: not valid.
   const SHOW = {
-    accounts: a => {
-      const [id, path] = a.split(/:\/(.*)/);
-      return `${path}, ${Z.SITES.find(s => s.id === id)?.name || id}`;
-    },
     extraHashtags: h => `#${h.replace(/^#/, '')}`,
     filterLists: url => decodeURIComponent(url.split('/').slice(3, 5).concat(url.split('/').pop()).join(' / '))
   };
-  const artist = key => (key.startsWith('spotify:') ? t('spotifyArtist', key.slice(8)) : key);
-  SHOW.blocked = SHOW.allowed = artist;
   const READ = {
     blocked: Z.listKey,
     allowed: Z.listKey,
@@ -161,15 +169,14 @@ Zeef.settings = async function () {
   };
   function lists() {
     for (const box of document.querySelectorAll('[data-list]')) {
-      const key = box.dataset.list,
-        mine = ['accounts', 'blocked'].includes(key);
+      const key = box.dataset.list;
       const save = change => Z.read(key).then(s => store.set({ [key]: change(s[key]) })); // read again: another tab may have changed it
-      const ul = box.querySelector('ul') || box.appendChild(make('ul', { className: 'list' }));
+      const ul = box.querySelector('ul') || box.appendChild(make('ul', { className: 'list', hidden: 'bare' in box.dataset }));
       ul.replaceChildren(
         ...cfg[key].map(item => {
           const name = SHOW[key]?.(item) ?? item,
-            b = make('button', { className: 'plain', onclick: () => save(a => a.filter(x => x !== item)) }, t(mine ? 'showAgain' : 'remove'));
-          b.setAttribute('aria-label', t(mine ? 'showAgainName' : 'removeName', name));
+            b = make('button', { className: 'plain', onclick: () => save(a => a.filter(x => x !== item)) }, t('remove'));
+          b.setAttribute('aria-label', t('removeName', name));
           return make('li', {}, name, b);
         })
       );
@@ -192,9 +199,7 @@ Zeef.settings = async function () {
         };
         box.append(form);
       }
-      if (key === 'accounts') box.hidden = !cfg[key].length;
     }
-    $('mineEmpty').hidden = !!(cfg.accounts.length + cfg.blocked.length + pictures);
   }
 
   /** Saves these values, and removes the readable names that belonged to them. */
@@ -204,34 +209,10 @@ Zeef.settings = async function () {
   }
 
   /* ---------- pictures and texts you marked ---------- */
-  let pictures = 0;
   async function known() {
-    const s = await Z.read('knownImages', 'knownTexts', 'knownThumbs');
-    pictures = s.knownImages.length + s.knownTexts.length;
-    $('clearKnown').hidden = !pictures;
+    const s = await Z.read('knownImages', 'knownTexts');
+    $('clearKnown').hidden = !(s.knownImages.length + s.knownTexts.length);
     $('knownInfo').textContent = t('knownCount', s.knownImages.length.toLocaleString(), s.knownTexts.length.toLocaleString());
-    $('thumbs').replaceChildren(
-      ...Object.entries(s.knownThumbs)
-        .filter(([, src]) => src)
-        .slice(-60)
-        .reverse()
-        .map(([print, src]) => {
-          const b = make(
-            'button',
-            {
-              title: t('removePicture'),
-              onclick: async () => {
-                const now = await Z.read('knownImages', 'knownThumbs');
-                delete now.knownThumbs[print];
-                store.set({ knownImages: now.knownImages.filter(p => p !== print), knownThumbs: now.knownThumbs });
-              }
-            },
-            make('img', { src, alt: '' })
-          );
-          b.setAttribute('aria-label', t('removePicture'));
-          return b;
-        })
-    );
     lists();
   }
   $('exportKnown').onclick = async () => {

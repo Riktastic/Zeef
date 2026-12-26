@@ -1,5 +1,9 @@
 # Changes
 
+## 0.21.0
+- Simpler settings: four pages in the menu instead of eight, and what people rarely need is folded up. Each folded part says how much of it is on.
+- The database shows the first few items, and more when you ask. Channels, accounts and pictures you hid are only there now, and no longer in a second place.
+
 ## 0.20.0
 - *Give back*: suggest the AI channels and artists you hid to the makers of the lists, or report a mistake on a list. Zeef fills in their own form, with evidence, and you send it yourself.
 - The same page names everybody who makes the lists that Zeef uses.

@@ -72,18 +72,14 @@ Zeef's button opens a small window:
 - **Hide or report a post**: pick a post on the page, then hide it (and its copies), hide the whole account, or show it again.
 - **Is this text written by AI?** checks the page you're on.
 
-**Settings** has eight parts, and saves every change at once:
+**Settings** has four pages, and saves every change at once. What people rarely need is folded up:
 
-| Part | What you can do there |
+| Page | What you can do there |
 |---|---|
-| What to look for | Move the slider, or switch each check on or off yourself |
-| Look | Choose what happens to AI posts |
-| Your lists | See and undo what you hid, always show a channel, share your list, add a filter list made for uBlock Origin |
-| Database | Search everything Zeef saved and the downloaded lists, see why something is hidden, and remove it |
-| Statistics | How much Zeef caught today, in 7 days and in total |
+| Blocking | Move the slider, choose what happens to AI posts, or switch each check on or off yourself |
+| Database | Search everything Zeef saved and the downloaded lists, see why something is hidden, and remove it. Also the statistics |
 | Give back | Suggest what you hid to the makers of the lists, or report a mistake on a list |
-| Experiments | New checks that are sometimes wrong (computers only) |
-| Updates | When the lists were last updated, and the version |
+| More | Updates, experiments (computers only), filter lists made for uBlock Origin, and extra words to look for |
 
 On a computer you can also right-click a video, post, picture or selected text to add it to your database, and a channel or account to hide it.
 
@@ -101,7 +97,7 @@ Please read this before you trust it.
 
 - **It misses things.** Unlabelled AI posts and pictures stay visible.
 - **AI voices: careful, not complete.** In our tests it recognised a little over half (56%) of the short samples from voice generators it learned from, and fewer from generators it didn't know. It flagged none of 60 recorded business calls. Popular paid services such as ElevenLabs were not tested. [All numbers](docs/voice.md).
-- **Pictures: only marked ones.** Most AI pictures carry no mark that survives sharing. An experiment under *Experiments* in the settings also looks for the invisible patterns of Google and OpenAI, such as SynthID. That check is sometimes wrong, so it never hides anything by itself. [Details](docs/images.md).
+- **Pictures: only marked ones.** Most AI pictures carry no mark that survives sharing. An experiment under *More* in the settings also looks for the invisible patterns of Google and OpenAI, such as SynthID. That check is sometimes wrong, so it never hides anything by itself. [Details](docs/images.md).
 - **Text: evidence first.** Zeef only hides a text for a clear sign, such as a label or forgotten chatbot text. An optional experiment also guesses from the writing. In our test it found 13% of English and 47% of Dutch AI texts. It can be wrong, so it only adds a mark. "No signs found" doesn't mean a person wrote it. [Details](docs/text.md).
 - **A site built with AI is fine.** Zeef looks at the content and not at how the page was designed.
 - **AI artists: only on websites.** An extension can't change the Spotify app. The list for Spotify is updated every day. The one for YouTube Music is short and no longer grows, so much AI music stays visible there.
@@ -123,7 +119,7 @@ Zeef follows one rule: **when in doubt, show the post.** A fault may never hide 
 | "Listening didn't work" | Reload the page. The voice check needs about 500 MB of free memory |
 | "Zeef couldn't open this picture" | The website doesn't let Zeef download it, or it's too large |
 | "The writing could not be checked" | Close some tabs: the text check needs about 2 GB of free memory to start. Or remove the download in the settings and download it again |
-| Zeef pauses videos too often | Settings, *What to look for*, *Pause a video that sounds like AI* |
+| Zeef pauses videos too often | Settings, *Blocking*, *YouTube*, *Pause a video that sounds like AI* |
 
 [How Zeef handles failures](docs/failures.md) describes every case, for developers.
 
@@ -180,7 +176,7 @@ The only regular downloads are a few text files from GitHub. Nothing about you o
 |---|---|---|
 | [AiSList](https://github.com/Override92/AiSList), Override92 and contributors | List of AI channels on YouTube | CC BY-NC 4.0: not for commercial use |
 | [AI artists](https://github.com/gounetmusic/loved-music-ai-artists), [loved.music](https://loved.music) | List of AI artists on Spotify, checked by hand | CC BY 4.0 |
-| [Stevo's AI Blocklist](https://github.com/Stevoisiak/Stevos-AI-Blocklist), Stevoisiak | More AI summaries and AI buttons to hide, on the websites Zeef knows. You can remove it under *Your lists* | MIT |
+| [Stevo's AI Blocklist](https://github.com/Stevoisiak/Stevos-AI-Blocklist), Stevoisiak | More AI summaries and AI buttons to hide, on the websites Zeef knows. You can remove it under *More* | MIT |
 | [SlopTotal, small multilingual model](https://huggingface.co/sloptotal/multilingual-fast-ai-detector-small) | Experiment: guesses whether a text was written by AI. Only when you click *Download* | MIT |
 
 The pattern detector and SlopTotal are young projects with few users. That is why both are experiments, start switched off, and never hide anything.

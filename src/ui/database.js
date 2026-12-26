@@ -8,7 +8,9 @@ Zeef.database = function () {
       t,
       ui: { api, store, make, $ }
     } = Z;
-  const MOST = 100; // rows on the screen; a page with thousands of them is slow, and nobody reads them
+  const FIRST = 8, // rows at the start
+    MORE = 50; // and after "Show more"
+  const most = { mine: FIRST, others: FIRST };
   let others = null; // the downloaded lists, read when they are needed
   let turn = 0; // only the answer to the last question may be shown
 
@@ -131,7 +133,7 @@ Zeef.database = function () {
       for (const k of list) {
         if (!fits(k)) continue;
         found.push({ name: artistName(k) || k, detail: t(detail), link: linkOf(k), key: k });
-        if (found.length > MOST) return found;
+        if (found.length > most.others) return found; // one more than fits, so that we know there is more
       }
     return found;
   }
@@ -163,22 +165,31 @@ Zeef.database = function () {
         (!kind || r.kind === kind) &&
         (!text || `${r.name} ${r.detail || ''} ${r.code || ''}`.toLowerCase().includes(key || text) || (key && r.link?.toLowerCase().includes(text)))
     );
-    $('dbRows').replaceChildren(...found.slice(0, MOST).map(r => line(r, t(r.again ? 'showAgain' : 'remove'), () => r.remove())));
-    $('dbInfo').textContent = !all.length
-      ? t('dbEmpty')
-      : !found.length
-        ? t('dbNone')
-        : t('dbFound', found.length.toLocaleString()) + (found.length > MOST ? ` ${t('dbFirst', MOST)}` : '');
+    $('dbRows').replaceChildren(...found.slice(0, most.mine).map(r => line(r, t(r.again ? 'showAgain' : 'remove'), () => r.remove())));
+    $('dbInfo').textContent = !all.length ? t('dbEmpty') : !found.length ? t('dbNone') : t('dbFound', found.length.toLocaleString());
+    $('dbMore').hidden = found.length <= most.mine;
 
     const listed = text.length > 2 ? searchOthers(key ? $('dbSearch').value.trim() : text) : [];
-    $('dbOthersInfo').textContent = text.length > 2 ? (listed.length ? '' : t('dbNone')) : t('dbOthersText');
+    $('dbListed').hidden = !listed.length;
     $('dbOthers').replaceChildren(
       ...listed
-        .slice(0, MOST)
+        .slice(0, most.others)
         .map(r => line(r, t('allowChannel'), () => api.runtime.sendMessage({ type: 'allow', key: r.key, name: r.name }).catch(() => false)))
     );
-    if (listed.length > MOST) $('dbOthersInfo').textContent = t('dbFirst', MOST);
+    $('dbOthersMore').hidden = listed.length <= most.others;
   }
+  const restart = () => {
+    most.mine = most.others = FIRST;
+    show();
+  };
+  for (const [button, list] of [
+    ['dbMore', 'mine'],
+    ['dbOthersMore', 'others']
+  ])
+    $(button).onclick = () => {
+      most[list] += MORE;
+      show();
+    };
 
   $('dbSearch').placeholder = t('dbSearch');
   $('dbSearch').setAttribute('aria-label', t('dbSearch'));
@@ -198,9 +209,9 @@ Zeef.database = function () {
   let wait = 0;
   $('dbSearch').oninput = () => {
     clearTimeout(wait);
-    wait = setTimeout(show, 150);
+    wait = setTimeout(restart, 150);
   };
-  $('dbKind').onchange = show;
+  $('dbKind').onchange = restart;
   api.storage.onChanged.addListener(changes => {
     if (changes.listText || changes.listArtists || changes.artistNames) others = null;
     if (Object.keys(changes).some(k => (k in Z.STORED && k !== 'stats') || k === 'listArtists')) show();

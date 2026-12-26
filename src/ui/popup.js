@@ -71,15 +71,6 @@ Zeef.popup = async function () {
     close();
   };
 
-  /* ---------- how much was caught so far ---------- */
-  const caught = Object.values((await Zeef.read('stats')).stats.total || {}).reduce((n, x) => n + (Number(x) || 0), 0);
-  $('total').hidden = !caught;
-  $('totalText').textContent = t('statsPopup', caught.toLocaleString());
-  $('total').onclick = async () => {
-    await api.tabs.create({ url: api.runtime.getURL('ui/options.html#stats') });
-    close();
-  };
-
   /* ---------- is this text written by AI? ---------- */
   $('check').onclick = async () => {
     const show = (...parts) => {

@@ -115,7 +115,7 @@ with chromium(extension(), serve) as (c, sw):
     go('open.spotify.com/playlist/1')
     ok('the switch for artists works', not st('#ai2') and st('#human'))
     # a filter list that somebody adds
-    o = extension_page(c, sw, 'ui/options.html#lists')
+    o = extension_page(c, sw, 'ui/options.html#filters')
     box = '[data-list=filterLists] '
     o.fill(box + 'input', 'https://example.com/list.txt')
     o.press(box + 'input', 'Enter')

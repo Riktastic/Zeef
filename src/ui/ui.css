@@ -387,7 +387,7 @@ button {
     grid-column: 1 / -1;
   }
   #menu {
-    grid-row: 2 / span 2;
+    grid-row: 2 / span 3; /* the longest page has three sections */
     position: sticky;
     top: 24px;
     flex-direction: column;
@@ -472,10 +472,17 @@ h4 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 6px 16px;
-  margin: 14px 0 0;
-  padding: 14px 0 0;
-  border-top: 1px solid var(--line);
+  margin: 8px 0 0;
+  padding: 0;
   list-style: none;
+}
+#levelMore {
+  margin-top: 12px;
+}
+#levelMore summary {
+  color: var(--rim);
+  font-weight: 600;
+  cursor: pointer;
 }
 #levelFinds li {
   color: var(--soft);
@@ -493,8 +500,8 @@ h4 {
   color: var(--rim);
   font-weight: 700;
 }
-/* In the settings, the switches below the slider already show this. */
-body:not(.welcome) #levelFinds {
+/* The settings are shorter without the example. */
+body:not(.welcome) #demo {
   display: none;
 }
 /* Only for people who listen to the page. */
@@ -898,4 +905,56 @@ a.button {
   padding: 10px 14px;
   border-radius: 14px;
   background: color-mix(in srgb, var(--grain) 25%, transparent);
+}
+
+/* Folded parts: closed at first, because most people never need them. */
+.folds {
+  display: grid;
+  gap: 8px;
+}
+.fold {
+  border-radius: 14px;
+  background: var(--sheet);
+}
+.fold summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  min-height: 52px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+.fold summary b {
+  flex: 1 1 auto;
+  font-weight: 650;
+}
+.fold summary::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  border: solid var(--rim);
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.15s;
+}
+.fold[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.fold summary:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fold > div {
+  padding: 0 20px 10px;
+}
+.group.line {
+  border-top: 1px solid var(--line);
 }

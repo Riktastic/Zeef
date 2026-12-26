@@ -191,35 +191,20 @@
   "findPagesText": {
     "message": "Waarschuwt je op elke website als er duidelijke tekenen zijn. Je browser vraagt eerst om toestemming."
   },
-  "mineTitle": {
-    "message": "Wat je zelf hebt verborgen"
-  },
-  "mineEmpty": {
-    "message": "Nog niets. Open Zeef op een pagina en kies “Bericht verbergen of melden”."
-  },
   "mineChannels": {
     "message": "YouTube-kanalen en artiesten"
   },
   "mineAccounts": {
     "message": "Accounts op sociale media"
   },
-  "minePictures": {
-    "message": "Foto’s en teksten"
-  },
   "showAgain": {
     "message": "Weer tonen"
-  },
-  "showAgainName": {
-    "message": "Toon $1 weer"
   },
   "remove": {
     "message": "Verwijderen"
   },
   "removeName": {
     "message": "Verwijder $1"
-  },
-  "removePicture": {
-    "message": "Haal deze foto uit de lijst"
   },
   "add": {
     "message": "Toevoegen"
@@ -289,9 +274,6 @@
   },
   "useList": {
     "message": "Ook de lijst van vrijwilligers gebruiken"
-  },
-  "listCredit": {
-    "message": "De lijst met kanalen is AiSList, bijgehouden door vrijwilligers (CC BY-NC 4.0)"
   },
   "autoRules": {
     "message": "Leer vanzelf over veranderde websites"
@@ -719,14 +701,8 @@
   "guessBroken": {
     "message": "De schrijfstijl kon niet gecontroleerd worden."
   },
-  "navLook": {
-    "message": "Weergave"
-  },
   "navFind": {
-    "message": "Waar Zeef op let"
-  },
-  "navLists": {
-    "message": "Je lijsten"
+    "message": "Blokkeren"
   },
   "navExperiments": {
     "message": "Experimenten"
@@ -779,9 +755,6 @@
   "levelOff": {
     "message": "uit"
   },
-  "findOwn": {
-    "message": "De schuif stelt deze voor je in. Verander wat je wilt."
-  },
   "findSites": {
     "message": "Foto’s van AI-websites"
   },
@@ -824,15 +797,6 @@
   "notePlaying": {
     "message": "Je luistert naar een AI-artiest: $1."
   },
-  "artistCredit": {
-    "message": "De lijst met artiesten komt van loved.music (CC BY 4.0)"
-  },
-  "artistCreditKnown": {
-    "message": "Artiesten die zelf zeggen dat ze AI gebruiken: Soul Over AI (CC BY 4.0)"
-  },
-  "spotifyArtist": {
-    "message": "Spotify-artiest $1"
-  },
   "filterTitle": {
     "message": "Extra filterlijsten"
   },
@@ -855,7 +819,7 @@
     "message": "Wat staat er in je database?"
   },
   "dbText": {
-    "message": "Alles wat Zeef voor je heeft bewaard. Het staat alleen op dit apparaat."
+    "message": "Alles wat Zeef voor je heeft bewaard, alleen op dit apparaat. Zoeken kijkt ook in de lijsten die Zeef ophaalt."
   },
   "dbSearch": {
     "message": "Zoek op naam, woord of link"
@@ -893,23 +857,14 @@
   "dbFound": {
     "message": "$1 gevonden."
   },
-  "dbFirst": {
-    "message": "Dit zijn de eerste $1. Zoek om andere te zien."
-  },
   "dbOthers": {
     "message": "Op de lijsten die Zeef ophaalt"
-  },
-  "dbOthersText": {
-    "message": "Typ hierboven minstens drie letters om de lijsten met AI-kanalen en AI-artiesten te doorzoeken. Staat iets er ten onrechte op? Kies “Altijd tonen”."
   },
   "dbArtistList": {
     "message": "Op een lijst met AI-artiesten"
   },
   "dbChannelList": {
     "message": "Op de lijst met AI-kanalen"
-  },
-  "dbDelete": {
-    "message": "Een hele groep wissen"
   },
   "dbMine": {
     "message": "Door jou verborgen."
@@ -1018,9 +973,6 @@
   },
   "shareText": {
     "message": "Zeef gebruikt lijsten die anderen gratis maken. Heb je AI gevonden die er nog niet op staat, of een fout? Zeef vult hun formulier voor je in. Je leest het en verstuurt het zelf."
-  },
-  "shareCan": {
-    "message": "Wat je kunt delen"
   },
   "shareNone": {
     "message": "Nu niets om te delen. Als je zelf een AI-kanaal of AI-artiest verbergt, verschijnt die hier."
@@ -1156,5 +1108,29 @@
   },
   "sharePopup": {
     "message": "Ook voorstellen aan de makers van de lijst"
+  },
+  "navMore": {
+    "message": "Meer"
+  },
+  "foldOn": {
+    "message": "$1 van $2 aan"
+  },
+  "levelMore": {
+    "message": "Wat verbergt Zeef dan?"
+  },
+  "dbMore": {
+    "message": "Meer tonen"
+  },
+  "dbAdd": {
+    "message": "Een kanaal of artiest toevoegen"
+  },
+  "dbAddHide": {
+    "message": "Altijd verbergen"
+  },
+  "dbKeep": {
+    "message": "Bewaren, delen of wissen"
+  },
+  "dbKnown": {
+    "message": "Foto’s en teksten die je markeerde"
   }
 }
