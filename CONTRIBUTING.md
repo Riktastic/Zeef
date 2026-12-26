@@ -100,7 +100,7 @@ Write for people who rarely use a computer: short sentences, say what a button d
 | Is the channel list still readable? | Weekly | GitHub runs `.github/workflows/weekly.yml` and mails you when it fails |
 | Is the text model still at its address? | Weekly | The same |
 | A site changed its layout | When somebody reports it | "Repairing a site" above |
-| A new version | When needed | Add it to `CHANGELOG.md`, raise `version` in `package.json`, push a tag such as `v0.9.0` |
+| A new version | When needed | Add it to `CHANGELOG.md`, raise `version` in `package.json`, push, and start *release* under *Actions* |
 
 `THIRD_PARTY.md` lists the few parts by others, with their versions. None of them has to be kept up to date to keep working.
 
