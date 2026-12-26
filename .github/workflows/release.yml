@@ -1,0 +1,26 @@
+# Makes a release: open Actions, choose "release" and click "Run workflow". It takes the version from package.json, runs all
+# tests, and puts the files online as v0.10.0 or whatever the version is. A version can be released only once.
+name: release
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: release }
+jobs:
+  tests:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/build.yml
+  release:
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm run package
+      - run: node scripts/notes.mjs > notes.md
+      # A beta. The file for Safari stays out until somebody has tested it.
+      - run: |
+          VERSION=$(node -p "require('./package.json').version")
+          gh release create "v$VERSION" release/zeef-chromium-*.zip release/zeef-firefox-*.zip --target "$GITHUB_SHA" --prerelease --title "Zeef $VERSION (beta)" --notes-file notes.md
+        env: { GH_TOKEN: '${{ github.token }}' }
