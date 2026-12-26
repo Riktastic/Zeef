@@ -17,7 +17,9 @@ const popup = read('src/ui/popup.html').match(/<div class="bar">[\s\S]*?(?=<scri
 writeFileSync(`${out}/index.html`, read('website/index.html').replace('<!-- popup -->', popup).replaceAll('{version}', version));
 for (const [from, to] of [
   ['website/site.css', 'site.css'],
+  ['website/demo.css', 'demo.css'],
   ['website/preview.png', 'preview.png'],
+  ['website/photos', 'photos'],
   ['src/page/content.css', 'page/content.css'],
   ['src/ui/ui.css', 'ui/ui.css'],
   ['src/assets', 'assets'],

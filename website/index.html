@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="ui/ui.css">
 <link rel="stylesheet" href="page/content.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="demo.css">
 </head>
 <body>
 <header class="hero">
@@ -34,8 +35,9 @@
       <circle cx="420" cy="420" r="385" fill="none" stroke="#fff" stroke-width="46"/>
     </svg>
     <div class="window">
-      <div class="tabs"><b>Dorpsplein</b><button type="button" value="feed">Feed</button><button type="button" value="search">Search</button><button type="button" value="videos">Videos</button></div>
-      <div id="screen" tabindex="0" role="region" aria-label="A made-up website, to try Zeef on"></div>
+      <div class="tabs"><button type="button" value="feed"><i style="background:#1d7a5f">D</i>Dorpsplein</button><button type="button" value="search"><i style="background:#c2542d">Z</i>Zoekmaar</button><button type="button" value="videos"><i style="background:#7a3fa0">K</i>Kijkhoek</button></div>
+      <div class="address"><span id="address"></span><span class="tool" title="Zeef"><img src="logo.svg" alt="" width="26" height="26"><b id="badge"></b></span></div>
+      <div id="screen" tabindex="0" role="region" aria-label="Three made-up websites, to try Zeef on"></div>
     </div>
     <aside aria-label="Zeef’s button">
       <div class="popup">
@@ -49,7 +51,7 @@
         <label><input type="radio" name="mode" value="hide"><span data-t="lookHide"></span></label>
       </fieldset>
     </aside>
-    <p class="note">This is Zeef’s real code, version {version}. The website, its people and its posts are made up. Click a hidden post to read it.</p>
+    <p class="note">This is Zeef’s real code, version {version}. The three websites and everything on them are made up, and the “AI pictures” are photos we edited. Click a hidden post to read it.</p>
   </div>
 </header>
 
@@ -104,7 +106,7 @@
 </main>
 
 <footer class="hero">
-  <div class="wrap"><p>Zeef is Dutch for sieve. Made by Rik, MIT licence.</p>
+  <div class="wrap"><p>Zeef is Dutch for sieve. Made by Rik, MIT licence.<br><small>Photos: Rachel Michetti, Stefan van der Walt and SpaceX (free to use), <a href="https://www.flickr.com/photos/vultilion/6056698931/">vultilion</a> and <a href="https://www.flickr.com/photos/danielbuechele/6061409035/">danielbuechele</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, partly edited).</small></p>
   <p><a href="https://github.com/Riktastic/Zeef">Code</a><a href="https://github.com/Riktastic/Zeef/blob/main/PRIVACY.md">Privacy</a><a href="https://github.com/Riktastic/Zeef/issues">Report a problem</a><a href="https://github.com/Riktastic/Zeef/blob/main/THIRD_PARTY.md">Libraries and licences</a></p></div>
 </footer>
 <script src="zeef.js"></script>

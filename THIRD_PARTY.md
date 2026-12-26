@@ -19,6 +19,20 @@ The full licence texts are in [`licenses/`](licenses). `scripts/build.mjs` copie
 | [Stevo's AI Blocklist](https://github.com/Stevoisiak/Stevos-AI-Blocklist), Stevoisiak. Its maintainer doesn't want AI agents to work with the list, so the lines themselves are only read by Zeef in the user's browser | MIT | not included; downloaded by each user |
 | [AiSList](https://github.com/Override92/AiSList), Override92 and contributors | CC BY-NC 4.0 | not included; downloaded by each user |
 
+## Photos on the website
+
+Only in `website/photos/`, not in the extension. They come with scikit-image and scikit-learn.
+
+| Photo | By | Licence |
+|---|---|---|
+| `coffee` | Rachel Michetti, Pikolo Espresso Bar | CC0 1.0 |
+| `cat` | Stefan van der Walt | CC0 1.0 |
+| `rocket` | SpaceX | Public domain |
+| `flower`, and `ai-flower` with other colours | [vultilion](https://www.flickr.com/photos/vultilion/6056698931/) | CC BY 2.0 |
+| `ai-palace` and `ai-temple`, with another sky and other colours | [danielbuechele](https://www.flickr.com/photos/danielbuechele/6061409035/) | CC BY 2.0 |
+
+The three with "ai" in their name are ordinary photos, edited to look like AI pictures.
+
 ## Methods
 
 The names of the blocks with AI answers on five search engines come from [AI Off](https://github.com/joecool1493/aioff) (MIT, `licenses/aioff-MIT.txt`), version of 14 October 2026.

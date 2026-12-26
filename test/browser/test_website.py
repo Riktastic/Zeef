@@ -53,10 +53,10 @@ with sync_playwright() as p:
     ok('search: somebody who uses this AI sees its answer', pg.is_visible('.answer p'))
     pg.click('.tabs [value=videos]')
     until(pg, lambda: len(hidden()) == 2)
-    ok('videos: two of four', len(hidden()) == 2, hidden())
+    ok('videos: two of six', len(hidden()) == 2, hidden())
     pg.check('.choices [value=hide]')
     pg.wait_for_timeout(500)
-    ok('another look works at once', pg.locator('.post:visible').count() == 2)
+    ok('another look works at once', pg.locator('.post:visible').count() == 4)
     for width in (360, 768, 1280):
         pg.set_viewport_size({'width': width, 'height': 800})
         pg.wait_for_timeout(150)

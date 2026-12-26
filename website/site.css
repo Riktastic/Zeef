@@ -156,158 +156,9 @@ h2 {
   color: var(--ink);
   box-shadow: 0 24px 60px #0a1f4470;
 }
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  padding: 10px 14px 10px 22px;
-  border-bottom: 1px solid var(--line);
-}
-.tabs b {
-  margin-right: auto;
-  font-size: 18px;
-}
-.tabs button {
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 0;
-  border-radius: 22px;
-  background: none;
-  font-weight: 600;
-}
-.tabs button:not([aria-pressed='true']):hover {
-  background: var(--page);
-}
-.tabs [aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--sheet);
-}
 .window :focus-visible {
   outline-color: var(--rim);
 }
-#screen {
-  height: 640px;
-  overflow: auto;
-  padding: 18px 22px;
-  overscroll-behavior: auto;
-}
-#screen:focus-visible {
-  outline-offset: -3px;
-}
-.post {
-  padding: 14px 0 20px;
-  border-bottom: 1px solid var(--line);
-}
-.post[data-zeef='bar'] {
-  margin: 8px 0;
-  border: 0;
-}
-.post > p {
-  margin-top: 10px;
-}
-#screen a {
-  color: inherit;
-}
-.by {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.by span {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  color: #fff;
-  font-weight: 700;
-}
-.by p {
-  line-height: 1.25;
-}
-.by a {
-  font-weight: 700;
-  text-decoration: none;
-}
-.by small,
-.result small {
-  display: block;
-  color: var(--soft);
-  font-size: 14px;
-}
-.pic {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
-  border-radius: 12px;
-}
-.post .label {
-  color: var(--soft);
-  font-size: 15px;
-}
-.query {
-  padding: 12px 20px;
-  border: 2px solid var(--line);
-  border-radius: 26px;
-}
-#screen h4 {
-  font-size: 18px;
-}
-.answer {
-  margin-top: 16px;
-  padding: 18px 20px;
-  border-radius: 14px;
-  background: var(--page);
-}
-.answer p,
-.result p {
-  margin-top: 4px;
-}
-.result {
-  margin-top: 22px;
-}
-.result h4 {
-  color: var(--rim);
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 22px 18px;
-}
-.card {
-  position: relative;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-}
-.post:not(.card) .pic {
-  height: 190px;
-}
-.card .pic {
-  margin: 0;
-}
-.card h4 {
-  margin: 10px 0 8px;
-  line-height: 1.25;
-}
-.card .by span {
-  width: 30px;
-  height: 30px;
-  font-size: 14px;
-}
-.length {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 1px 8px;
-  border-radius: 6px;
-  background: #14233a;
-  color: #fff;
-  font-size: 14px;
-}
-
 /* ---------- beside it: the popup of the extension ---------- */
 #stage aside {
   display: grid;
@@ -467,7 +318,7 @@ footer .wrap {
   gap: 12px 32px;
   padding-block: 36px;
 }
-footer a + a {
+footer p:last-child a + a {
   margin-left: 22px;
 }
 
@@ -510,20 +361,7 @@ footer a + a {
   .note {
     padding: 0 6px;
   }
-  .tabs {
-    padding: 8px 10px 8px 16px;
-  }
-  .tabs button {
-    padding: 8px 11px;
-  }
-  .post:not(.card) .pic {
-    height: 130px;
-  }
-  #screen {
-    height: 520px;
-    padding: 14px 16px;
-  }
-  footer a + a {
+  footer p:last-child a + a {
     margin-left: 0;
   }
   footer p:last-child {

@@ -1,0 +1,537 @@
+/* Zeef's website - how the demo looks: a browser window with a social network, a search engine and a website with videos.
+ * They work like the ones people know, but have names, colours and logos of their own. "--own" is the colour of each. */
+
+/* ---------- the browser: tabs, the address, and the button of Zeef with its number ---------- */
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px 8px 0;
+  background: var(--line);
+}
+.tabs button {
+  flex: 0 1 190px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 12px 12px 0 0;
+  background: none;
+  font-size: 15px;
+}
+.tabs i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 750;
+}
+.tabs button:not([aria-pressed='true']):hover {
+  background: color-mix(in srgb, var(--sheet) 45%, transparent);
+}
+.tabs [aria-pressed='true'] {
+  background: var(--sheet);
+  font-weight: 650;
+}
+.address {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 18px 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+#address {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 5px 16px;
+  border-radius: 18px;
+  background: var(--page);
+  color: var(--soft);
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tool {
+  position: relative;
+  flex: none;
+}
+.tool img {
+  display: block;
+  border-radius: 6px;
+}
+#badge {
+  position: absolute;
+  right: -9px;
+  bottom: -6px;
+  min-width: 17px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: #f2b233;
+  color: #14233a;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+#badge:empty {
+  display: none;
+}
+
+/* ---------- what the three websites share ---------- */
+#screen {
+  height: 660px;
+  overflow: auto;
+  font:
+    15px/1.45 system-ui,
+    sans-serif;
+}
+#screen:focus-visible {
+  outline-offset: -3px;
+}
+#screen a {
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+#screen a:hover {
+  text-decoration: underline;
+}
+#screen small {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 400;
+}
+#screen h4 {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+}
+.pic {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+.by {
+  display: flex;
+  gap: 10px;
+}
+.label {
+  color: var(--soft);
+  font-size: 13px;
+}
+.brand {
+  color: var(--own);
+  font:
+    800 21px/1 Hyperlegible,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 16px;
+  background: var(--sheet);
+}
+.top .face {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+}
+.field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: var(--page);
+  color: var(--soft);
+}
+.kinds {
+  display: flex;
+  gap: 6px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.kinds span {
+  flex: none;
+}
+
+/* ---------- the social network ---------- */
+.social {
+  --own: light-dark(#1d7a5f, #6fcfae);
+  display: grid;
+  grid-template-columns: 178px minmax(0, 1fr);
+  align-content: start;
+  min-height: 100%;
+  background: light-dark(#eef0ef, #131a22);
+}
+.social .top {
+  grid-column: 1 / -1;
+  box-shadow: 0 1px 3px #0003;
+}
+.social .top .field {
+  flex: 0 1 230px;
+  margin-right: auto;
+}
+.social nav {
+  position: sticky;
+  top: 52px;
+  align-self: start;
+  padding: 14px 6px 14px 10px;
+}
+.social nav span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.social nav .on {
+  background: color-mix(in srgb, var(--own) 14%, transparent);
+  color: var(--own);
+}
+.posts {
+  max-width: 550px;
+  padding: 14px 16px 24px 10px;
+}
+.write,
+.social .post {
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--sheet);
+  box-shadow: 0 1px 2px #0003;
+}
+.write {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+}
+.social .post {
+  overflow: hidden;
+}
+.social .post > p {
+  margin: 8px 14px 0;
+}
+.social .post > .pic {
+  height: 215px;
+  margin-top: 10px;
+}
+.social .by {
+  align-items: center;
+  padding: 12px 14px 0;
+}
+.social .by p {
+  flex: 1;
+  line-height: 1.3;
+}
+.social .by small .icon {
+  width: 12px;
+  height: 12px;
+  vertical-align: -1px;
+}
+.social .post > .numbers {
+  display: flex;
+  gap: 14px;
+  margin-block: 10px;
+  color: var(--soft);
+  font-size: 14px;
+}
+.numbers span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+}
+.numbers .icon {
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--own);
+  color: var(--sheet);
+}
+.social .post footer {
+  display: flex;
+  margin: 0 14px;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+}
+.social .post footer button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--soft);
+  font-weight: 600;
+}
+.social .post footer button:hover {
+  background: var(--page);
+}
+.social .post footer [aria-pressed='true'] {
+  color: var(--own);
+}
+
+/* ---------- the search engine ---------- */
+.engine {
+  --own: light-dark(#c2542d, #f0956f);
+}
+.engine .top {
+  gap: 20px;
+  padding: 16px 20px 12px;
+}
+.engine .field {
+  max-width: 500px;
+  margin-right: auto;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--sheet);
+  box-shadow: 0 1px 5px #0002;
+  color: var(--ink);
+  font-size: 16px;
+}
+.engine .field i {
+  flex: 1;
+}
+.engine .field .icon {
+  color: var(--own);
+}
+.engine .kinds {
+  gap: 24px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--soft);
+}
+.engine .kinds span {
+  padding: 8px 0 10px;
+}
+.engine .kinds .on {
+  border-bottom: 3px solid var(--own);
+  color: var(--ink);
+  font-weight: 650;
+}
+.results {
+  max-width: 640px;
+  padding: 18px 20px 30px;
+}
+.answer {
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, light-dark(#fdeee7, #33251f), light-dark(#eee9fb, #262338));
+}
+.answer h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.answer h4 .icon {
+  fill: var(--own);
+  stroke: none;
+}
+.answer p {
+  margin-top: 10px;
+  font-size: 16px;
+}
+.answer ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+.answer .open {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--sheet) 70%, transparent);
+  font-size: 15px;
+  font-weight: 600;
+}
+.result {
+  margin-top: 24px;
+}
+.from {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.25;
+}
+.from .face {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+.from > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#screen .result h4 {
+  margin: 6px 0 3px;
+  color: light-dark(#1a45a8, #9dbcff);
+  font-size: 20px;
+  font-weight: 500;
+}
+.asked {
+  margin-top: 28px;
+}
+#screen .asked h4 {
+  font-size: 19px;
+}
+.asked p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- the website with videos ---------- */
+.tube {
+  --own: light-dark(#7a3fa0, #c99be8);
+}
+.tube .top .field {
+  max-width: 340px;
+  margin: 0 auto;
+  justify-content: space-between;
+}
+.tube .kinds {
+  padding: 6px 16px 14px;
+}
+.tube .kinds span {
+  padding: 6px 13px;
+  border-radius: 9px;
+  background: var(--page);
+  font-weight: 600;
+}
+.tube .kinds .on {
+  background: var(--ink);
+  color: var(--sheet);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px 16px;
+  padding: 0 16px 26px;
+}
+.card {
+  border-radius: 12px;
+}
+.thumb {
+  position: relative;
+}
+.thumb .pic {
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+}
+.thumb b {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #000c;
+  color: #fff;
+  font-size: 13px;
+}
+.card .by {
+  padding: 10px 4px 4px 0;
+}
+.card .face {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+}
+#screen .card h4 {
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+#screen .card a {
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .tabs button {
+    flex: 1 1 0;
+    gap: 6px;
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+  #screen {
+    height: 560px;
+  }
+  .social {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .social nav,
+  .social .top .field {
+    display: none;
+  }
+  .social .brand,
+  .engine .brand {
+    margin-right: auto;
+  }
+  .posts {
+    padding: 10px 0 20px;
+  }
+  .write,
+  .social .post {
+    margin-bottom: 8px;
+    border-radius: 0;
+  }
+  .social .post > .pic {
+    height: 190px;
+  }
+  .engine .top {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-inline: 14px;
+  }
+  .engine .top .field {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .engine .kinds,
+  .results {
+    padding-inline: 14px;
+  }
+}
