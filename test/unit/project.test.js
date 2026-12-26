@@ -62,7 +62,7 @@ test('every link between documents works', () => {
         .replace(/\s/g, '-')
     );
     for (const [, link] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
-      if (/^https?:/.test(link) || link.includes('issues/new')) continue;
+      if (/^https?:/.test(link) || /issues\/new|\.\/releases$/.test(link)) continue;
       const found = link.startsWith('#') ? anchors.includes(link.slice(1)) : fs.existsSync(path.join(ROOT, path.dirname(file), link));
       if (!found) broken.push(`${file}: ${link}`);
     }

@@ -35,6 +35,8 @@ The three with "ai" in their name are ordinary photos, edited to look like AI pi
 
 ## Methods
 
+- [XLS-R](https://arxiv.org/abs/2111.09296) (Babu and others, 2021): the speech model itself.
+
 The names of the blocks with AI answers on five search engines come from [AI Off](https://github.com/joecool1493/aioff) (MIT, `licenses/aioff-MIT.txt`), version of 14 October 2026.
 
 The labels of eBay come from [its own design guide](https://playbook.ebay.com/foundations/generative-ai).
@@ -78,5 +80,5 @@ Only needed by developers: [ESLint](https://eslint.org) and [Prettier](https://p
 Prefer writing a few lines ourselves. Otherwise only use well-known projects: from an established organisation or with many users, kept up to date for at least a year, and with a clear licence. The pattern detector and SlopTotal don't meet this. The owner of Zeef chose them as experiments, on two conditions: they start switched off, and they never hide anything by themselves.
 
 1. Check that its licence allows sharing it in an MIT project.
-2. Add it to the table above and to the README, with its version.
+2. Add it to the table above, with its version.
 3. Put the licence text in `licenses/`.

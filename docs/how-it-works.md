@@ -1,5 +1,28 @@
 # How Zeef works
 
+```mermaid
+flowchart LR
+  subgraph page [In the web page]
+    content[page/content.js: finds and hides posts]
+    listen[sites/youtube/listen.js: takes sound samples]
+    feed[page/pictures.js: looks at pictures]
+  end
+  subgraph ext [In the extension]
+    background[background/: lists and settings]
+    voice[checks/voice/worker.js: AI voice model]
+    marks[checks/marks/worker.js: marks in pictures]
+    text[checks/text/worker.js: optional AI text model]
+  end
+  store[(Storage on your device)]
+  github[GitHub: lists of channels and artists, site rules]
+  content <--> background
+  listen --> background --> voice
+  feed --> background --> marks
+  content --> background --> text
+  background <--> store
+  github -- once a day --> background
+```
+
 ## The route of a post
 
 1. The website adds a post. A `MutationObserver` in `page/content.js` notices, and waits 0.2 seconds so that many changes become one check.
