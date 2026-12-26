@@ -143,9 +143,6 @@
   "lookHideText": {
     "message": "Het bericht verdwijnt helemaal."
   },
-  "lookDemo": {
-    "message": "Voorbeeld van een pagina met één AI-bericht"
-  },
   "findTitle": {
     "message": "Zelf kiezen"
   },
@@ -1144,5 +1141,29 @@
   },
   "placeMusicShops": {
     "message": "Muziek en winkelen"
+  },
+  "synthidFeed": {
+    "message": "Dit vanzelf doen op sociale media"
+  },
+  "synthidFeedText": {
+    "message": "Controleert de foto’s waar je langs scrolt, één voor één, en zet een merkje op het bericht. Vindt alleen hele foto’s. Je browser vraagt eerst om toestemming."
+  },
+  "patternMark": {
+    "message": "Misschien een AI-foto van $1"
+  },
+  "helpTitle": {
+    "message": "Ideeën en hulp"
+  },
+  "helpText": {
+    "message": "De code van Zeef en de gesprekken erover staan op GitHub. Om iets te schrijven heb je een gratis account nodig, en iedereen kan het lezen."
+  },
+  "helpIdea": {
+    "message": "Een idee insturen"
+  },
+  "helpProblem": {
+    "message": "Een probleem melden"
+  },
+  "helpGithub": {
+    "message": "Zeef op GitHub"
   }
 }

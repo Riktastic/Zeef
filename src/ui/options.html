@@ -36,11 +36,6 @@
   <section data-page="find" data-part="look">
     <h2 data-t="lookTitle"></h2>
     <div class="looks" id="looks" role="radiogroup"></div>
-    <div id="demo" role="img">
-      <div><i></i><i></i><i></i><i></i></div>
-      <div class="ai"><i></i><i></i><i></i><i></i><span class="a"></span><span class="b"></span><span class="c">AI</span></div>
-      <div><i></i><i></i><i></i><i></i></div>
-    </div>
   </section>
 
   <section class="first">
@@ -144,6 +139,7 @@
       <details class="fold computer" data-part="experiments"><summary><b data-t="navExperiments"></b></summary><div>
         <p class="soft" data-t="experimentsText"></p>
         <label class="switch"><b data-t="synthid"></b><span class="soft" data-t="synthidText"></span><input type="checkbox" data-key="synthid"></label>
+        <label class="switch sub"><b data-t="synthidFeed"></b><span class="soft" data-t="synthidFeedText"></span><input type="checkbox" id="synthidFeed"></label>
         <div class="group line"><h4 data-t="guessTitle"></h4><p class="soft" data-t="guessText"></p><p class="soft" data-t="guessAbout"></p>
           <div class="two"><button id="getText" class="button"></button><button id="removeText" class="plain" data-t="guessRemove" hidden></button></div>
           <p id="textInfo" class="soft" role="status"></p></div>
@@ -155,6 +151,12 @@
         <div class="group" data-list="extraLabels" data-add="addLabel"><h4 data-t="labelsTitle"></h4><p class="soft" data-t="labelsText"></p></div>
         <div class="group" data-list="extraHashtags" data-add="addHashtag"><h4 data-t="hashtagsTitle"></h4></div>
       </div></details>
+    </div>
+    <div class="panel group" id="help">
+      <h3 data-t="helpTitle"></h3>
+      <p class="soft" data-t="helpText"></p>
+      <div class="two"><a id="idea" class="button" target="_blank" rel="noreferrer" data-t="helpIdea"></a><a id="problem" class="button" target="_blank" rel="noreferrer" data-t="helpProblem"></a></div>
+      <p><a id="github" target="_blank" rel="noreferrer" data-t="helpGithub"></a></p>
     </div>
     <p class="soft"><span id="version"></span></p>
   </section>

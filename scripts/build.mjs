@@ -91,7 +91,7 @@ for (const [name, manifest] of Object.entries(targets)) {
   // The licences of the libraries ask that their texts travel with every copy.
   for (const file of ['LICENSE', 'THIRD_PARTY.md', 'licenses']) cpSync(file, `${out}/${file}`, { recursive: true });
 
-  const config = { RULES_URL: rulesUrl, HAS_VOICE: voice, EVERY_PAGE };
+  const config = { GITHUB: zeef.github || '', RULES_URL: rulesUrl, HAS_VOICE: voice, EVERY_PAGE };
   writeFileSync(
     `${out}/config.js`,
     `/* Made by scripts/build.mjs. */\nglobalThis.Zeef = Object.assign(globalThis.Zeef || {}, ${JSON.stringify(config, null, 2)});\n`

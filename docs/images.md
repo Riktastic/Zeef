@@ -101,4 +101,6 @@ We also tried it on 19 ordinary photos and 92 cut, resized, mirrored or compress
 
 **Why this doesn't hide pictures in a feed:** at 1 mistake in about 200 photos, somebody who scrolls past a thousand photos would miss several real ones. The search also takes seconds for each picture. And the detector is only a few days old. So it informs, and you decide.
 
+**By itself in a feed (off by default).** The second switch checks the pictures that you scroll past on social media, one at a time. It uses only the detector's quick search, which finds whole pictures, also when the website made them smaller, but not cut ones. A post with a pattern gets the mark "Maybe an AI picture by Google", and stays visible. Measured on a computer with two processor cores: 0.8 seconds for each picture, and no mistakes in 272 versions of 17 ordinary photos. That's too few photos to promise anything.
+
 **Why it stays an experiment:** a new AI model can have another pattern, which the detector then misses. A newer version can be copied to `src/vendor/pattern-detector/`; the README there says how.

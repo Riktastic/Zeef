@@ -156,6 +156,11 @@ if __name__ == '__main__':
         'Google' in d.execute_script('return document.querySelector("#answer").textContent'),
         d.execute_script('return document.querySelector("main").innerText'),
     )
+    found = d.execute_async_script(
+        "const [picture, done] = arguments; browser.runtime.getBackgroundPage().then(w => w.Zeef.findPattern(picture)).then(r => done(r?.maker), e => done(String(e)))",
+        picture,
+    )
+    ok('patterns in a feed: the quick search works in the background', found == 'Google', found)
     d.quit()
     d = start(phone=True)
     d.set_window_size(500, 800)

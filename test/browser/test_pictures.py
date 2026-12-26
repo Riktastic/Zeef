@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 import threading
 
-from common import FIXTURES, TEXT, chromium, extension, extension_page, finish, ok, shot
+from common import FIXTURES, TEXT, chromium, extension, extension_page, finish, ok, shot, until
 
 FEED = ''.join(
     f'<article id={n} data-testid=tweet><p>{n}</p><img src="https://pbs.twimg.com/{f}" width=300></article>'
@@ -38,6 +38,10 @@ FEED += ''.join(
     f'<article id={n} data-testid=tweet><video muted loop autoplay width=300 src="/{f}.webm"></video></article>'
     for n, f in (('starvid', 'star'), ('cleanvid', 'clean'))
 )
+PATTERNS = ''.join(
+    f'<article id={n} data-testid=tweet style="height:300px"><img src="https://pbs.twimg.com/{f}" height=250></article>'
+    for n, f in (('google', 'google-pattern.png'), ('openai', 'openai-pattern.png'), ('photo', 'original.jpg'))
+)
 HOSTS = set()
 
 
@@ -46,7 +50,7 @@ class H(http.server.BaseHTTPRequestHandler):  # answers for every address, also 
         HOSTS.add(self.headers.get('Host', ''))
         f = os.path.join(FIXTURES, self.path.split('/')[-1])
         hit = re.search(r'\.(png|jpg|webm)$', f) and os.path.exists(f)
-        b = open(f, 'rb').read() if hit else ('<!doctype html><body>' + FEED).encode()
+        b = open(f, 'rb').read() if hit else ('<!doctype html><body>' + (PATTERNS if self.path == '/patterns' else FEED)).encode()
         self.send_response(200)
         self.send_header('Content-Type', {'png': 'image/png', 'jpg': 'image/jpeg', 'webm': 'video/webm'}[f[-4:].strip('.')] if hit else 'text/html')
         self.send_header('Content-Length', str(len(b)))
@@ -156,8 +160,19 @@ with chromium(
     fp.wait_for_timeout(300)
     ok('a wrong file is refused', fp.inner_text('#fileInfo') == TEXT['notADatabase'])
     ok('no errors in the settings', not errs2, errs2)
+    # experimental: patterns in a feed. A mark, and nothing is hidden
+    pg.goto('https://x.com/patterns')
+    sw.evaluate('chrome.storage.local.set({synthid:true, synthidFeed:true})')
+    until(pg, lambda: pg.query_selector('#google[data-zeef-guess]') and pg.query_selector('#openai[data-zeef-guess]'), 60)
+    pg.wait_for_timeout(4000)
+    marks = pg.evaluate('Object.fromEntries([...document.querySelectorAll("[data-zeef-guess]")].map(e => [e.id, e.dataset.zeefGuess]))')
+    ok('patterns in a feed: marked by themselves', marks == {n.lower(): TEXT['patternMark'].replace('$1', n) for n in ('Google', 'OpenAI')}, marks)
+    ok('patterns in a feed: nothing is hidden', not pg.query_selector('#google[data-zeef], #openai[data-zeef]'))
+    shot(pg, 'patterns-in-feed')
+    sw.evaluate('chrome.storage.local.set({synthidFeed:false})')
+    pg.wait_for_timeout(1800)
+    ok('patterns in a feed: off again', not pg.query_selector('[data-zeef-guess]'))
     # experimental: the guide for Google's SynthID website
-    sw.evaluate('chrome.storage.local.set({synthid:true})')
     with c.expect_page() as opened:
         sw.evaluate('openSynthid("https://a.example/hidden-mark.png")')
     g = opened.value

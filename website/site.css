@@ -1,0 +1,563 @@
+/* Zeef's website. Colours, letters and buttons come from the extension (ui/ui.css), so both always look the same.
+ * The page is one large kitchen sieve. Yellow only means: this is AI that was caught. */
+:root {
+  --blue: #1b4f9c;
+  --deep: #143c78;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --blue: #163f7d;
+    --deep: #102f5e;
+  }
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--sheet);
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 88px 24px;
+}
+h2 {
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.1;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+.lead {
+  max-width: 60ch;
+  margin-top: 16px;
+  font-size: 19px;
+}
+
+/* ---------- the top ---------- */
+.hero {
+  background: var(--blue);
+  color: #fff;
+}
+.hero a {
+  color: #fff;
+}
+.hero nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 24px;
+}
+.hero nav a {
+  padding: 10px 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+.hero nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.hero nav .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font-size: 23px;
+  font-weight: 750;
+}
+.hero :focus-visible {
+  outline-color: #fff;
+}
+.intro {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 44px 24px 56px;
+}
+.intro h1 {
+  max-width: 11ch;
+  font-size: clamp(46px, 6.4vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 780;
+}
+.intro p {
+  max-width: 24em;
+  margin-top: 24px;
+  font-size: 20px;
+}
+.intro .go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+}
+.go a {
+  padding: 13px 0;
+  font-weight: 650;
+  text-underline-offset: 5px;
+}
+.go .main {
+  padding: 13px 28px;
+  border-radius: 30px;
+  background: #fff;
+  color: #1b4f9c;
+  text-decoration: none;
+}
+.go .main:hover {
+  background: #dfe9f8;
+}
+
+/* ---------- the demo ---------- */
+#stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px 72px;
+}
+/* The sieve lies behind everything. Its bowl is beside the title, and its handle leaves the page. */
+.sieve {
+  position: absolute;
+  z-index: 0;
+  left: calc(50% + 24px);
+  top: -440px;
+  width: 960px;
+  height: 960px;
+  pointer-events: none;
+}
+.hero {
+  position: relative;
+  overflow: clip;
+}
+.hero nav,
+.intro > * {
+  position: relative;
+  z-index: 1;
+}
+.window,
+#stage aside,
+.note {
+  position: relative;
+  z-index: 1;
+}
+.window {
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 24px 60px #0a1f4470;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px 10px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.tabs b {
+  margin-right: auto;
+  font-size: 18px;
+}
+.tabs button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  font-weight: 600;
+}
+.tabs button:not([aria-pressed='true']):hover {
+  background: var(--page);
+}
+.tabs [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--sheet);
+}
+.window :focus-visible {
+  outline-color: var(--rim);
+}
+#screen {
+  height: 640px;
+  overflow: auto;
+  padding: 18px 22px;
+  overscroll-behavior: auto;
+}
+#screen:focus-visible {
+  outline-offset: -3px;
+}
+.post {
+  padding: 14px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.post[data-zeef='bar'] {
+  margin: 8px 0;
+  border: 0;
+}
+.post > p {
+  margin-top: 10px;
+}
+#screen a {
+  color: inherit;
+}
+.by {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.by span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+}
+.by p {
+  line-height: 1.25;
+}
+.by a {
+  font-weight: 700;
+  text-decoration: none;
+}
+.by small,
+.result small {
+  display: block;
+  color: var(--soft);
+  font-size: 14px;
+}
+.pic {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 12px;
+}
+.post .label {
+  color: var(--soft);
+  font-size: 15px;
+}
+.query {
+  padding: 12px 20px;
+  border: 2px solid var(--line);
+  border-radius: 26px;
+}
+#screen h4 {
+  font-size: 18px;
+}
+.answer {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--page);
+}
+.answer p,
+.result p {
+  margin-top: 4px;
+}
+.result {
+  margin-top: 22px;
+}
+.result h4 {
+  color: var(--rim);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px 18px;
+}
+.card {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+}
+.post:not(.card) .pic {
+  height: 190px;
+}
+.card .pic {
+  margin: 0;
+}
+.card h4 {
+  margin: 10px 0 8px;
+  line-height: 1.25;
+}
+.card .by span {
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+}
+.length {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: #14233a;
+  color: #fff;
+  font-size: 14px;
+}
+
+/* ---------- beside it: the popup of the extension ---------- */
+#stage aside {
+  display: grid;
+  gap: 16px;
+}
+#stage .popup {
+  width: auto;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--page);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.45;
+  box-shadow: 0 24px 60px #0a1f4470;
+}
+#stage .popup :focus-visible {
+  outline-color: var(--rim);
+  outline-offset: -3px;
+}
+/* What only makes sense in a browser, or on another page of the demo. */
+#stage :is(#options, #check, #siteRow),
+#stage:not([data-page='search']) #aiRow,
+#stage[data-page='search'] #post {
+  display: none !important;
+}
+#stage .popup .sheet > * {
+  border-top: 0 !important;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 18px 18px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 24px 60px #0a1f4470;
+}
+.choices legend {
+  float: left;
+  grid-column: 1 / -1;
+  padding: 0;
+  font-weight: 700;
+}
+.choices label {
+  position: relative;
+  cursor: pointer;
+}
+.choices input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choices span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  font-weight: 600;
+}
+.choices :checked + span {
+  border-color: var(--rim);
+  background: var(--rim);
+  color: var(--on-rim);
+}
+.choices :focus-visible + span {
+  outline: 3px solid var(--rim);
+  outline-offset: 2px;
+}
+.note {
+  grid-column: 1;
+  max-width: 68ch;
+  font-size: 16px;
+}
+
+/* ---------- the rest of the page ---------- */
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0 56px;
+  margin: 40px 0 0;
+}
+dl > div {
+  padding: 22px 0 26px;
+  border-top: 2px solid var(--rim);
+}
+dt {
+  font-size: 22px;
+  font-weight: 750;
+}
+dd {
+  margin: 6px 0 0;
+}
+.blue {
+  background: var(--deep);
+  color: #fff;
+}
+.two-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 48px 72px;
+}
+.two-parts p {
+  max-width: 52ch;
+  margin-top: 16px;
+  font-size: 19px;
+}
+.limits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.6fr);
+  gap: 32px 48px;
+  margin: 36px 0 28px;
+}
+.big b {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--rim);
+  font-size: clamp(44px, 5.4vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.limits ul {
+  margin: 0;
+  padding: 4px 0 0 20px;
+}
+.limits li + li {
+  margin-top: 10px;
+}
+.sheet-band {
+  background: var(--page);
+}
+.ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 36px 48px;
+  margin-top: 40px;
+}
+.ways h3 {
+  font-size: 22px;
+  font-weight: 750;
+}
+.ways ol {
+  margin: 12px 0 0;
+  padding-left: 22px;
+}
+.ways li + li {
+  margin-top: 8px;
+}
+.ways p {
+  margin-top: 12px;
+}
+code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--sheet);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+.thanks p {
+  max-width: 72ch;
+  margin-top: 16px;
+}
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-block: 36px;
+}
+footer a + a {
+  margin-left: 22px;
+}
+
+@media (max-width: 960px) {
+  #stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #stage aside {
+    order: -1;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .sieve {
+    left: 24%;
+    top: -30px;
+  }
+  .limits {
+    grid-template-columns: 1fr 1fr;
+  }
+  .limits ul {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .wrap {
+    padding: 60px 18px;
+  }
+  .hero nav,
+  .intro {
+    padding-inline: 18px;
+  }
+  .hero nav a:not(.logo) {
+    font-size: 16px;
+  }
+  .hero nav .logo {
+    flex-basis: 100%;
+  }
+  .hero nav {
+    gap: 0 18px;
+  }
+  .intro {
+    padding-top: 24px;
+  }
+  #stage {
+    padding-inline: 12px;
+  }
+  .note {
+    padding: 0 6px;
+  }
+  .tabs {
+    padding: 8px 10px 8px 16px;
+  }
+  .tabs button {
+    padding: 8px 11px;
+  }
+  .post:not(.card) .pic {
+    height: 130px;
+  }
+  #screen {
+    height: 520px;
+    padding: 14px 16px;
+  }
+  .limits {
+    grid-template-columns: 1fr;
+  }
+  footer a + a {
+    margin-left: 0;
+  }
+  footer p:last-child {
+    display: grid;
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

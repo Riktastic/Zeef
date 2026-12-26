@@ -143,9 +143,6 @@
   "lookHideText": {
     "message": "Der Beitrag verschwindet ganz."
   },
-  "lookDemo": {
-    "message": "Beispiel einer Seite mit einem KI-Beitrag"
-  },
   "findTitle": {
     "message": "Selbst auswählen"
   },
@@ -1144,5 +1141,29 @@
   },
   "placeMusicShops": {
     "message": "Musik und Einkaufen"
+  },
+  "synthidFeed": {
+    "message": "Das in sozialen Medien automatisch tun"
+  },
+  "synthidFeedText": {
+    "message": "Prüft die Bilder, an denen du vorbeiscrollst, eins nach dem anderen, und markiert den Beitrag. Findet nur ganze Bilder. Dein Browser fragt zuerst um Erlaubnis."
+  },
+  "patternMark": {
+    "message": "Vielleicht ein KI-Bild von $1"
+  },
+  "helpTitle": {
+    "message": "Ideen und Hilfe"
+  },
+  "helpText": {
+    "message": "Der Code von Zeef und die Diskussionen stehen auf GitHub. Zum Schreiben brauchst du ein kostenloses Konto, und alle können es lesen."
+  },
+  "helpIdea": {
+    "message": "Idee vorschlagen"
+  },
+  "helpProblem": {
+    "message": "Problem melden"
+  },
+  "helpGithub": {
+    "message": "Zeef auf GitHub"
   }
 }

@@ -20,6 +20,12 @@ The list of AI channels (AiSList) is for non-commercial use only. Zeef must stay
 3. Protect `main` (*Settings*, *Rules*): that file reaches every user.
 4. To release: describe the version in `CHANGELOG.md`, raise `version` in `package.json`, and push a tag such as `v0.10.0`. GitHub makes a release with the four files.
 
+## The website
+
+`website/` is a page with a live demo, which runs the same files as the extension. `npm run website` writes it to `dist/website`; open it with a small web server, such as `npx serve dist/website`.
+
+To put it online: *Settings*, *Pages*, *Source*: **GitHub Actions**. Then start *website* once under *Actions*. After that, every change on `main` updates it. The address becomes `https://<owner>.github.io/<project>/`. GitHub only offers this for public repositories, or for private ones with a paid plan. The website itself is always public.
+
 ## Checklist before every release
 
 The automatic tests use small copies of each site. They can't notice that a site changed, so check by hand, signed in:

@@ -27,7 +27,7 @@ Everything is checked on your own device. There is no account, no server and no 
 | Long posts and texts, as an experiment | Whether the writing looks like AI, in English and Dutch. Needs a download of 597 MB |
 | Social feeds, if you switch it on | Pictures with an AI mark, and videos with Google's AI star in the corner |
 | Any image, when you ask | Whether the file or its pixels carry an AI mark, including Content Credentials (C2PA) |
-| Any image, as an experiment | Whether it has the invisible pattern of Google's or OpenAI's picture AI, checked on your own computer |
+| Any image, as an experiment | Whether it has the invisible pattern of Google's or OpenAI's picture AI, checked on your own computer. If you switch it on, also by itself in your feed, with a mark on the post |
 
 You choose what happens to an AI post:
 
@@ -80,7 +80,7 @@ Zeef's button opens a small window:
 | Blocking | Move the slider, choose what happens to AI posts, or switch each check on or off yourself |
 | Database | Search everything Zeef saved and the downloaded lists, see why something is hidden, and remove it. Also the statistics |
 | Give back | Suggest what you hid to the makers of the lists, or report a mistake on a list |
-| More | Updates, experiments (computers only), filter lists made for uBlock Origin, and extra words to look for |
+| More | Updates, experiments (computers only), filter lists made for uBlock Origin, extra words to look for, and links to suggest an idea or report a problem |
 
 On a computer you can also right-click a video, post, picture or selected text to add it to your database, and a channel or account to hide it.
 
@@ -202,6 +202,7 @@ You need [Node.js](https://nodejs.org) 22.2 or newer. The extension itself has n
 ```bash
 npm run build           # writes dist/edge and dist/firefox
 npm test                # quick tests
+npm run website         # writes the website with the live demo to dist/website
 npm run package         # makes the files for the stores, in release/
 ```
 

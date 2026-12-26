@@ -4,6 +4,7 @@
 /* ---------- questions from the tabs and the popup ---------- */
 
 let looking = Promise.resolve(); // the queue of pictures
+let searching = Promise.resolve(); // the same for the patterns in pictures
 const handlers = {
   /** Which of these channels should be hidden, and why? */
   async check({ keys }) {
@@ -53,6 +54,17 @@ const handlers = {
   look({ url }) {
     const job = looking.then(async () => ((await api.permissions.contains({ origins: [new URL(url).origin + '/*'] })) ? look(url) : null));
     looking = job.catch(() => {});
+    return job;
+  },
+  /** Does this picture from a feed have a pattern of Google or OpenAI? Never used to hide anything. */
+  pattern({ url }) {
+    const job = searching.then(async () => {
+      if (!(await api.permissions.contains({ origins: [new URL(url).origin + '/*'] }))) return null;
+      if (Z.findPattern) return Z.findPattern(url); // Firefox
+      await openEngine();
+      return chrome.runtime.sendMessage({ type: 'engine-pattern', url }); // Edge
+    });
+    searching = job.catch(() => {});
     return job;
   },
   /** Remembers a post: its text, and its pictures when Zeef is allowed to download them. */

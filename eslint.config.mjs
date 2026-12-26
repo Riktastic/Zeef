@@ -33,6 +33,8 @@ export default [
     languageOptions: { sourceType: 'script', globals: { ...globals.browser, ...globals.webextensions, ...globals.worker, Zeef: 'writable' } },
     rules: { eqeqeq: 'error', 'no-var': 'error', 'prefer-const': 'error', 'no-implied-eval': 'error', 'no-eval': 'error' }
   },
+  { files: ['website/*.js'], languageOptions: { sourceType: 'script', globals: globals.browser } },
+  { files: ['src/checks/marks/patterns-frame.js'], languageOptions: { sourceType: 'module' } },
   {
     files: ['src/background/*.js'],
     languageOptions: { globals: names(background, 'writable') },

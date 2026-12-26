@@ -143,9 +143,6 @@
   "lookHideText": {
     "message": "La publication disparaît complètement."
   },
-  "lookDemo": {
-    "message": "Exemple d’une page avec une publication IA"
-  },
   "findTitle": {
     "message": "Choisir vous-même"
   },
@@ -1144,5 +1141,29 @@
   },
   "placeMusicShops": {
     "message": "Musique et achats"
+  },
+  "synthidFeed": {
+    "message": "Le faire automatiquement sur les réseaux sociaux"
+  },
+  "synthidFeedText": {
+    "message": "Vérifie une par une les images que vous faites défiler et ajoute une marque à la publication. Ne trouve que les images entières. Votre navigateur demande d’abord l’autorisation."
+  },
+  "patternMark": {
+    "message": "Peut-être une image IA de $1"
+  },
+  "helpTitle": {
+    "message": "Idées et aide"
+  },
+  "helpText": {
+    "message": "Le code de Zeef et les discussions sont sur GitHub. Il faut un compte gratuit pour écrire, et tout le monde peut lire."
+  },
+  "helpIdea": {
+    "message": "Proposer une idée"
+  },
+  "helpProblem": {
+    "message": "Signaler un problème"
+  },
+  "helpGithub": {
+    "message": "Zeef sur GitHub"
   }
 }

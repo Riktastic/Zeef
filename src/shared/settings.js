@@ -20,6 +20,7 @@
     images: false, // look for AI marks in pictures and videos of a feed; needs an extra permission
     aiText: false, // experimental: guess whether a text was written by AI; on after the model is downloaded
     synthid: false, // experimental: help with checking a picture on Google's SynthID website
+    synthidFeed: false, // experimental: also look for those patterns in the pictures of a feed; needs an extra permission
     everyPage: false, // check the text of every page; needs an extra permission
     trustedSites: [], // websites whose text is not checked automatically
     autoRules: true, // download newer site rules once a day

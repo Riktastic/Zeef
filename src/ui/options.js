@@ -143,9 +143,17 @@ Zeef.settings = async function () {
   addEventListener('hashchange', openSection);
   openSection();
 
-  /* ---------- the four looks, with an example ---------- */
+  /* ---------- the four looks, each with a small drawing of it ---------- */
+  /** Three posts. The middle one is by AI, and ui.css draws what this look does to it. */
+  function example(look) {
+    const post = (className = '') => make('span', { className }, make('i'), make('i'), make('i'));
+    const box = make('span', { className: 'example' }, post(), post('ai'), post());
+    box.dataset.look = look;
+    box.setAttribute('aria-hidden', true); // the text beside it says the same
+    return box;
+  }
+
   $('looks').setAttribute('aria-label', t('lookTitle'));
-  $('demo').setAttribute('aria-label', t('lookDemo'));
   $('looks').append(
     ...[
       ['bar', 'lookBar'],
@@ -161,18 +169,14 @@ Zeef.settings = async function () {
           name: 'look',
           value: look,
           checked: cfg.mode === look,
-          onchange: () => {
-            store.set({ mode: look });
-            $('demo').dataset.look = look;
-          }
+          onchange: () => store.set({ mode: look })
         }),
         make('b', {}, t(name)),
-        make('span', { className: 'soft' }, t(`${name}Text`))
+        make('span', { className: 'soft' }, t(`${name}Text`)),
+        example(look)
       )
     )
   );
-  $('demo').dataset.look = cfg.mode;
-  document.querySelector('#demo .a').textContent = document.querySelector('#demo .b').textContent = `AI, ${t('clickToShow')}`;
 
   /* ---------- lists: accounts, channels, labels, hashtags ---------- */
   // How a line is shown, and how typed text is checked. '' means: not valid.
@@ -269,7 +273,8 @@ Zeef.settings = async function () {
   // The browser only allows the question directly after a click, so nothing may come before it.
   for (const [key, origins] of [
     ['everyPage', ['*://*/*']],
-    ['images', Z.pictureOrigins()]
+    ['images', Z.pictureOrigins()],
+    ['synthidFeed', Z.pictureOrigins()]
   ]) {
     api.permissions.contains({ origins }).then(yes => {
       $(key).checked = !!cfg[key] && yes;
@@ -314,6 +319,13 @@ Zeef.settings = async function () {
     ready => showModel(ready && cfg.aiText),
     () => showModel(false)
   );
+
+  /* ---------- help and ideas ---------- */
+  // "GITHUB" comes from package.json, see scripts/build.mjs. The forms are in .github/ISSUE_TEMPLATE.
+  $('help').hidden = !Z.GITHUB;
+  $('github').href = `https://github.com/${Z.GITHUB}`;
+  $('idea').href = `https://github.com/${Z.GITHUB}/issues/new?template=idea.md`;
+  $('problem').href = `https://github.com/${Z.GITHUB}/issues/new?template=wrong.md`;
 
   /* ---------- voices and updates ---------- */
   function heard() {
@@ -365,7 +377,7 @@ Zeef.settings = async function () {
     for (const [k, c] of Object.entries(changes)) if (k in Z.DEFAULTS) Object.assign(cfg, Z.clean({ [k]: c.newValue }, [k]));
     cfg.voice ??= !phone;
     for (const el of document.querySelectorAll('[data-key]')) el.checked = cfg[el.dataset.key];
-    for (const key of ['images', 'everyPage']) if (changes[key]) $(key).checked = cfg[key];
+    for (const key of ['images', 'synthidFeed', 'everyPage']) if (changes[key]) $(key).checked = cfg[key];
     showLevel();
     showOwnAi();
     if (changes.stats) Z.showStats();

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Zeef: hide AI-made posts, videos and answers</title>
+<meta name="description" content="A free browser extension that hides posts, videos and answers made by AI. Try the real filter on this page.">
+<meta property="og:title" content="Zeef, a sieve for the internet">
+<meta property="og:description" content="Hides posts, videos and answers made by AI. Free, open source, and everything happens on your own device.">
+<meta property="og:image" content="preview.png">
+<link rel="icon" href="assets/icon128.png">
+<link rel="stylesheet" href="ui/ui.css">
+<link rel="stylesheet" href="page/content.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hero">
+  <nav aria-label="Zeef">
+    <a class="logo" href="#top" id="top"><img src="logo.svg" alt="" width="40" height="40">Zeef</a>
+    <a href="#finds">What it finds</a><a href="#limits">Limits</a><a href="#install">Install</a><a href="https://github.com/Riktastic/Zeef">GitHub</a>
+  </nav>
+  <div class="intro">
+    <h1>A sieve for the internet</h1>
+    <p>Posts, videos and answers made by AI can look real and still be wrong. Zeef takes them out while you browse. It’s free, open source, and works on your own device.</p>
+    <p class="go"><a class="main" href="#install">Install Zeef</a><a href="#stage">Try it here first</a></p>
+  </div>
+
+  <!-- The live demo. "popup" is replaced by the popup of the extension; see scripts/website.mjs. -->
+  <div id="stage">
+    <svg class="sieve" viewBox="0 0 1000 1000" aria-hidden="true">
+      <defs><pattern id="mesh" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M17 0V34M0 17H34" stroke="#8fb0e3" stroke-width="3"/></pattern></defs>
+      <path d="M700 700L1000 1000" stroke="#fff" stroke-width="96" stroke-linecap="round"/>
+      <circle cx="420" cy="420" r="385" fill="#1b4f9c"/><circle cx="420" cy="420" r="385" fill="url(#mesh)"/>
+      <circle cx="420" cy="420" r="385" fill="none" stroke="#fff" stroke-width="46"/>
+    </svg>
+    <div class="window">
+      <div class="tabs"><b>Dorpsplein</b><button type="button" value="feed">Feed</button><button type="button" value="search">Search</button><button type="button" value="videos">Videos</button></div>
+      <div id="screen" tabindex="0" role="region" aria-label="A made-up website, to try Zeef on"></div>
+    </div>
+    <aside aria-label="Zeef’s button">
+      <div class="popup">
+<!-- popup -->
+      </div>
+      <fieldset class="choices">
+        <legend>What should happen to AI posts?</legend>
+        <label><input type="radio" name="mode" value="bar" checked><span data-t="lookBar"></span></label>
+        <label><input type="radio" name="mode" value="blur"><span data-t="lookBlur"></span></label>
+        <label><input type="radio" name="mode" value="icon"><span data-t="lookIcon"></span></label>
+        <label><input type="radio" name="mode" value="hide"><span data-t="lookHide"></span></label>
+      </fieldset>
+    </aside>
+    <p class="note">This is Zeef’s real code, version {version}. The website, its people and its posts are made up. Click a hidden post to read it.</p>
+  </div>
+</header>
+
+<main>
+  <section id="finds" class="wrap">
+    <h2>What it finds</h2>
+    <p class="lead">Zeef hides something when there is a clear reason, and always tells you which one. When it isn’t sure, the post stays.</p>
+    <dl>
+      <div><dt>YouTube</dt><dd>Videos of known AI channels, videos that YouTube labels as AI, and voices that sound like AI while you watch.</dd></div>
+      <div><dt>Social media</dt><dd>Posts labelled as AI, posts with tags such as #aiart, and text a chatbot left behind. On Facebook, Instagram, Threads, TikTok, X, Reddit, LinkedIn and Pinterest.</dd></div>
+      <div><dt>Search engines</dt><dd>The AI answer above the results, and pictures from websites for AI pictures. In Google, Bing, DuckDuckGo, Yahoo, Brave and Ecosia.</dd></div>
+      <div><dt>Music</dt><dd>Known AI artists on the websites of Spotify and YouTube Music.</dd></div>
+      <div><dt>Web shops</dt><dd>Summaries of reviews written by AI, on Amazon and eBay. The reviews of people stay.</dd></div>
+      <div><dt>What you mark</dt><dd>Hide a post, and Zeef also hides its copies. It’s your own database, and it stays on your device.</dd></div>
+    </dl>
+  </section>
+
+  <section class="blue">
+    <div class="wrap two-parts">
+      <div><h2>Not against AI</h2><p>Zeef leaves AI tools alone, such as ChatGPT. Do you use Gemini, Copilot or Grok yourself? Choose it once, and Zeef keeps its answers. It only takes out what others publish as if a person made it.</p></div>
+      <div><h2>Nothing leaves your device</h2><p>There is no account, no server of ours and no tracking. Zeef downloads public lists once a day and compares them on your own computer or phone.</p></div>
+    </div>
+  </section>
+
+  <section id="limits" class="wrap">
+    <h2>What it can’t do</h2>
+    <div class="limits">
+      <p class="big"><b>56%</b> of AI voices recognised, in short samples from voice generators it learned from</p>
+      <p class="big"><b>0 of 60</b> recorded business calls with real people wrongly called AI</p>
+      <ul>
+        <li>AI without a label, a tag or a place on a list usually stays visible.</li>
+        <li>Popular paid voices, such as those of ElevenLabs, were not tested.</li>
+        <li>Lists are made by people and can be wrong. One click shows somebody again, for good.</li>
+        <li>On phones, listening for AI voices starts switched off, because it costs battery.</li>
+      </ul>
+    </div>
+    <p><a href="https://github.com/Riktastic/Zeef/blob/main/docs/voice.md">See how we tested</a></p>
+  </section>
+
+  <section id="install" class="sheet-band">
+    <div class="wrap">
+      <h2>Install Zeef</h2>
+      <p class="lead">Zeef isn’t in the stores yet, so it takes a few more clicks than usual. <a href="https://github.com/Riktastic/Zeef/releases">Get the file for your browser</a> first.</p>
+      <div class="ways">
+        <div><h3>Edge or Chrome</h3><ol><li>Unzip the file in a folder that you will keep.</li><li>Open <code>edge://extensions</code> or <code>chrome://extensions</code>.</li><li>Switch on <b>Developer mode</b>.</li><li>Choose <b>Load unpacked</b> and pick the folder.</li></ol></div>
+        <div><h3>Firefox</h3><ol><li>Open <code>about:debugging#/runtime/this-firefox</code>.</li><li>Choose <b>Load Temporary Add-on</b> and pick the file.</li></ol><p>Firefox forgets it when you close the browser, until Zeef is in the Firefox store.</p></div>
+        <div><h3>Android</h3><p>Zeef is made for Firefox on Android too. You can install it there once it is in the Firefox store.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap thanks">
+    <h2>Made possible by</h2>
+    <p>Zeef uses lists that others keep up to date for free: <a href="https://github.com/Override92/AiSList">AiSList</a> for YouTube channels, <a href="https://github.com/gounetmusic/loved-music-ai-artists">loved.music</a> and <a href="https://github.com/xoundbyte/soul-over-ai">Soul Over AI</a> for artists, <a href="https://github.com/Stevoisiak/Stevos-AI-Blocklist">Stevo’s AI Blocklist</a> for AI buttons, and the <a href="https://github.com/laylavish/uBlockOrigin-HUGE-AI-Blocklist">Huge AI Blocklist</a> for picture websites. Zeef helps you to send them what you find.</p>
+  </section>
+</main>
+
+<footer class="hero">
+  <div class="wrap"><p>Zeef is Dutch for sieve. Made by Rik, MIT licence.</p>
+  <p><a href="https://github.com/Riktastic/Zeef">Code</a><a href="https://github.com/Riktastic/Zeef/blob/main/PRIVACY.md">Privacy</a><a href="https://github.com/Riktastic/Zeef/issues">Report a problem</a><a href="https://github.com/Riktastic/Zeef/blob/main/THIRD_PARTY.md">Libraries and licences</a></p></div>
+</footer>
+<script src="zeef.js"></script>
+</body>
+</html>

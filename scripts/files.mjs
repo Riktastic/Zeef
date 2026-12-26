@@ -72,4 +72,11 @@ const BACKGROUND = [
 
 /** Edge does heavy work in a hidden page (background/engine.html). Firefox does it in the background itself. */
 export const BACKGROUND_EDGE = BACKGROUND;
-export const BACKGROUND_FIREFOX = ['shared/thread.js', 'checks/voice/engine.js', 'checks/text/engine.js', 'checks/marks/look.js', ...BACKGROUND];
+export const BACKGROUND_FIREFOX = [
+  'shared/thread.js',
+  'checks/voice/engine.js',
+  'checks/text/engine.js',
+  'checks/marks/look.js',
+  'checks/marks/patterns.js',
+  ...BACKGROUND
+];

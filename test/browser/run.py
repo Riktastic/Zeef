@@ -23,6 +23,7 @@ TESTS = [
     ('failures', True, ''),
     ('pictures', True, ''),
     ('text', True, ''),
+    ('website', True, ''),
     ('voice', CLIPS, 'CLIP_AI and CLIP_HUMAN (a video with an AI voice and one with a person)'),
     ('firefox', bool(os.environ.get('GECKODRIVER')), 'GECKODRIVER (the path to geckodriver)'),
     ('voice_firefox', CLIPS and bool(os.environ.get('GECKODRIVER')), 'GECKODRIVER, CLIP_AI, CLIP_HUMAN and a sound device'),

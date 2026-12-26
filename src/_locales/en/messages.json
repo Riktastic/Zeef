@@ -143,9 +143,6 @@
   "lookHideText": {
     "message": "The post disappears completely."
   },
-  "lookDemo": {
-    "message": "Example of a page with one AI post"
-  },
   "findTitle": {
     "message": "Choose for yourself"
   },
@@ -1144,5 +1141,29 @@
   },
   "placeMusicShops": {
     "message": "Music and shopping"
+  },
+  "synthidFeed": {
+    "message": "Do this by itself on social media"
+  },
+  "synthidFeedText": {
+    "message": "Checks the pictures you scroll past, one at a time, and puts a mark on the post. Finds only whole pictures. Your browser asks for permission first."
+  },
+  "patternMark": {
+    "message": "Maybe an AI picture by $1"
+  },
+  "helpTitle": {
+    "message": "Ideas and help"
+  },
+  "helpText": {
+    "message": "Zeef’s code and discussions are on GitHub. You need a free account to write something, and everybody can read it."
+  },
+  "helpIdea": {
+    "message": "Suggest an idea"
+  },
+  "helpProblem": {
+    "message": "Report a problem"
+  },
+  "helpGithub": {
+    "message": "Zeef on GitHub"
   }
 }

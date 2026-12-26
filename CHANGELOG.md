@@ -1,5 +1,11 @@
 # Changes
 
+## 0.23.0
+- The four choices for AI posts each have a small drawing of what you will see.
+- Experiment: looks for the invisible patterns of Google and OpenAI by itself in the pictures of your feed, and puts a mark on the post. Off until you switch it on, and it never hides anything.
+- Links to GitHub in the settings: suggest an idea, or report a problem.
+- A website with a live demo that runs Zeef's own code (`website/`).
+
 ## 0.22.0
 - *AI you use yourself*: do you use or pay for Gemini, Copilot, Grok or another AI in a website? Choose it in the settings or in the popup, and Zeef leaves its answers and buttons alone. AI posts and videos by others stay hidden.
 - The check of every page stays silent on websites where you talk to an AI yourself, such as ChatGPT and Gemini.

@@ -500,10 +500,6 @@ h4 {
   color: var(--rim);
   font-weight: 700;
 }
-/* The settings are shorter without the example. */
-body:not(.welcome) #demo {
-  display: none;
-}
 /* Only for people who listen to the page. */
 .unseen {
   position: absolute;
@@ -559,7 +555,7 @@ body:not(.welcome) .first {
 }
 .look {
   display: grid;
-  grid-template-columns: 24px 1fr;
+  grid-template-columns: 24px 1fr 92px;
   align-content: start;
   grid-template-rows: auto 1fr;
   gap: 0 10px;
@@ -586,85 +582,66 @@ body:not(.welcome) .first {
 .look input:focus-visible {
   outline: 0;
 }
-/* The example feed: a drawing that shows the chosen look. */
-#demo {
-  margin-top: 8px;
-  padding: 18px;
-  border-radius: 14px;
-  background: var(--sheet);
+/* A small drawing of each look: three posts, of which the middle one is by AI. */
+.example {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
   display: grid;
-  gap: 10px;
-}
-#demo > div {
-  position: relative;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  display: grid;
-  gap: 7px;
-  grid-template-columns: 34px 1fr;
-  overflow: hidden;
-}
-#demo i {
-  display: block;
-  height: 9px;
-  border-radius: 5px;
-  background: var(--line);
-}
-#demo i:first-child {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  grid-row: span 3;
-}
-#demo i:last-child {
-  width: 62%;
-}
-#demo .ai i {
-  background: color-mix(in srgb, var(--grain) 60%, var(--line));
-}
-#demo .ai span {
-  display: none;
-  position: absolute;
-  font-size: 14px;
-  font-weight: 600;
-}
-#demo[data-look='bar'] .ai {
-  height: 40px;
-}
-#demo[data-look='bar'] .ai span {
-  display: flex;
-  inset: 0;
-  align-items: center;
-  padding: 0 14px;
+  align-content: center;
+  gap: 5px;
+  width: 92px;
+  height: 84px;
+  padding: 7px;
+  border-radius: 8px;
   background: var(--page);
-  color: var(--soft);
 }
-#demo[data-look='blur'] .ai i {
-  filter: blur(7px);
-}
-#demo[data-look='blur'] .ai .b {
+.example > span {
+  position: relative;
   display: grid;
-  inset: 0;
-  place-items: center;
+  grid-template-columns: 12px 1fr;
+  gap: 3px 5px;
+  padding: 4px;
+  border-radius: 4px;
+  background: var(--sheet);
 }
-#demo[data-look='icon'] .ai .c {
-  display: block;
-  top: 8px;
-  right: 8px;
-  padding: 1px 9px;
-  border-radius: 10px;
+.example i {
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--soft) 45%, var(--sheet));
+}
+.example i:first-child {
+  grid-row: span 2;
+  height: 11px;
+  border-radius: 50%;
+}
+.example .ai i {
+  background: var(--grain);
+}
+.example[data-look='bar'] .ai {
+  height: 7px;
+  padding: 0;
+  background: color-mix(in srgb, var(--grain) 55%, var(--sheet));
+}
+.example[data-look='bar'] .ai i,
+.example[data-look='hide'] .ai {
+  display: none;
+}
+.example[data-look='blur'] .ai i {
+  filter: blur(3px);
+}
+.example[data-look='icon'] .ai::after {
+  content: 'AI';
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  padding: 0 5px;
+  border-radius: 7px;
   background: var(--grain);
   color: #14233a;
-}
-#demo[data-look='blur'] .a,
-#demo[data-look='icon'] .a,
-#demo[data-look='bar'] .ai .b,
-#demo[data-look='bar'] .ai .c {
-  display: none;
-}
-#demo[data-look='hide'] .ai {
-  display: none;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
 }
 
 .list {
@@ -957,4 +934,15 @@ a.button {
 }
 .group.line {
   border-top: 1px solid var(--line);
+}
+
+/* Links to GitHub, at the end of the settings. */
+#help {
+  padding: 18px 20px 20px;
+}
+#help > * + * {
+  margin-top: 8px;
+}
+#help .two {
+  margin-top: 14px;
 }
