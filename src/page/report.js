@@ -43,7 +43,11 @@
     'status',
     'search',
     'groups',
-    'video'
+    'video',
+    'artist',
+    'album',
+    'track',
+    'playlist'
   ]);
   const AI = /(^|[^\p{L}])(ai|a\.i\.|ki|ia)([^\p{L}]|$)|kunstmatig|artificial|synthe|genera|gegenereerd/iu;
 

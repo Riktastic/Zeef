@@ -1,5 +1,7 @@
 """Small copies of the page structures Zeef works on. They contain no text from the real sites."""
 
+import re
+
 ID = 'UC' + 'abcde12345-_ABCDEFG12Z'
 vid = lambda ch, t: (
     f'<ytd-rich-item-renderer style="display:block;height:200px"><a href="/watch?v={t}">{t}</a><a href="{ch}">x</a></ytd-rich-item-renderer>'
@@ -43,3 +45,71 @@ AI_LABEL = '''<span class="ytAttributedStringHost ytListItemViewModelTrailingLab
 <a class="ytAttributedStringLink" role="button" tabindex="0">Made with AI<span class="ytAttributedStringInlineBlockMod"><span class="ytIconWrapperHost" role="img" aria-label="" aria-hidden="true"></span></span></a></span></span>'''
 LIST = '# header\n@SlopFarm\n' + ''.join(f'@filler{i}\n' for i in range(150))
 LIST_IDS = ID + '\n'
+# A search for pictures, as on 26 December 2026. The third picture has only a link to its larger version.
+P['www.google.com/imagesearch'] = (
+    '<div id=rcnt><div id=center_col>'
+    + ''.join(
+        f'<div id={i} {a} style="width:200px;height:150px"><h3>castle</h3>{b}</div>'
+        for i, a, b in (
+            ('ai', 'data-lpage="https://www.midjourney.com/jobs/1"', ''),
+            ('human', 'data-lpage="https://en.wikipedia.org/wiki/Castle"', ''),
+            ('about', 'data-lpage="https://news.example/midjourney.com-review"', ''),
+        )
+    )
+    + '</div></div>'
+)
+bing = lambda i, page, picture: (
+    f"""<li><div class=iuscp id={i} style="position:absolute;top:0;width:200px;height:150px"><div class=imgpt><a class=iusc m='{{"purl":"{page}"}}' href="/images/search?view=detailV2&mediaurl={picture}">castle</a></div></div></li>"""
+)
+P['www.bing.com/images/search'] = (
+    '<ul class=dgControl_list>'
+    + bing('ai', 'https://civitai.com/images/1', 'https://image.example/1.jpg')
+    + bing('ai2', 'https://a.example', 'https://assets.promptbase.com/1.webp')
+    + bing('human', 'https://a.example', 'https://a.example/1.jpg')
+    + '</ul>'
+)
+# Web shops. "say" is the sentence below the summary; around it is what must stay.
+SUMMARY = 'Customers find the fryer easy to clean and quick. Many mention its size, and some disagree about the noise it makes.'
+shop = lambda say: (
+    f"""<main><h1 id=productTitle>Air fryer</h1><div id=price>€ 99</div>
+<div id=medley><h2>Customer reviews</h2><div data-hook=rating-out-of-text>4.5 out of 5</div>
+<div id=wrap><div id=summary><h3>Customers say</h3><p id=ai>{SUMMARY}</p><span id=says>{say}</span></div><div id=topics><button>Quality</button></div></div>
+<div><h3>Reviews with images</h3><img width=200 height=100></div>
+<div data-hook=review id=human>The reviews here look AI-generated, but I wrote this customer review myself after a month of use.</div></div></main>"""
+)
+P['www.amazon.com/dp/1'] = shop('AI Generated from the text of customer reviews')
+P['www.amazon.de/dp/1'] = shop('KI-generiert aus dem Text von Kundenrezensionen')
+P['www.amazon.nl/dp/1'] = shop('Door AI gegenereerd uit de tekst van klantbeoordelingen')  # we have not seen the real sentence
+P['www.amazon.com/dp/2'] = shop('').replace(f'<p id=ai>{SUMMARY}</p>', '').replace('<h3>Customers say</h3>', '')  # no summary
+P[
+    'www.ebay.com/itm/1'
+] = f"""<main><h1 class=x-item-title>Lamp</h1><div class=x-price-primary>$ 9</div><div id=wrap><h2>Item highlights</h2><p id=ai>{SUMMARY}</p>
+<span>Generated with eBay.ai</span></div><div id=human><h2>Description from the seller</h2><p>I made this lamp by hand.</p></div></main>"""
+KNOWN = re.search(r'`(.*?)`', open('src/sites/music/known-artists.js', encoding='utf8').read(), re.S)[1].split()
+# Music. The first artist is on the list of loved.music, the second in the list that comes with Zeef, the third is a person.
+AI_ARTIST, SAYS_SO, PERSON = '0aAbBcCdDeEfFgGhHiIjJk', next(k[8:] for k in KNOWN if k.startswith('spotify:')), '1zZyYxXwWvVuUtTsSrRqQp'
+song = lambda i, a: (
+    f'<div role=row id={i} style="height:56px"><div data-testid=tracklist-row><a href="/track/1">Song</a> <a href="/artist/{a}">Name</a></div></div>'
+)
+P['open.spotify.com/playlist/1'] = (
+    '<nav><div role=row id=library><a href="/artist/'
+    + AI_ARTIST
+    + '">In my library</a></div></nav><main><div role=grid><div role=row id=head>Title</div>'
+    + song('ai', AI_ARTIST)
+    + song('ai2', SAYS_SO)
+    + song('human', PERSON)
+    + '</div><h2 id=title><a href="/artist/'
+    + AI_ARTIST
+    + '/related">Fans also like</a></h2><div data-encore-id=card id=card style="width:180px;height:220px"><a href="/artist/'
+    + AI_ARTIST
+    + '">Name</a></div></main>'
+    + '<aside data-testid=now-playing-widget><a href="/artist/'
+    + AI_ARTIST
+    + '">The Prompts</a></aside>'
+)
+P['open.spotify.com/artist/' + AI_ARTIST] = '<main><h1>The Prompts</h1></main>'
+P['music.youtube.com/search'] = '<base href="/">' + ''.join(
+    f'<ytmusic-responsive-list-item-renderer id={i} style="display:block;height:60px"><a href="channel/{a}">Name</a></ytmusic-responsive-list-item-renderer>'
+    for i, a in (('ai', ID), ('ai2', next(k for k in KNOWN if k.startswith('UC'))), ('human', 'UC' + 'z' * 22))
+)
+ARTISTS = f'artist,id\nThe Prompts,{AI_ARTIST}\n' + ''.join(f'Filler {i},{str(i).rjust(22, "x")}\n' for i in range(600))

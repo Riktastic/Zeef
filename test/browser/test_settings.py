@@ -26,7 +26,11 @@ with chromium(extension(), serve) as (c, sw):
     ok('welcome: only two questions', q.is_visible('#level') and q.is_visible('#looks') and q.is_visible('#done') and not q.is_visible('#menu'))
     shot(q, 'welcome', full_page=True)
     q.evaluate('chrome.permissions.request = async () => window.answer')  # a test can't click on the browser's own question
-    on = lambda: sorted(k for k, v in get(['labels', 'community', 'hashtags', 'titles', 'voice', 'images', 'everyPage']).items() if v)
+    on = lambda: sorted(
+        k
+        for k, v in get(['labels', 'aiSites', 'artists', 'summaries', 'community', 'hashtags', 'titles', 'voice', 'images', 'everyPage']).items()
+        if v
+    )
 
     def slide(key):
         q.focus('#level')
@@ -35,9 +39,9 @@ with chromium(extension(), serve) as (c, sw):
 
     ok('slider: starts in the middle', q.input_value('#level') == '2' and q.inner_text('#levelText') == TEXT['levelBalancedText'])
     slide('ArrowLeft')
-    ok('slider: only when certain', on() == ['labels'], on())
+    ok('slider: only when certain', on() == ['labels', 'summaries'], on())
     slide('End')
-    usual = ['community', 'hashtags', 'labels', 'titles', 'voice']
+    usual = ['aiSites', 'artists', 'community', 'hashtags', 'labels', 'summaries', 'titles', 'voice']
     ok('slider: the last step waits for permission', on() == usual and q.is_visible('#levelAllow'), on())
     q.click('#levelAllow')
     q.wait_for_timeout(200)

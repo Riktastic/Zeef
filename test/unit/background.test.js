@@ -43,13 +43,20 @@ function start(net, saved = {}) {
   for (const file of files) vm.runInContext(fs.readFileSync(path.join(__dirname, '../../src', file), 'utf8'), world);
   return { saved, alarms, run: script => vm.runInContext(script, world) };
 }
+const ARTISTS = 'artist,id\n' + Array.from({ length: 600 }, (_, i) => `"Band, The",${String(i).padStart(22, 'a')}`).join('\n');
+/** Both lists are fine, unless a test says otherwise. */
+const both =
+  (channels, artists = ARTISTS) =>
+  url =>
+    url.endsWith('.csv') ? artists : channels;
 const LIST = Array.from({ length: 150 }, (_, i) => `@channel${i}`).join('\n');
 
 test('a good list is saved, and a planned retry is cancelled', async () => {
-  const zeef = start(() => LIST);
+  const zeef = start(both(LIST));
   zeef.alarms.retry = {};
   assert.strictEqual((await zeef.run('refresh()')).ok, true);
-  assert.strictEqual(zeef.saved.listInfo.count, 150);
+  assert.strictEqual(zeef.saved.listInfo.channels, 150);
+  assert.strictEqual(zeef.saved.listInfo.artists, 600);
   assert.ok(!('retry' in zeef.alarms));
 });
 
@@ -58,7 +65,7 @@ for (const [name, answer] of [
   ['an empty list', '# nothing']
 ]) {
   test(`${name}: the old list stays and Zeef tries again`, async () => {
-    const zeef = start(() => answer, { listText: '@old', listInfo: { count: 1, at: 1 } });
+    const zeef = start(() => answer, { listText: '@old', listInfo: { channels: 1, at: 1 } });
     assert.strictEqual((await zeef.run('refresh()')).ok, false);
     assert.strictEqual(zeef.saved.listText, '@old');
     assert.strictEqual(zeef.alarms.retry.delayInMinutes, 30);
@@ -66,14 +73,22 @@ for (const [name, answer] of [
   });
 }
 
-test('nothing is downloaded when the community list is off', async () => {
+test('one list that fails does not hold up the other', async () => {
+  const zeef = start(both(new Error('gone')), { listText: '@old', listInfo: { channels: 1, at: 1 } });
+  assert.strictEqual((await zeef.run('refresh()')).ok, false);
+  assert.strictEqual(zeef.saved.listText, '@old');
+  assert.strictEqual(zeef.saved.listInfo.artists, 600);
+  assert.strictEqual(zeef.alarms.retry.delayInMinutes, 30);
+});
+
+test('nothing is downloaded when the lists are off', async () => {
   let asked = 0;
   const zeef = start(
     () => {
       asked++;
       return LIST;
     },
-    { community: false }
+    { community: false, artists: false }
   );
   await zeef.run('refresh()');
   assert.strictEqual(asked, 0);
@@ -85,6 +100,8 @@ test('a channel is on one personal list at a time', async () => {
   await zeef.run("put('@name', 'allowed')");
   assert.deepStrictEqual([zeef.saved.blocked, zeef.saved.allowed], [[], ['@name']]);
   assert.strictEqual(await zeef.run("put('no channel', 'blocked')"), false);
+  await zeef.run("put('https://open.spotify.com/artist/4PbKVheWA7ToOxOrqqzjol?si=1', 'blocked')");
+  assert.deepStrictEqual(zeef.saved.blocked, ['spotify:4PbKVheWA7ToOxOrqqzjol']);
 });
 
 test('site rules: only a newer and correct file is used', async () => {

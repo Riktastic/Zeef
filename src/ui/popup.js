@@ -128,7 +128,7 @@ Zeef.popup = async function () {
 
   if (!page.channel) return;
   $('chan').hidden = false;
-  $('channel').textContent = page.channel;
+  $('channel').textContent = page.channelName || page.channel;
   $('voice').hidden = !page.voice;
   $('voice').textContent = page.voice;
   for (const [type, done] of [

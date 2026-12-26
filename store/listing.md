@@ -16,6 +16,9 @@ What Zeef hides:
 - Posts that Facebook, Instagram, Threads, TikTok, X, Reddit, LinkedIn or Pinterest label as AI
 - YouTube channels on a list of AI channels, kept by volunteers
 - AI answers above the results of Google, Bing, DuckDuckGo, Yahoo, Brave and Ecosia
+- Pictures from AI websites when you search in Google or Bing
+- AI summaries on Amazon and eBay
+- Known AI artists on the websites of Spotify and YouTube Music
 - Posts with hashtags such as #aiart
 - Accounts, posts and pictures you choose yourself
 
@@ -38,6 +41,9 @@ Wat Zeef verbergt:
 - Berichten die Facebook, Instagram, Threads, TikTok, X, Reddit, LinkedIn of Pinterest een AI-label geven
 - YouTube-kanalen op een lijst met AI-kanalen die vrijwilligers bijhouden
 - AI-antwoorden boven de resultaten van Google, Bing, DuckDuckGo, Yahoo, Brave en Ecosia
+- Foto's van AI-websites als je zoekt in Google of Bing
+- AI-samenvattingen bij Amazon en eBay
+- Bekende AI-artiesten op de websites van Spotify en YouTube Music
 - Berichten met hashtags zoals #aiart
 - Accounts, berichten en foto's die je zelf kiest
 
@@ -54,7 +60,7 @@ Zeef is niet tegen AI-hulpmiddelen. Het filtert alleen wat ze als informatie pub
 
 **Single purpose:** hiding or marking AI-made content on websites.
 
-**Remote code:** no. Zeef downloads two data files (a list of channels and site rules). When somebody asks for it, it also downloads an AI model for text from Hugging Face: numbers that the included ONNX Runtime calculates with. Everything is checked, and nothing of it is code.
+**Remote code:** no. Zeef downloads a few data files (lists of channels and artists, and site rules). When somebody asks for it, it also downloads an AI model for text from Hugging Face: numbers that the included ONNX Runtime calculates with. Everything is checked, and nothing of it is code.
 
 **Data collection:** none.
 

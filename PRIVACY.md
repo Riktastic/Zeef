@@ -3,7 +3,7 @@
 Zeef collects nothing and has no server.
 
 **Connections Zeef makes**
-- Once a day it downloads the community channel list from `raw.githubusercontent.com`. If that fails, it tries again every half hour. GitHub sees your IP address, as with any download. You can turn this off in the settings.
+- Once a day it downloads the lists of AI channels and AI artists from `raw.githubusercontent.com`. If that fails, it tries again every half hour. GitHub sees your IP address, as with any download. You can turn this off in the settings.
 - Once a day it downloads new site rules (`rules.json`) from this project on GitHub. You can turn this off in the settings.
 - YouTube doesn't always say in a list which channel made a video. Zeef then asks YouTube itself, without your login. YouTube already knows which videos it put on your page.
 - If you right-click an image and ask Zeef to check it, Zeef downloads that image again from the site it came from.
@@ -11,6 +11,10 @@ Zeef collects nothing and has no server.
 - The experimental SynthID check downloads the picture you chose, from the site it came from, and checks it on your computer. If you also want Google's answer, **you** add the picture on Google's website, and Google receives it from you. Zeef sends nothing.
 
 - If you download the text check, it comes from `huggingface.co`, which then sees your IP address. After that the check needs no internet, and the texts stay on your computer.
+
+**Shops and music**
+
+On Amazon, eBay, Spotify and YouTube Music, Zeef reads the page to find AI summaries and artists. What you buy, search or play isn't saved or sent.
 
 **What stays on your device**
 - The IDs of videos where YouTube showed its AI label while you watched, at most 3,000. You can clear them in the settings.
@@ -28,7 +32,8 @@ Zeef collects nothing and has no server.
 | Permission | Why |
 |---|---|
 | The supported sites | To find and hide AI posts there |
-| `raw.githubusercontent.com/Override92` | To download the community list |
+| `raw.githubusercontent.com/Override92` | To download the list of AI channels |
+| `raw.githubusercontent.com/gounetmusic` | To download the list of AI artists |
 | `raw.githubusercontent.com`, this project | To download new site rules |
 | Storage, unlimited storage | For your settings and the list |
 | Alarms | For the daily update |

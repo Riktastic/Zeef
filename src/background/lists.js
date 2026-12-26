@@ -1,50 +1,82 @@
-/* Zeef - your own lists, the community list and the site rules. Runs in the background.
+/* Zeef - your own lists, the lists of others and the site rules. Runs in the background.
  *
  * The browser stops the background when it is idle and starts it again on demand,
  * so everything that must survive lives in storage and not in variables. */
 const Z = globalThis.Zeef,
   api = globalThis.browser ?? globalThis.chrome;
 
-/* The community list: AiSList by Override92 and contributors, CC BY-NC 4.0.
-   It is downloaded by each user and is not part of this project. https://github.com/Override92/AiSList */
-const LISTS = ['aislist_blocklist.txt', 'aislist_blocklist_channelids.txt'].map(
-  f => `https://raw.githubusercontent.com/Override92/AiSList/HEAD/AiSList/${f}`
-);
+/* The lists that each user downloads. They are not part of this project.
+   setting: the switch that turns it on. saved: its name in storage. least: a shorter list must be a mistake. */
+const LISTS = {
+  // AiSList by Override92 and contributors, CC BY-NC 4.0. https://github.com/Override92/AiSList
+  channels: {
+    setting: 'community',
+    saved: 'listText',
+    least: 100,
+    read: Z.parseList,
+    urls: ['aislist_blocklist.txt', 'aislist_blocklist_channelids.txt'].map(
+      f => `https://raw.githubusercontent.com/Override92/AiSList/HEAD/AiSList/${f}`
+    )
+  },
+  // loved.music, checked by hand, CC BY 4.0. https://github.com/gounetmusic/loved-music-ai-artists
+  artists: {
+    setting: 'artists',
+    saved: 'listArtists',
+    least: 500,
+    read: Z.parseArtists,
+    urls: ['https://raw.githubusercontent.com/gounetmusic/loved-music-ai-artists/HEAD/ai-artists.csv']
+  }
+};
 
 let sets = null; // the lists in a form that is fast to search
 async function getSets() {
   if (sets) return sets;
-  const s = { ...(await Z.read('blocked', 'allowed', 'heard', 'community')), ...(await api.storage.local.get('listText')) };
-  const keys = list => new Set(list.map(Z.channelKey).filter(Boolean));
+  const s = {
+    ...(await Z.read('blocked', 'allowed', 'heard', 'community', 'artists')),
+    ...(await api.storage.local.get(['listText', 'listArtists']))
+  };
+  const keys = list => new Set(list.map(Z.listKey).filter(Boolean)),
+    lines = text => (typeof text === 'string' ? text.split('\n') : []);
   return (sets = {
     mine: keys(s.blocked),
     allow: keys(s.allowed),
     heard: s.heard,
-    all: s.community && typeof s.listText === 'string' ? new Set(s.listText.split('\n')) : new Set()
+    all: new Set(s.community ? lines(s.listText) : []),
+    artists: new Set(s.artists ? [...Z.knownArtists, ...lines(s.listArtists)] : [])
   });
 }
 
-/** Downloads the community list. Keeps the old one when anything looks wrong, and then tries again in half an hour. */
+/** Downloads the lists that are switched on. Keeps the old one when anything looks wrong, and then tries again in half an
+ *  hour. One list that fails doesn't hold up the other. */
 async function refresh() {
-  const { community } = await Z.read('community');
-  if (!community) return { ok: false, error: 'The community list is turned off.' };
-  try {
-    const all = new Set();
-    for (const url of LISTS) {
-      const r = await Z.download(url, 60, { cache: 'no-cache' });
-      for (const k of Z.parseList(await r.text())) all.add(k);
+  const cfg = await Z.read(...Object.values(LISTS).map(l => l.setting));
+  const wanted = Object.entries(LISTS).filter(([, l]) => cfg[l.setting]);
+  if (!wanted.length) return { ok: false, error: 'The lists are turned off.' };
+  const { listInfo: old } = await api.storage.local.get('listInfo'),
+    listInfo = { ...old };
+  let error = '';
+  for (const [name, list] of wanted)
+    try {
+      const all = new Set();
+      for (const url of list.urls) {
+        const r = await Z.download(url, 60, { cache: 'no-cache' });
+        for (const k of list.read(await r.text())) all.add(k);
+      }
+      if (all.size < list.least) throw new Error('The new list looks empty, so the old one was kept.');
+      await api.storage.local.set({ [list.saved]: [...all].join('\n') });
+      Object.assign(listInfo, { [name]: all.size, at: Date.now() });
+    } catch (e) {
+      console.warn(`Zeef: the list of ${name} was not updated.`, e);
+      error = String(e.message || e);
     }
-    if (all.size < 100) throw new Error('The new list looks empty, so the old one was kept.');
-    const listInfo = { count: all.size, at: Date.now() };
-    await api.storage.local.set({ listText: [...all].join('\n'), listInfo, listFailed: 0 });
-    await api.alarms.clear('retry');
-    return { ok: true, ...listInfo };
+  try {
+    await api.storage.local.set({ listInfo, listFailed: error ? Date.now() : 0 }); // shown in the settings
   } catch (e) {
-    console.warn('Zeef: the channel list was not updated.', e);
-    api.alarms.create('retry', { delayInMinutes: 30 });
-    await api.storage.local.set({ listFailed: Date.now() }).catch(() => {}); // shown in the settings
-    return { ok: false, error: String(e.message || e) };
+    error = String(e.message || e);
   }
+  if (error) api.alarms.create('retry', { delayInMinutes: 30 });
+  else await api.alarms.clear('retry');
+  return error ? { ok: false, error } : { ok: true, ...listInfo };
 }
 
 /** Downloads newer site rules. The file is checked piece by piece, see rules.js. */
@@ -68,11 +100,11 @@ async function refreshRules() {
 
 /** Puts a channel on one personal list and takes it off the other. */
 async function put(input, to) {
-  const key = Z.channelKey(input);
+  const key = Z.listKey(input);
   if (!key) return false;
   const s = await Z.read('blocked', 'allowed');
   const from = to === 'blocked' ? 'allowed' : 'blocked';
-  const without = list => list.filter(x => Z.channelKey(x) !== key);
+  const without = list => list.filter(x => Z.listKey(x) !== key);
   await api.storage.local.set({ [to]: [...without(s[to]), key], [from]: without(s[from]) });
   return true;
 }

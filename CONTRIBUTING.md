@@ -20,7 +20,9 @@ src/
   sites/        websites that Zeef knows. In each folder: rules.js (where things are) and page.js (what only they need)
     youtube/    channels, video titles, YouTube's own AI label, taking sound samples
     social/     Facebook, Instagram, Threads, TikTok, X, Reddit, LinkedIn and Pinterest
-    search/     AI answers in Google, Bing, DuckDuckGo, Yahoo, Brave and Ecosia
+    search/     AI answers in Google, Bing, DuckDuckGo, Yahoo, Brave and Ecosia, and pictures from AI websites
+    shops/      AI summaries on Amazon and eBay
+    music/      AI artists on Spotify and YouTube Music
     update.js   downloads newer rules
   page/         what those websites share: checking, hiding, marking and reporting posts
   anywhere/     websites that Zeef does not know: finding the article, and websites that make AI pictures

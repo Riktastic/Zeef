@@ -8,7 +8,10 @@ export const SITES = [
   'sites/youtube/channels.js',
   'sites/social/rules.js',
   'sites/social/accounts.js',
-  'sites/search/rules.js'
+  'sites/search/rules.js',
+  'sites/shops/rules.js',
+  'sites/music/rules.js',
+  'sites/music/artists.js'
 ];
 const SHARED = ['shared/settings.js', 'checks/words.js', 'checks/prints.js', ...SITES, 'sites/update.js'];
 
@@ -19,6 +22,7 @@ export const VOICE_ONLY = ['sites/youtube/listen.js', 'checks/voice/worker.js', 
 export const PAGE = [
   ...SHARED,
   'checks/evidence.js',
+  'anywhere/generators.js', // also names the websites in a search for pictures
   'checks/text/judge.js',
   'checks/voice/score.js',
   'checks/marks/pixels.js',
@@ -30,6 +34,8 @@ export const PAGE = [
   'sites/youtube/page.js',
   'sites/social/page.js',
   'sites/search/page.js',
+  'sites/shops/page.js',
+  'sites/music/page.js',
   // what they all share
   'page/content.js',
   'page/guess.js',
@@ -55,6 +61,7 @@ const BACKGROUND = [
   'checks/voice/score.js',
   'checks/text/judge.js',
   'checks/marks/file-marks.js',
+  'sites/music/known-artists.js',
   'background/lists.js',
   'background/pictures.js',
   'background/background.js'

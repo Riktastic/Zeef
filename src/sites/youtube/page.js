@@ -89,7 +89,7 @@
       const open = pageChannel();
       await lookUp([...inLists.values()].flat().concat(open));
       const why = verdicts.get(open);
-      if (why) Z.note(open, Z.t({ whyMine: 'noteMine', whyVoice: 'noteVoiceChannel' }[why] || 'noteChannel'));
+      if (why) Z.note(open, Z.t({ whyMine: 'noteMine', whyVoice: 'noteVoiceChannel', whyArtist: 'noteArtist' }[why] || 'noteChannel'));
       else if (!openVideoLabel()) document.querySelector('#zeef-note[data-kind="channel"], #zeef-note[data-kind="label"]')?.remove();
     },
     print: post => `${hitOf(post)}|${isLabelled(post)}|${inLists.get(post) || ''}`,
@@ -106,7 +106,7 @@
     hideAll: key => ({ type: 'block', key }),
     showAgain(post, why) {
       if (why === 'whyYoutube') return { type: 'notAiVideo', id: Z.videos.videoIn(post) };
-      if (!['whyMine', 'whyChannel', 'whyVoice'].includes(why)) return null;
+      if (!['whyMine', 'whyChannel', 'whyArtist', 'whyVoice'].includes(why)) return null;
       return { type: 'allow', key: channelsOf(post).find(k => verdicts.get(k)) };
     },
     open: pageChannel,

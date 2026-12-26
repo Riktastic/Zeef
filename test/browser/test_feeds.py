@@ -1,7 +1,7 @@
 """Hiding posts on copies of all supported websites (Chromium)."""
 
 from common import TEXT, chromium, extension, finish, ok
-from pages import AI_LABEL, LIST, LIST_IDS, WATCH, P, vid
+from pages import AI_LABEL, ARTISTS, LIST, LIST_IDS, WATCH, P, vid
 
 
 def serve(r):
@@ -11,6 +11,8 @@ def serve(r):
         return r.fulfill(json={'author_url': f'https://www.youtube.com/{owner}'})
     if u.endswith('_blocklist.txt'):
         return r.fulfill(body=LIST)
+    if u.endswith('ai-artists.csv'):
+        return r.fulfill(body=ARTISTS)
     if u.endswith('_channelids.txt'):
         return r.fulfill(body=LIST_IDS)
     r.fulfill(body='<!doctype html><body>' + P.get(u, ''), content_type='text/html; charset=utf-8')
@@ -24,7 +26,7 @@ with chromium(extension(), serve) as (c, sw):
         if get('listInfo'):
             break
         c.pages[0].wait_for_timeout(200)
-    ok('community list downloaded and stored', get('listInfo').get('listInfo', {}).get('count') == 152, get('listInfo'))
+    ok('community list downloaded and stored', get('listInfo').get('listInfo', {}).get('channels') == 152, get('listInfo'))
     put({'blocked': ['https://www.youtube.com/@Mine']})
     pg = c.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e)))

@@ -19,6 +19,9 @@ Everything is checked on your own device. There is no account, no server and no 
 | Facebook, Instagram, Threads, TikTok, X, Reddit, LinkedIn, Pinterest | Posts the site labels as AI, posts by Grok, and posts with hashtags such as #aiart |
 | The same social sites | Every post from an account you choose to hide, and posts with chatbot text left in them |
 | Google, Bing, DuckDuckGo, Yahoo, Brave Search and Ecosia | AI answers above the results |
+| Google and Bing, searching for pictures | Pictures from websites for AI pictures, such as Midjourney and Civitai |
+| Amazon and eBay | Summaries written by AI. The reviews of people stay |
+| The websites of Spotify and YouTube Music | Songs, albums and artists of known AI artists, with a message when one plays |
 | Your own database | Copies of pictures and texts you marked as AI, also when a picture was resized or a few words were changed. You can export and import it |
 | Any website, when you ask | Whether the **text** shows signs of AI |
 | Long posts and texts, as an experiment | Whether the writing looks like AI, in English and Dutch. Needs a download of 597 MB |
@@ -98,6 +101,8 @@ Please read this before you trust it.
 - **Pictures: only marked ones.** Most AI pictures carry no mark that survives sharing. An experiment under *Experiments* in the settings also looks for the invisible patterns of Google and OpenAI, such as SynthID. That check is sometimes wrong, so it never hides anything by itself. [Details](docs/images.md).
 - **Text: evidence first.** Zeef only hides a text for a clear sign, such as a label or forgotten chatbot text. An optional experiment also guesses from the writing. In our test it found 13% of English and 47% of Dutch AI texts. It can be wrong, so it only adds a mark. "No signs found" doesn't mean a person wrote it. [Details](docs/text.md).
 - **A site built with AI is fine.** Zeef looks at the content and not at how the page was designed.
+- **AI artists: only on websites.** An extension can't change the Spotify app. The list for Spotify is updated every day. The one for YouTube Music is short and no longer grows, so much AI music stays visible there.
+- **Shops: found by their own sentence.** Zeef recognises a summary by the line that says AI made it. If a shop doesn't say so, the summary stays. We couldn't test this on the real websites of Amazon and eBay yet.
 - **AI doesn't mean false, and human doesn't mean true.** Zeef only tells you where something came from.
 - **Sites change.** When one changes its layout, that part can stop working until the site rules are updated.
 
@@ -135,7 +140,7 @@ flowchart LR
     text[checks/text/worker.js: optional AI text model]
   end
   store[(Storage on your device)]
-  github[GitHub: channel list and site rules]
+  github[GitHub: lists of channels and artists, site rules]
   content <--> background
   listen --> background --> voice
   feed --> background --> marks
@@ -144,7 +149,7 @@ flowchart LR
   github -- once a day --> background
 ```
 
-The only regular downloads are two text files from GitHub. Nothing about you or the pages you visit is sent. [How it works](docs/how-it-works.md) follows one post from page to verdict.
+The only regular downloads are a few text files from GitHub. Nothing about you or the pages you visit is sent. [How it works](docs/how-it-works.md) follows one post from page to verdict.
 
 ## Libraries and sources
 
@@ -159,11 +164,19 @@ The only regular downloads are two text files from GitHub. Nothing about you or 
 | [Pattern detector](https://github.com/Rinne414/SynthID-detector), Rinne414 | Experiment: finds invisible patterns of Google's and OpenAI's picture AI | 25 December 2026 | MIT |
 | [tokenizers.js](https://github.com/huggingface/tokenizers.js), Hugging Face | Experiment: turns words into numbers for the text model | 0.3.0 | Apache 2.0 |
 
+**Lists that come with Zeef**
+
+| What | Used for | Version | Licence |
+|---|---|---|---|
+| [Soul Over AI](https://github.com/xoundbyte/soul-over-ai) | Artists on Spotify and YouTube Music who say themselves that they use AI | 11 March 2026, a selection | CC BY 4.0 |
+| [Huge AI Blocklist](https://github.com/laylavish/uBlockOrigin-HUGE-AI-Blocklist), laylavish and contributors | Websites for AI pictures | 2 October 2025, a selection | CC0 |
+
 **Downloaded by your browser**
 
 | What | Used for | Licence |
 |---|---|---|
 | [AiSList](https://github.com/Override92/AiSList), Override92 and contributors | List of AI channels on YouTube | CC BY-NC 4.0: not for commercial use |
+| [AI artists](https://github.com/gounetmusic/loved-music-ai-artists), [loved.music](https://loved.music) | List of AI artists on Spotify, checked by hand | CC BY 4.0 |
 | [SlopTotal, small multilingual model](https://huggingface.co/sloptotal/multilingual-fast-ai-detector-small) | Experiment: guesses whether a text was written by AI. Only when you click *Download* | MIT |
 
 The pattern detector and SlopTotal are young projects with few users. That is why both are experiments, start switched off, and never hide anything.

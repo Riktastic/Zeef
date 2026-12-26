@@ -28,6 +28,9 @@ Zeef.settings = async function () {
     labels: 'findLabels',
     answers: 'findAnswers',
     channels: 'findChannels',
+    aiSites: 'findSites',
+    artists: 'findArtists',
+    summaries: 'findSummaries',
     hashtags: 'findHashtags',
     titles: 'findTitles',
     voice: 'findVoice',
@@ -35,8 +38,19 @@ Zeef.settings = async function () {
     everyPage: 'findPages'
   };
   if (!Z.HAS_VOICE) delete FINDS.voice;
-  const CERTAIN = { labels: true, answers: true, channels: true, community: false, hashtags: false, titles: false, voice: false },
-    BALANCED = { ...CERTAIN, community: true, hashtags: true, titles: true, voice: !phone }; // the standard values
+  const CERTAIN = {
+      labels: true,
+      answers: true,
+      summaries: true,
+      channels: true,
+      community: false,
+      aiSites: false,
+      artists: false,
+      hashtags: false,
+      titles: false,
+      voice: false
+    },
+    BALANCED = { ...CERTAIN, community: true, aiSites: true, artists: true, hashtags: true, titles: true, voice: !phone }; // the standard values
   const LEVELS = [
     { name: 'levelCertain', values: { ...CERTAIN, images: false, everyPage: false } },
     { name: 'levelBalanced', values: { ...BALANCED, images: false, everyPage: false } },
@@ -135,7 +149,9 @@ Zeef.settings = async function () {
     },
     extraHashtags: h => `#${h.replace(/^#/, '')}`
   };
-  const READ = { blocked: Z.channelKey, allowed: Z.channelKey, extraLabels: s => s.trim(), extraHashtags: s => s.trim().replace(/^#/, '') };
+  const artist = key => (key.startsWith('spotify:') ? t('spotifyArtist', key.slice(8)) : key);
+  SHOW.blocked = SHOW.allowed = artist;
+  const READ = { blocked: Z.listKey, allowed: Z.listKey, extraLabels: s => s.trim(), extraHashtags: s => s.trim().replace(/^#/, '') };
   function lists() {
     for (const box of document.querySelectorAll('[data-list]')) {
       const key = box.dataset.list,
@@ -299,10 +315,15 @@ Zeef.settings = async function () {
   $('forget').onclick = () => store.set({ heard: {} });
   async function updates() {
     const s = await store.get(['listInfo', 'listFailed', 'rules']);
-    $('listInfo').textContent = s.listInfo
-      ? t('updated', s.listInfo.count.toLocaleString(), new Date(s.listInfo.at).toLocaleString())
+    $('listInfo').textContent = s.listInfo?.at
+      ? t(
+          'updated',
+          (s.listInfo.channels || 0).toLocaleString(),
+          (s.listInfo.artists || 0).toLocaleString(),
+          new Date(s.listInfo.at).toLocaleString()
+        )
       : t('neverUpdated');
-    if (s.listFailed && cfg.community) $('listInfo').textContent += ` ${t('updateLate')}`;
+    if (s.listFailed && (cfg.community || cfg.artists)) $('listInfo').textContent += ` ${t('updateLate')}`;
     let version = Z.RULES_VERSION;
     try {
       version = Z.applyRules(cfg.autoRules && s.rules ? Z.checkRules(s.rules) : null);
@@ -314,7 +335,7 @@ Zeef.settings = async function () {
   $('refresh').onclick = async () => {
     $('listInfo').textContent = t('updating');
     const [list] = await Promise.all(['refresh', 'refreshRules'].map(type => api.runtime.sendMessage({ type }).catch(() => null)));
-    if (list?.ok || !cfg.community) updates();
+    if (list?.ok || !(cfg.community || cfg.artists)) updates();
     else $('listInfo').textContent = t('updateFailed');
   };
 

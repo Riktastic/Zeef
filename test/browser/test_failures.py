@@ -37,7 +37,8 @@ net = {'up': False}
 def serve(r):
     u = r.request.url
     if 'githubusercontent' in u:
-        return r.fulfill(body=''.join(f'@f{i}\n' for i in range(200))) if net['up'] else r.abort()
+        artists = u.endswith('.csv')
+        return r.fulfill(body=''.join(f'x,{i:022}\n' if artists else f'@f{i}\n' for i in range(600 if artists else 200))) if net['up'] else r.abort()
     if '127.0.0.1' in u:
         return r.continue_()
     r.fulfill(body=FEED, content_type='text/html; charset=utf-8')
@@ -73,7 +74,7 @@ with chromium(extension(all_sites=True), serve, ['--no-proxy-server']) as (c, sw
     # 2. a strange answer must not replace a good list
     net['up'] = False
     sw.evaluate('refresh()')
-    ok('a failed update keeps the old list', sw.evaluate('chrome.storage.local.get("listInfo")')['listInfo']['count'] == 200)
+    ok('a failed update keeps the old list', sw.evaluate('chrome.storage.local.get("listInfo")')['listInfo']['channels'] == 200)
     # 3. damaged settings
     sw.evaluate(
         'chrome.storage.local.set({blocked:"oops",accounts:{a:1},extraHashtags:[5,null],knownTexts:["x"],knownImages:7,heard:[],mode:"purple",sitesOff:null,enabled:"yes"})'

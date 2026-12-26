@@ -67,9 +67,18 @@
       <label class="switch" data-voice><b data-t="findVoice"></b><span class="soft" data-t="findVoiceText"></span><input type="checkbox" data-key="voice"></label>
       <label class="switch sub" data-voice><b data-t="voicePause"></b><input type="checkbox" data-key="voicePause"></label>
     </div>
+    <h3 data-t="placeMusic"></h3>
+    <div class="panel">
+      <label class="switch"><b data-t="findArtists"></b><span class="soft" data-t="findArtistsText"></span><input type="checkbox" data-key="artists"></label>
+    </div>
+    <h3 data-t="placeShops"></h3>
+    <div class="panel">
+      <label class="switch"><b data-t="findSummaries"></b><span class="soft" data-t="findSummariesText"></span><input type="checkbox" data-key="summaries"></label>
+    </div>
     <h3 data-t="placeOther"></h3>
     <div class="panel">
       <label class="switch"><b data-t="findAnswers"></b><span class="soft" data-t="findAnswersText"></span><input type="checkbox" data-key="answers"></label>
+      <label class="switch"><b data-t="findSites"></b><span class="soft" data-t="findSitesText"></span><input type="checkbox" data-key="aiSites"></label>
       <label class="switch"><b data-t="findPages"></b><span class="soft" data-t="findPagesText"></span><input type="checkbox" id="everyPage"></label>
     </div>
   </section>
@@ -118,7 +127,7 @@
       <div class="group"><p id="listInfo" role="status"></p><div class="two"><button id="refresh" class="button" data-t="updateNow"></button></div></div>
       <label class="switch line"><b data-t="autoRules"></b><input type="checkbox" data-key="autoRules"></label>
     </div>
-    <p class="soft"><a href="https://github.com/Override92/AiSList" data-t="listCredit"></a></p>
+    <p class="soft"><a href="https://github.com/Override92/AiSList" data-t="listCredit"></a><br><a href="https://loved.music" data-t="artistCredit"></a><br><a href="https://github.com/xoundbyte/soul-over-ai" data-t="artistCreditKnown"></a></p>
     <p id="version" class="soft"></p>
   </section>
 </main>
@@ -131,6 +140,9 @@
 <script src="/sites/youtube/channels.js"></script>
 <script src="/sites/social/rules.js"></script>
 <script src="/sites/search/rules.js"></script>
+<script src="/sites/shops/rules.js"></script>
+<script src="/sites/music/rules.js"></script>
+<script src="/sites/music/artists.js"></script>
 <script src="/sites/update.js"></script>
 <script src="/checks/voice/score.js"></script>
 <script src="/checks/text/model.js"></script>

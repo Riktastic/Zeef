@@ -22,9 +22,11 @@ html:not([data-zeef-pick]) [data-zeef='hide'] {
   display: none !important;
 }
 
+html:not([data-zeef-pick]) [data-zeef-lift] {
+  position: relative !important;
+}
 html:not([data-zeef-pick]) [data-zeef='bar'] {
   display: block !important;
-  position: relative !important;
   height: 44px !important;
   min-height: 44px !important;
   max-height: 44px !important;
@@ -33,7 +35,6 @@ html:not([data-zeef-pick]) [data-zeef='bar'] {
   border-radius: 10px !important;
 }
 html:not([data-zeef-pick]) [data-zeef='blur'] {
-  position: relative !important;
   overflow: hidden !important;
   cursor: pointer !important;
 }
@@ -62,9 +63,6 @@ html:not([data-zeef-pick]) [data-zeef='blur']::after {
   font-weight: 600;
   background: color-mix(in srgb, var(--zeef-page) 55%, transparent);
   backdrop-filter: blur(18px);
-}
-html:not([data-zeef-pick]) [data-zeef='icon'] {
-  position: relative !important;
 }
 html:not([data-zeef-pick]) [data-zeef='icon']::after {
   /* a little to the left of the corner, where sites have their own menu */

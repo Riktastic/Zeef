@@ -13,6 +13,7 @@ const handlers = {
       if (s.allow.has(k)) continue; // your own "always allow" wins over everything
       if (s.mine.has(k)) out[k] = 'whyMine';
       else if (s.all.has(k)) out[k] = 'whyChannel';
+      else if (s.artists.has(k)) out[k] = 'whyArtist';
       else if (Z.soundsAI(s.heard[k])) out[k] = 'whyVoice';
     }
     return out;
@@ -158,8 +159,8 @@ async function openSynthid(url, page = '') {
 /* ---------- browser events ---------- */
 
 api.storage.onChanged.addListener(c => {
-  if (c.blocked || c.allowed || c.heard || c.community || c.listText) sets = null;
-  if (c.community?.newValue === true) refresh();
+  if (c.blocked || c.allowed || c.heard || c.community || c.artists || c.listText || c.listArtists) sets = null;
+  if (c.community?.newValue === true || c.artists?.newValue === true) refresh();
   if (c.autoRules?.newValue === true) refreshRules();
   if (c.knownImages) known = null;
   if (c.synthid) syncSynthid().catch(e => console.warn('Zeef: the menu could not be changed.', e));

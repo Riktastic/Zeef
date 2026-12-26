@@ -23,14 +23,16 @@ globalThis.Zeef.addSites(
       "overview dell'ai"
     ],
     headStop: '#rcnt, #center_col, #search, #rso, #botstuff, #main, #cnt, body', // never hide these or anything around them
-    headResult: 'a h3' // an ordinary search result
+    headResult: 'a h3', // an ordinary search result
+    tiles: 'div[data-lpage]'
   },
   {
     id: 'bing',
     name: 'Bing',
     hosts: ['bing.com'],
     sub: 'www',
-    answers: '.b_ans:has(> #copans_container), #copans_container, .b_ans.b_top:has(> .cht_container)'
+    answers: '.b_ans:has(> #copans_container), #copans_container, .b_ans.b_top:has(> .cht_container)',
+    tiles: '.iuscp, .imgpt:not(.iuscp .imgpt)'
   },
   {
     id: 'duckduckgo',

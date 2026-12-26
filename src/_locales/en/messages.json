@@ -30,7 +30,7 @@
     "message": "$1 AI items hidden on this page"
   },
   "pageOther": {
-    "message": "Zeef hides AI posts on social media, YouTube and search engines"
+    "message": "Zeef hides AI on social media, YouTube, search engines, web shops and music websites"
   },
   "pageBroken": {
     "message": "Zeef can’t find any posts on $1. The site may have changed."
@@ -60,10 +60,10 @@
     "message": "Always show"
   },
   "channelHidden": {
-    "message": "Videos from this channel are now hidden."
+    "message": "Done. Zeef hides this from now on."
   },
   "channelAllowed": {
-    "message": "This channel is now always shown."
+    "message": "Done. Zeef always shows this from now on."
   },
   "notSaved": {
     "message": "That didn’t save. Try again."
@@ -198,7 +198,7 @@
     "message": "Nothing yet. Open Zeef on a page and choose “Hide or report a post”."
   },
   "mineChannels": {
-    "message": "YouTube channels"
+    "message": "YouTube channels and artists"
   },
   "mineAccounts": {
     "message": "Accounts on social media"
@@ -225,16 +225,16 @@
     "message": "Add"
   },
   "addChannel": {
-    "message": "Name or link of a channel"
+    "message": "Name or link of a channel or artist"
   },
   "notAChannel": {
-    "message": "That isn’t a YouTube channel. Use a link, or a name that starts with @."
+    "message": "That isn’t a channel or artist. Use a link, or a YouTube name that starts with @."
   },
   "knownCount": {
     "message": "$1 pictures and $2 texts"
   },
   "allowedTitle": {
-    "message": "Channels that are always shown"
+    "message": "Channels and artists that are always shown"
   },
   "labelsTitle": {
     "message": "Extra AI labels"
@@ -285,13 +285,13 @@
     "message": "This isn’t a list from Zeef."
   },
   "updatesText": {
-    "message": "Websites change often. Once a day, Zeef gets the newest list of AI channels and learns where to find posts."
+    "message": "Websites change often. Once a day, Zeef gets the newest lists of AI channels and artists, and learns where to find posts."
   },
   "useList": {
     "message": "Also use the volunteers’ list"
   },
   "listCredit": {
-    "message": "The list is AiSList, kept by volunteers (CC BY-NC 4.0)"
+    "message": "The list of channels is AiSList, kept by volunteers (CC BY-NC 4.0)"
   },
   "autoRules": {
     "message": "Learn about changed websites by itself"
@@ -303,7 +303,7 @@
     "message": "Updating…"
   },
   "updated": {
-    "message": "$1 channels, updated $2."
+    "message": "$1 YouTube channels and $2 artists, updated $3."
   },
   "neverUpdated": {
     "message": "Not downloaded yet."
@@ -366,7 +366,7 @@
     "message": "Close"
   },
   "allowAlways": {
-    "message": "Always show this channel"
+    "message": "Always show this"
   },
   "noteChannel": {
     "message": "This channel mostly makes videos with AI."
@@ -762,7 +762,7 @@
     "message": "Balanced"
   },
   "levelBalancedText": {
-    "message": "Also looks for other signs, such as hashtags, video titles and known AI channels. The best choice for most people."
+    "message": "Also looks for other signs, such as hashtags, video titles, and known AI channels, artists and picture websites. The best choice for most people."
   },
   "levelMost": {
     "message": "As much as possible"
@@ -784,5 +784,56 @@
   },
   "findOwn": {
     "message": "The slider sets these for you. Change what you like."
+  },
+  "findSites": {
+    "message": "Pictures from AI websites"
+  },
+  "findSitesText": {
+    "message": "When you search for pictures in Google or Bing. Hides pictures from websites such as Midjourney and Civitai."
+  },
+  "placeShops": {
+    "message": "Shopping"
+  },
+  "findSummaries": {
+    "message": "AI summaries in web shops"
+  },
+  "findSummariesText": {
+    "message": "On Amazon and eBay. The reviews that people wrote stay."
+  },
+  "placeMusic": {
+    "message": "Music"
+  },
+  "findArtists": {
+    "message": "AI artists"
+  },
+  "findArtistsText": {
+    "message": "On the websites of Spotify and YouTube Music. Hides artists whose music was checked by hand, or who say themselves that they use AI."
+  },
+  "whySite": {
+    "message": "Picture from $1, an AI website"
+  },
+  "whySummary": {
+    "message": "Summary written by AI"
+  },
+  "whyArtist": {
+    "message": "AI artist"
+  },
+  "whyArtistMine": {
+    "message": "Artist hidden by you"
+  },
+  "noteArtist": {
+    "message": "This artist is known for music made with AI."
+  },
+  "notePlaying": {
+    "message": "You’re listening to an AI artist: $1."
+  },
+  "artistCredit": {
+    "message": "The list of artists comes from loved.music (CC BY 4.0)"
+  },
+  "artistCreditKnown": {
+    "message": "Artists who say themselves that they use AI: Soul Over AI (CC BY 4.0)"
+  },
+  "spotifyArtist": {
+    "message": "Spotify artist $1"
   }
 }

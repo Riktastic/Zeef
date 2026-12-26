@@ -17,6 +17,7 @@
  *   hideAll(key)            the message to the background that hides everything of that account or channel
  *   showAgain(post, why)    the message that undoes this reason for good, or null
  *   open()                  the channel of the open page
+ *   openName()              its name for people, when the key itself isn't readable
  *   clicked(element, post)  the key under the mouse, for the right-click menu
  *
  * Nothing on the page is sent anywhere. The background script only compares channel names with a local list.
@@ -38,6 +39,7 @@
     hideAll: () => null,
     showAgain: () => null,
     open: () => '',
+    openName: () => '',
     clicked: (_element, post) => (post ? adapter.whose(post) : '')
   };
   const adapter = { ...NOTHING, ...Z.adapters[site.kind] };
@@ -185,24 +187,29 @@
    * ------------------------------------------------------------------ */
 
   /** Puts a post in the right state. Only touches the page when something changes, which avoids needless scans. */
-  function mark(el, reason, shown) {
-    const want = reason && !shown ? cfg.mode : null,
+  function mark(el, reason, shown, card = false) {
+    // A bar of one line fits in a list, but would break a row of pictures or cards.
+    const look = cfg.mode === 'bar' && (card || (site.cards && el.matches(site.cards))) ? 'blur' : cfg.mode;
+    const want = reason && !shown ? look : null,
       text = ['bar', 'blur'].includes(want) ? `${reason}, ${Z.t('clickToShow')}` : reason;
     if (el.getAttribute('data-zeef') === want && (!want || el.getAttribute('data-zeef-why') === text)) return;
     if (want) {
+      // The reason is drawn on top, for which the element needs a position. One that has a position keeps it.
+      if (getComputedStyle(el).position === 'static') el.setAttribute('data-zeef-lift', '');
       el.setAttribute('data-zeef', want);
       el.setAttribute('data-zeef-why', text);
     } else {
       el.removeAttribute('data-zeef');
+      el.removeAttribute('data-zeef-lift');
       el.removeAttribute('data-zeef-why');
     }
   }
 
   /** Hides something that isn't a post. It stays visible when somebody clicked it. */
-  function hide(box, reason) {
+  function hide(box, reason, card) {
     const s = state.get(box) || { shown: false };
     state.set(box, s);
-    mark(box, reason, s.shown);
+    mark(box, reason, s.shown, card);
   }
 
   function clearAll() {
@@ -405,7 +412,16 @@
       openReport();
     }
     if (msg.type === 'page')
-      reply({ site: site.id, name: site.name, count, broken, posts: !!site.posts, channel: adapter.open(), voice: Z.voiceStatus?.() || '' });
+      reply({
+        site: site.id,
+        name: site.name,
+        count,
+        broken,
+        posts: !!site.posts,
+        channel: adapter.open(),
+        channelName: adapter.openName(),
+        voice: Z.voiceStatus?.() || ''
+      });
   });
 
   // Settings apply at once in every open tab. A new voice result only needs a fresh look at the channels.

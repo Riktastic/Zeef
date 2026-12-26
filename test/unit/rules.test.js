@@ -54,7 +54,7 @@ test('site rules: only what we expect gets in', () => {
   );
   eq(
     bad(r => {
-      r.format = 2;
+      r.format = 99;
     }),
     true
   );

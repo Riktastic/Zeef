@@ -1,4 +1,4 @@
-/* Zeef - what only search engines need: finding the block with the AI answer.
+/* Zeef - what only search engines need: finding the block with the AI answer, and pictures from websites for AI pictures.
  * What an adapter can do is described in ../../page/content.js. */
 (function () {
   const Z = globalThis.Zeef;
@@ -25,5 +25,33 @@
     return boxes.length;
   }
 
-  (Z.adapters ??= {}).search = { extra: hideAnswers };
+  /** The addresses of a picture and of its page. Google has the page in an attribute, Bing in a small piece of data.
+   *  Both also have a link to a larger version, with one of the addresses in it. */
+  function addressesOf(tile) {
+    const found = [tile.getAttribute('data-lpage')];
+    try {
+      found.push(JSON.parse(tile.querySelector('a[m]').getAttribute('m')).purl);
+    } catch {
+      /* no such data: this isn't Bing, or it changed */
+    }
+    const larger = tile.querySelector('a[href*="mediaurl="], a[href*="imgrefurl="]');
+    if (larger) {
+      const query = new URL(larger.href).searchParams;
+      found.push(query.get('mediaurl'), query.get('imgrefurl'));
+    }
+    return found.filter(Boolean);
+  }
+  function hidePictures() {
+    const { site, hide, settings } = Z.page;
+    if (!settings().aiSites || !site.tiles) return 0;
+    let count = 0;
+    for (const tile of document.querySelectorAll(site.tiles)) {
+      const name = Z.generatorOf(...addressesOf(tile));
+      if (name || tile.hasAttribute('data-zeef')) hide(tile, name && Z.t('whySite', name), true); // the tile may be used again
+      if (name) count++;
+    }
+    return count;
+  }
+
+  (Z.adapters ??= {}).search = { extra: () => hideAnswers() + hidePictures() };
 })();

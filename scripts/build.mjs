@@ -13,6 +13,8 @@ import '../src/sites/sites.js';
 import '../src/sites/youtube/rules.js';
 import '../src/sites/social/rules.js';
 import '../src/sites/search/rules.js';
+import '../src/sites/shops/rules.js';
+import '../src/sites/music/rules.js';
 import '../src/sites/update.js';
 
 process.chdir(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
@@ -46,7 +48,11 @@ const base = {
   icons: Object.fromEntries([16, 32, 48, 128].map(size => [size, `assets/icon${size}.png`])),
   // What each permission is for: see PRIVACY.md.
   permissions: ['storage', 'unlimitedStorage', 'alarms', 'contextMenus', 'activeTab', 'scripting'],
-  host_permissions: ['https://raw.githubusercontent.com/Override92/*', ...(rulesUrl ? [`https://raw.githubusercontent.com/${zeef.github}/*`] : [])],
+  host_permissions: [
+    'https://raw.githubusercontent.com/Override92/*',
+    'https://raw.githubusercontent.com/gounetmusic/*',
+    ...(rulesUrl ? [`https://raw.githubusercontent.com/${zeef.github}/*`] : [])
+  ],
   optional_host_permissions: ['*://*/*'], // asked on first use of the picture check
   action: { default_popup: 'ui/popup.html', default_title: 'Zeef' },
   options_ui: { page: 'ui/options.html', open_in_tab: true },

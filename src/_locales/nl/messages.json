@@ -30,7 +30,7 @@
     "message": "$1 AI-items verborgen op deze pagina"
   },
   "pageOther": {
-    "message": "Zeef verbergt AI-berichten op sociale media, YouTube en zoekmachines"
+    "message": "Zeef verbergt AI op sociale media, YouTube, zoekmachines, webwinkels en muzieksites"
   },
   "pageBroken": {
     "message": "Zeef vindt geen berichten op $1. Misschien is de site veranderd."
@@ -60,10 +60,10 @@
     "message": "Altijd tonen"
   },
   "channelHidden": {
-    "message": "Video’s van dit kanaal zijn nu verborgen."
+    "message": "Klaar. Zeef verbergt dit vanaf nu."
   },
   "channelAllowed": {
-    "message": "Dit kanaal wordt nu altijd getoond."
+    "message": "Klaar. Zeef toont dit vanaf nu altijd."
   },
   "notSaved": {
     "message": "Dat is niet opgeslagen. Probeer het opnieuw."
@@ -198,7 +198,7 @@
     "message": "Nog niets. Open Zeef op een pagina en kies “Bericht verbergen of melden”."
   },
   "mineChannels": {
-    "message": "YouTube-kanalen"
+    "message": "YouTube-kanalen en artiesten"
   },
   "mineAccounts": {
     "message": "Accounts op sociale media"
@@ -225,16 +225,16 @@
     "message": "Toevoegen"
   },
   "addChannel": {
-    "message": "Naam of link van een kanaal"
+    "message": "Naam of link van een kanaal of artiest"
   },
   "notAChannel": {
-    "message": "Dat is geen YouTube-kanaal. Gebruik een link of een naam die begint met @."
+    "message": "Dat is geen kanaal of artiest. Gebruik een link, of een YouTube-naam die begint met @."
   },
   "knownCount": {
     "message": "$1 foto’s en $2 teksten"
   },
   "allowedTitle": {
-    "message": "Kanalen die altijd worden getoond"
+    "message": "Kanalen en artiesten die altijd worden getoond"
   },
   "labelsTitle": {
     "message": "Extra AI-labels"
@@ -285,13 +285,13 @@
     "message": "Dit is geen lijst van Zeef."
   },
   "updatesText": {
-    "message": "Websites veranderen vaak. Eén keer per dag haalt Zeef de nieuwste lijst met AI-kanalen op en leert waar berichten staan."
+    "message": "Websites veranderen vaak. Eén keer per dag haalt Zeef de nieuwste lijsten met AI-kanalen en AI-artiesten op, en leert waar berichten staan."
   },
   "useList": {
     "message": "Ook de lijst van vrijwilligers gebruiken"
   },
   "listCredit": {
-    "message": "De lijst is AiSList, bijgehouden door vrijwilligers (CC BY-NC 4.0)"
+    "message": "De lijst met kanalen is AiSList, bijgehouden door vrijwilligers (CC BY-NC 4.0)"
   },
   "autoRules": {
     "message": "Leer vanzelf over veranderde websites"
@@ -303,7 +303,7 @@
     "message": "Bezig met bijwerken…"
   },
   "updated": {
-    "message": "$1 kanalen, bijgewerkt op $2."
+    "message": "$1 YouTube-kanalen en $2 artiesten, bijgewerkt op $3."
   },
   "neverUpdated": {
     "message": "Nog niet opgehaald."
@@ -366,7 +366,7 @@
     "message": "Sluiten"
   },
   "allowAlways": {
-    "message": "Dit kanaal altijd tonen"
+    "message": "Altijd tonen"
   },
   "noteChannel": {
     "message": "Dit kanaal maakt vooral video’s met AI."
@@ -762,7 +762,7 @@
     "message": "Gemiddeld"
   },
   "levelBalancedText": {
-    "message": "Let ook op andere tekenen, zoals hashtags, titels van video’s en bekende AI-kanalen. Voor de meeste mensen de beste keuze."
+    "message": "Let ook op andere tekenen, zoals hashtags, titels van video’s, en bekende AI-kanalen, AI-artiesten en AI-fotosites. Voor de meeste mensen de beste keuze."
   },
   "levelMost": {
     "message": "Zo veel mogelijk"
@@ -784,5 +784,56 @@
   },
   "findOwn": {
     "message": "De schuif stelt deze voor je in. Verander wat je wilt."
+  },
+  "findSites": {
+    "message": "Foto’s van AI-websites"
+  },
+  "findSitesText": {
+    "message": "Als je foto’s zoekt in Google of Bing. Verbergt foto’s van websites zoals Midjourney en Civitai."
+  },
+  "placeShops": {
+    "message": "Winkelen"
+  },
+  "findSummaries": {
+    "message": "AI-samenvattingen in webwinkels"
+  },
+  "findSummariesText": {
+    "message": "Bij Amazon en eBay. De beoordelingen die mensen schreven, blijven staan."
+  },
+  "placeMusic": {
+    "message": "Muziek"
+  },
+  "findArtists": {
+    "message": "AI-artiesten"
+  },
+  "findArtistsText": {
+    "message": "Op de websites van Spotify en YouTube Music. Verbergt artiesten van wie de muziek met de hand is gecontroleerd, of die zelf zeggen dat ze AI gebruiken."
+  },
+  "whySite": {
+    "message": "Foto van $1, een AI-website"
+  },
+  "whySummary": {
+    "message": "Samenvatting door AI"
+  },
+  "whyArtist": {
+    "message": "AI-artiest"
+  },
+  "whyArtistMine": {
+    "message": "Artiest die je zelf verbergt"
+  },
+  "noteArtist": {
+    "message": "Deze artiest staat bekend om muziek die met AI is gemaakt."
+  },
+  "notePlaying": {
+    "message": "Je luistert naar een AI-artiest: $1."
+  },
+  "artistCredit": {
+    "message": "De lijst met artiesten komt van loved.music (CC BY 4.0)"
+  },
+  "artistCreditKnown": {
+    "message": "Artiesten die zelf zeggen dat ze AI gebruiken: Soul Over AI (CC BY 4.0)"
+  },
+  "spotifyArtist": {
+    "message": "Spotify-artiest $1"
   }
 }

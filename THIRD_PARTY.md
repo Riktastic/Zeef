@@ -13,11 +13,16 @@ The full licence texts are in [`licenses/`](licenses). `scripts/build.mjs` copie
 | [Pattern detector](https://github.com/Rinne414/SynthID-detector) `1ea506e`, Rinne414. Its patterns are averages of public picture sets (Apache 2.0 and CC BY 4.0, [listed by its maker](https://github.com/Rinne414/SynthID-detector/blob/main/results/DATASETS.md)) | MIT | `src/vendor/pattern-detector/` |
 | [tokenizers.js](https://github.com/huggingface/tokenizers.js) 0.3.0, Hugging Face | Apache 2.0 | `src/vendor/tokenizers/` |
 | [SlopTotal](https://huggingface.co/sloptotal/multilingual-fast-ai-detector-small) small multilingual model, version `78d0234`, based on [mmBERT](https://huggingface.co/jhu-clsp/mmBERT-small) | MIT | not included; downloaded by users who ask for it |
+| [Soul Over AI](https://github.com/xoundbyte/soul-over-ai), version of 11 March 2026: only the artists who say themselves that they use AI | CC BY 4.0 | `src/sites/music/known-artists.js`, made by `tools/music/from_soul_over_ai.py` |
+| [Huge AI Blocklist](https://github.com/laylavish/uBlockOrigin-HUGE-AI-Blocklist), laylavish and contributors, version of 2 October 2025: about 50 websites for AI pictures, picked by hand | CC0 1.0 | `src/anywhere/generators.js` |
+| [AI artists](https://github.com/gounetmusic/loved-music-ai-artists) of [loved.music](https://loved.music) | CC BY 4.0 | not included; downloaded by each user |
 | [AiSList](https://github.com/Override92/AiSList), Override92 and contributors | CC BY-NC 4.0 | not included; downloaded by each user |
 
 ## Methods
 
 The names of the blocks with AI answers on five search engines come from [AI Off](https://github.com/joecool1493/aioff) (MIT, `licenses/aioff-MIT.txt`), version of 14 October 2026.
+
+The labels of eBay come from [its own design guide](https://playbook.ebay.com/foundations/generative-ai).
 
 The hidden watermark is read with our own code, following the method of
 [invisible-watermark](https://github.com/ShieldMnt/invisible-watermark) (MIT). The star is our own drawing; no logo files are included.
@@ -46,6 +51,13 @@ The scripts use NumPy, SciPy, scikit-learn, SoundFile, ONNX and ONNX Runtime for
 ## Testing
 
 Only needed by developers: [ESLint](https://eslint.org) and [Prettier](https://prettier.io) for JavaScript, [Ruff](https://docs.astral.sh/ruff/) for Python, [c2pa-python](https://github.com/contentauth/c2pa-python) for signed test pictures, [Playwright](https://playwright.dev/python/) for Chromium, [Selenium](https://www.selenium.dev) for Firefox, and Mozilla's [addons-linter](https://github.com/mozilla/addons-linter).
+
+## Lists we looked at and don't use
+
+- [Spotify AI Blocker](https://github.com/CennoxX/spotify-ai-blocker) (MIT) has five times as many artists, but one automatic check above 50% is enough to be added. Zeef only hides what is certain.
+- The other artists of Soul Over AI are suspicions, without a statement by the artist.
+- The rest of the Huge AI Blocklist also has ordinary websites, chatbots and tools.
+- Stevo's AI Blocklist asks that AI agents don't use it. Zeef is partly made with one, so nothing of it is included.
 
 ## Adding something
 

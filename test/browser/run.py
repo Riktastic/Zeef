@@ -14,6 +14,7 @@ CLIPS = all(os.environ.get(name) for name in ('CLIP_AI', 'CLIP_HUMAN'))
 # name, can it run here?, what is missing otherwise
 TESTS = [
     ('feeds', True, ''),
+    ('lists', True, ''),
     ('settings', True, ''),
     ('report', True, ''),
     ('failures', True, ''),

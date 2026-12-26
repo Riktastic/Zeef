@@ -1,4 +1,4 @@
-# Once a week: does the community list still have the format Zeef expects, and is the text model still there? GitHub mails the owner when this fails.
+# Once a week: do the lists of channels and artists still have the format Zeef expects, and is the text model still there? GitHub mails the owner when this fails.
 name: weekly
 on:
   schedule: [{ cron: '23 5 * * 1' }]

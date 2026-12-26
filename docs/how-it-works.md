@@ -26,7 +26,7 @@ A list you allow always wins over the community list and the voice check.
 
 Both use the same checks from `checks/`, which know nothing about websites.
 
-`page/content.js` does what all known websites need. What only one kind needs is in its `page.js`, called an *adapter*: YouTube has channels, social media have accounts, and search engines have an answer above the results.
+`page/content.js` does what all known websites need. What only one kind needs is in its `page.js`, called an *adapter*: YouTube has channels, social media have accounts, search engines have an answer above the results and pictures, web shops have summaries, and music websites have artists.
 
 Larger extensions split their source in the same way. We compared these in December 2026:
 
@@ -63,7 +63,7 @@ All of it is in `storage.local`, on your device only. The standard values are in
 | `aiText` | Is the optional text model downloaded? Its files are in the browser's Cache Storage |
 | `heard` | Voice results: up to ten video IDs for each channel |
 | `knownTexts`, `knownImages`, `knownThumbs` | Fingerprints of what you marked, and tiny previews |
-| `listText`, `listInfo`, `listFailed` | The community list, when it arrived, and when an update last failed |
+| `listText`, `listArtists`, `listInfo`, `listFailed` | The lists of channels and artists, how long they are and when they arrived, and when an update last failed |
 | `rules`, `rulesAt` | Downloaded site rules |
 | `warned` | When Zeef last told you that a site changed, so it does so once a day |
 
@@ -72,5 +72,7 @@ All of it is in `storage.local`, on your device only. The standard values are in
 - **Attributes instead of removing posts.** Sites such as Facebook break when elements disappear.
 - **Exact labels instead of words in a text.** A post that discusses AI isn't an AI post, so a label must be the complete text of an element.
 - **Never hide because of writing style.** Such detectors make mistakes. The optional [text check](text.md) only adds a mark.
+- **Shops by their own sentence.** Names inside a page differ for each country and change often. The sentence "AI-generated from the text of customer reviews" has to stay. Zeef hides the block around it, stops before a review, a price or the next heading, and does nothing if it would only hide the sentence itself.
+- **Artists by their id, never by name.** AI projects often take the name of a real artist.
 - **No framework.** Nothing to update, and anybody can read the code in a browser.
 - **Rules as data.** `rules.json` can repair a site within a day, and can't contain code. `sites/update.js` refuses everything it doesn't expect.

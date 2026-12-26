@@ -11,6 +11,9 @@
     titles: true, // YouTube videos whose own title says that they are AI
     hashtags: true, // posts tagged #aiart and similar
     answers: true, // answers and summaries written by AI, such as Google's AI Overviews
+    aiSites: true, // pictures from websites for AI pictures, when you search for pictures
+    summaries: true, // summaries written by AI in web shops
+    artists: true, // AI artists on Spotify and YouTube Music, from two lists
     voice: null, // listen for AI voices; null = automatic (on for computers, off for phones)
     voicePause: true, // pause a video that sounds like AI, instead of only showing a note
     images: false, // look for AI marks in pictures and videos of a feed; needs an extra permission
@@ -20,7 +23,7 @@
     trustedSites: [], // websites whose text is not checked automatically
     autoRules: true, // download newer site rules once a day
     sitesOff: [], // site ids where the extension is paused
-    blocked: [], // your own YouTube channels: @handle or UC... id
+    blocked: [], // your own YouTube channels (@handle or UC... id) and artists (spotify:id)
     accounts: [], // accounts you hide on other sites, such as "x:/name"
     knownTexts: [], // fingerprints of texts you marked as AI; those of pictures are in "knownImages"
     aiVideos: [], // ids of videos that YouTube labelled as AI while you watched them

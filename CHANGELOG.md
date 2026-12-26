@@ -1,5 +1,11 @@
 # Changes
 
+## 0.15.0
+- Google and Bing: hides pictures from websites for AI pictures, such as Midjourney and Civitai, when you search for pictures.
+- Amazon and eBay: hides summaries written by AI. The reviews that people wrote stay.
+- The websites of Spotify and YouTube Music: hides songs, albums and artists of known AI artists, and says so when one plays. Uses the list of loved.music, and artists who say themselves that they use AI.
+- Pictures and cards that stand next to each other are blurred when you choose "Fold up", because a bar would break the row.
+
 ## 0.14.0
 - Hides AI answers in Bing, DuckDuckGo, Yahoo, Brave Search and Ecosia, and in Google in more countries.
 - The source is split into websites that Zeef knows (`sites/`, one folder for each kind), websites that it doesn't know (`anywhere/`), and ways to recognise AI that both use (`checks/`).
