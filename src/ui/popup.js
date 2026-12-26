@@ -144,6 +144,11 @@ Zeef.popup = async function () {
     $('videoHint').textContent = t(ok ? 'videoAdded' : 'notSaved');
   };
 
+  $('share').onclick = async () => {
+    await api.tabs.create({ url: api.runtime.getURL('ui/options.html#share') });
+    close();
+  };
+
   if (!page.channel) return;
   $('chan').hidden = false;
   $('channel').textContent = page.channelName || page.channel;
@@ -157,5 +162,6 @@ Zeef.popup = async function () {
       const ok = await api.runtime.sendMessage({ type, key: page.channel, name: page.channelName }).catch(() => false);
       $('voice').hidden = false;
       $('voice').textContent = t(ok ? done : 'notSaved');
+      $('share').hidden = !ok || type !== 'block';
     };
 };

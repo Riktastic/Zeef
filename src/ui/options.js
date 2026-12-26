@@ -357,7 +357,7 @@ Zeef.settings = async function () {
   showLevel();
   heard();
   videos();
-  await Promise.all([known(), updates(), Z.database(), Z.showStats()]);
+  await Promise.all([known(), updates(), Z.database(), Z.showStats(), Z.share()]);
   // Something changed here or in another tab: show it.
   api.storage.onChanged.addListener(changes => {
     for (const [k, c] of Object.entries(changes)) if (k in Z.DEFAULTS) Object.assign(cfg, Z.clean({ [k]: c.newValue }, [k]));

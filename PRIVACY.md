@@ -18,6 +18,10 @@ Zeef collects nothing and has no server.
 
 On Amazon, eBay, Spotify and YouTube Music, Zeef reads the page to find AI summaries and artists. What you buy, search or play isn't saved or sent.
 
+**Sharing with the makers of the lists**
+
+Zeef never shares anything by itself. On the page *Give back*, you choose one channel or artist and fill in a short form. Zeef then opens GitHub or your email program with that text, and **you** send it. What you post on GitHub is public. Zeef remembers which suggestions you opened, so it doesn't ask again.
+
 **What stays on your device**
 
 You can see and delete all of this in the settings, under *Database* and *Statistics*.

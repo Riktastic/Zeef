@@ -1009,5 +1009,152 @@
   },
   "videoActionHint": {
     "message": "Add it to your database and hide it in lists"
+  },
+  "navShare": {
+    "message": "Give back"
+  },
+  "shareTitle": {
+    "message": "Give something back"
+  },
+  "shareText": {
+    "message": "Zeef uses lists that others make for free. Did you find AI that they’re missing, or a mistake? Zeef fills in their form for you. You read it and send it yourself."
+  },
+  "shareCan": {
+    "message": "What you can share"
+  },
+  "shareNone": {
+    "message": "Nothing to share right now. When you hide an AI channel or artist yourself, it appears here."
+  },
+  "shareMissing": {
+    "message": "Not on the list of $1 yet."
+  },
+  "shareWrong": {
+    "message": "On the list of $1, but you always show it."
+  },
+  "shareStart": {
+    "message": "Suggest"
+  },
+  "shareCorrect": {
+    "message": "Report the mistake"
+  },
+  "shareNotAI": {
+    "message": "Not because of AI"
+  },
+  "shareSkip": {
+    "message": "Don’t share"
+  },
+  "shareChannelRules": {
+    "message": "Only suggest a channel that mainly makes its videos with AI. A channel that talks about AI, or uses it a little, doesn’t belong on the list."
+  },
+  "shareArtistRules": {
+    "message": "Only suggest an artist whose music is made with AI. A person checks every suggestion by hand."
+  },
+  "shareWrongRules": {
+    "message": "Only report a mistake if you’re certain that a person makes this."
+  },
+  "shareRules": {
+    "message": "Read their rules"
+  },
+  "shareWhy": {
+    "message": "What is made with AI?"
+  },
+  "share_voice": {
+    "message": "The voice"
+  },
+  "share_visuals": {
+    "message": "The pictures"
+  },
+  "share_scripts": {
+    "message": "The story or text"
+  },
+  "share_music": {
+    "message": "The music"
+  },
+  "share_mass": {
+    "message": "Very many uploads that look alike"
+  },
+  "shareVideo": {
+    "message": "Link to a video that shows it"
+  },
+  "shareLink": {
+    "message": "Link that shows it (you may skip this)"
+  },
+  "shareSure": {
+    "message": "How sure are you?"
+  },
+  "sure_high": {
+    "message": "Very sure"
+  },
+  "sure_medium": {
+    "message": "Fairly sure"
+  },
+  "shareWords": {
+    "message": "Anything else? (in English if you can)"
+  },
+  "shareWordsWrong": {
+    "message": "How do you know that a person makes this? (in English if you can)"
+  },
+  "sharePublic": {
+    "message": "Opens the form on GitHub, where you need a free account. Everybody can read what you send there. No account? Copy the text and post it on the Discord server of AiSList."
+  },
+  "sharePublicArtist": {
+    "message": "GitHub needs a free account, and everybody can read what you send there. With an email, only loved.music sees it, and your email address."
+  },
+  "shareOpen": {
+    "message": "Open the form on GitHub"
+  },
+  "shareEmail": {
+    "message": "Write an email"
+  },
+  "shareCopy": {
+    "message": "Copy the text"
+  },
+  "shareCopyFail": {
+    "message": "Copying didn’t work"
+  },
+  "shareNoReason": {
+    "message": "Choose at least one thing that is made with AI."
+  },
+  "shareNoVideo": {
+    "message": "Add a link to a YouTube video. The makers need it to check."
+  },
+  "shareNoLink": {
+    "message": "That isn’t a link. It should start with https://."
+  },
+  "shareNoWords": {
+    "message": "Explain in a sentence how you know this."
+  },
+  "shareDone": {
+    "message": "Already shared"
+  },
+  "shareOn": {
+    "message": "Form opened on $1."
+  },
+  "shareBack": {
+    "message": "Not sent? Put it back"
+  },
+  "shareMakers": {
+    "message": "Who makes the lists"
+  },
+  "makerChannels": {
+    "message": "AI channels on YouTube. Kept by volunteers."
+  },
+  "makerArtists": {
+    "message": "AI artists on Spotify. Checked by hand."
+  },
+  "makerPictures": {
+    "message": "Websites for AI pictures. Know another one? Open an issue on their page."
+  },
+  "makerFilters": {
+    "message": "AI summaries and AI buttons on websites. Read on the page how to help."
+  },
+  "makerKnown": {
+    "message": "Continues Soul Over AI. Zeef’s artists who say themselves that they use AI come from there."
+  },
+  "makerSupport": {
+    "message": "Support them"
+  },
+  "sharePopup": {
+    "message": "Also suggest it to the list makers"
   }
 }

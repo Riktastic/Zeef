@@ -1009,5 +1009,152 @@
   },
   "videoActionHint": {
     "message": "L’ajouter à votre base et la masquer dans les listes"
+  },
+  "navShare": {
+    "message": "Contribuer"
+  },
+  "shareTitle": {
+    "message": "Donner en retour"
+  },
+  "shareText": {
+    "message": "Zeef utilise des listes que d’autres font gratuitement. Vous avez trouvé de l’IA qui y manque, ou une erreur ? Zeef remplit leur formulaire pour vous. Vous le lisez et l’envoyez vous-même."
+  },
+  "shareCan": {
+    "message": "Ce que vous pouvez partager"
+  },
+  "shareNone": {
+    "message": "Rien à partager pour l’instant. Quand vous masquez vous-même une chaîne ou un artiste IA, il apparaît ici."
+  },
+  "shareMissing": {
+    "message": "Pas encore sur la liste de $1."
+  },
+  "shareWrong": {
+    "message": "Sur la liste de $1, mais vous l’affichez toujours."
+  },
+  "shareStart": {
+    "message": "Proposer"
+  },
+  "shareCorrect": {
+    "message": "Signaler l’erreur"
+  },
+  "shareNotAI": {
+    "message": "Pas à cause de l’IA"
+  },
+  "shareSkip": {
+    "message": "Ne pas partager"
+  },
+  "shareChannelRules": {
+    "message": "Proposez seulement une chaîne qui fait surtout ses vidéos avec l’IA. Une chaîne qui parle de l’IA, ou l’utilise un peu, n’a pas sa place sur la liste."
+  },
+  "shareArtistRules": {
+    "message": "Proposez seulement un artiste dont la musique est faite avec l’IA. Une personne vérifie chaque proposition à la main."
+  },
+  "shareWrongRules": {
+    "message": "Signalez une erreur seulement si vous êtes certain qu’une personne fait cela."
+  },
+  "shareRules": {
+    "message": "Lire leurs règles"
+  },
+  "shareWhy": {
+    "message": "Qu’est-ce qui est fait avec l’IA ?"
+  },
+  "share_voice": {
+    "message": "La voix"
+  },
+  "share_visuals": {
+    "message": "Les images"
+  },
+  "share_scripts": {
+    "message": "L’histoire ou le texte"
+  },
+  "share_music": {
+    "message": "La musique"
+  },
+  "share_mass": {
+    "message": "Énormément de publications qui se ressemblent"
+  },
+  "shareVideo": {
+    "message": "Lien vers une vidéo qui le montre"
+  },
+  "shareLink": {
+    "message": "Lien qui le montre (facultatif)"
+  },
+  "shareSure": {
+    "message": "Êtes-vous sûr ?"
+  },
+  "sure_high": {
+    "message": "Très sûr"
+  },
+  "sure_medium": {
+    "message": "Assez sûr"
+  },
+  "shareWords": {
+    "message": "Autre chose ? (en anglais si possible)"
+  },
+  "shareWordsWrong": {
+    "message": "Comment savez-vous qu’une personne fait cela ? (en anglais si possible)"
+  },
+  "sharePublic": {
+    "message": "Ouvre le formulaire sur GitHub, où il faut un compte gratuit. Tout le monde peut lire ce que vous y envoyez. Pas de compte ? Copiez le texte et publiez-le sur le serveur Discord d’AiSList."
+  },
+  "sharePublicArtist": {
+    "message": "GitHub demande un compte gratuit, et tout le monde peut lire ce que vous y envoyez. Un e-mail n’est vu que par loved.music, avec votre adresse."
+  },
+  "shareOpen": {
+    "message": "Ouvrir le formulaire sur GitHub"
+  },
+  "shareEmail": {
+    "message": "Écrire un e-mail"
+  },
+  "shareCopy": {
+    "message": "Copier le texte"
+  },
+  "shareCopyFail": {
+    "message": "La copie a échoué"
+  },
+  "shareNoReason": {
+    "message": "Choisissez au moins une chose faite avec l’IA."
+  },
+  "shareNoVideo": {
+    "message": "Ajoutez un lien vers une vidéo YouTube. Les créateurs en ont besoin pour vérifier."
+  },
+  "shareNoLink": {
+    "message": "Ce n’est pas un lien. Il doit commencer par https://."
+  },
+  "shareNoWords": {
+    "message": "Expliquez en une phrase comment vous le savez."
+  },
+  "shareDone": {
+    "message": "Déjà partagé"
+  },
+  "shareOn": {
+    "message": "Formulaire ouvert le $1."
+  },
+  "shareBack": {
+    "message": "Pas envoyé ? Remettre"
+  },
+  "shareMakers": {
+    "message": "Qui fait les listes"
+  },
+  "makerChannels": {
+    "message": "Chaînes IA sur YouTube. Tenue par des bénévoles."
+  },
+  "makerArtists": {
+    "message": "Artistes IA sur Spotify. Vérifiés à la main."
+  },
+  "makerPictures": {
+    "message": "Sites d’images IA. Vous en connaissez un autre ? Ouvrez un ticket sur leur page."
+  },
+  "makerFilters": {
+    "message": "Résumés et boutons IA sur les sites. Lisez sur la page comment aider."
+  },
+  "makerKnown": {
+    "message": "La suite de Soul Over AI. C’est de là que viennent les artistes de Zeef qui disent eux-mêmes utiliser l’IA."
+  },
+  "makerSupport": {
+    "message": "Les soutenir"
+  },
+  "sharePopup": {
+    "message": "Proposer aussi aux créateurs de la liste"
   }
 }

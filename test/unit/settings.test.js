@@ -30,7 +30,8 @@ test('damaged settings get their standard value back, good ones stay', () => {
     knownImages: ['x'],
     knownThumbs: { x: 'y' },
     names: { x: 'y' },
-    stats: { total: { videos: 1 } }
+    stats: { total: { videos: 1 } },
+    shared: { '@a': { what: 'no', at: 1 } }
   };
   same(Z.clean(good), good);
   eq(Z.clean(undefined).mode, 'bar');

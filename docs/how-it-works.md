@@ -64,6 +64,7 @@ All of it is in `storage.local`, on your device only. The standard values are in
 | `heard` | Voice results: up to ten video IDs for each channel |
 | `knownTexts`, `knownImages`, `knownThumbs` | Fingerprints of what you marked, and tiny previews |
 | `videos` | IDs of YouTube videos you marked |
+| `shared` | Suggestions somebody opened or doesn't want to share |
 | `stats` | How many of each kind were caught: in total and for each day |
 | `names` | Readable names for the database: first words, titles and names of artists |
 | `listText`, `listArtists`, `artistNames`, `listInfo`, `listFailed` | The lists of channels and artists, how long they are and when they arrived, and when an update last failed |

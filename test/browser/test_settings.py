@@ -60,7 +60,7 @@ with chromium(extension(), serve) as (c, sw):
     q.wait_for_timeout(200)
     ok('settings: a look is saved at once', get('mode')['mode'] == 'blur' and q.get_attribute('#demo', 'data-look') == 'blur')
     seen = {}
-    for name in ('find', 'look', 'lists', 'database', 'stats', 'experiments', 'updates'):
+    for name in ('find', 'look', 'lists', 'database', 'stats', 'share', 'experiments', 'updates'):
         q.click(f'#menu [href="#{name}"]')
         q.wait_for_timeout(100)
         seen[name] = q.evaluate('[...document.querySelectorAll("[data-page]")].filter(s => s.offsetHeight).map(s => s.dataset.page)')
@@ -110,7 +110,7 @@ for language, state in (('nl', 'Zeef staat aan'), ('de', 'Zeef ist an'), ('fr', 
         shot(q, f'popup-dark-{language}')
         q = extension_page(c, sw, 'ui/options.html#welcome', 360, 740)
         wide = []
-        for page in ('welcome', 'find', 'look', 'lists', 'database', 'stats', 'experiments', 'updates'):
+        for page in ('welcome', 'find', 'look', 'lists', 'database', 'stats', 'share', 'experiments', 'updates'):
             q.goto(q.url.split('#')[0] + '#' + page)
             q.reload()
             q.wait_for_timeout(300)

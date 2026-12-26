@@ -1,5 +1,9 @@
 # Changes
 
+## 0.20.0
+- *Give back*: suggest the AI channels and artists you hid to the makers of the lists, or report a mistake on a list. Zeef fills in their own form, with evidence, and you send it yourself.
+- The same page names everybody who makes the lists that Zeef uses.
+
 ## 0.19.0
 - Statistics: how many videos, posts, texts, AI answers, summaries, pictures and songs Zeef caught today, in 7 days and in total. Only numbers, on your own device.
 - Right-click a video, a post or selected text to add it to your database. Pictures already had this.

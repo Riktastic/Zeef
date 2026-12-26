@@ -52,7 +52,7 @@
 
   // Everything Zeef saves for you, with its standard value.
   // "names" is what somebody can read in the database: the first words of a text you marked, the title of a video, the name of an artist.
-  const STORED = { ...DEFAULTS, knownImages: [], knownThumbs: {}, names: {}, stats: {} };
+  const STORED = { ...DEFAULTS, knownImages: [], knownThumbs: {}, names: {}, stats: {}, shared: {} };
   /** The kinds that the statistics count. */
   const CAUGHT = ['videos', 'posts', 'texts', 'answers', 'summaries', 'pictures', 'music'];
   const LOOKS = ['bar', 'blur', 'icon', 'hide'];

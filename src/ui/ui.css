@@ -834,3 +834,68 @@ body:not(.welcome) .first {
 #statsTable tfoot :is(th, td) {
   font-weight: 750;
 }
+
+/* Giving back to the makers of the lists. */
+#shareRows li {
+  flex-wrap: wrap;
+}
+#shareRows li > div {
+  flex-basis: 200px;
+}
+a.button {
+  display: inline-grid;
+  align-items: center;
+  text-decoration: none;
+}
+.share {
+  flex-basis: 100%;
+  display: grid;
+  gap: 14px;
+  padding: 6px 0 14px;
+}
+.share > * {
+  min-width: 0;
+  margin: 0;
+}
+.share fieldset {
+  border: 0;
+  padding: 0;
+}
+.share legend {
+  padding: 0 0 6px;
+  font-weight: 700;
+}
+.share fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+.share fieldset input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--rim);
+}
+.share .field {
+  display: grid;
+  gap: 6px;
+}
+.share .field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--page);
+  color: inherit;
+  font: inherit;
+}
+.share .field :is(input, select, textarea):focus {
+  outline: 0;
+  border-color: var(--rim);
+}
+.share .problem {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--grain) 25%, transparent);
+}

@@ -20,6 +20,7 @@
     <a href="#lists" data-t="navLists"></a>
     <a href="#database" data-t="navDatabase"></a>
     <a href="#stats" data-t="navStats"></a>
+    <a href="#share" data-t="navShare"></a>
     <a href="#experiments" data-t="navExperiments" class="computer"></a>
     <a href="#updates" data-t="navUpdates"></a>
   </nav>
@@ -139,6 +140,18 @@
     </div>
   </section>
 
+  <!-- Suggesting things to the makers of the lists. Filled by share.js. -->
+  <section class="later" data-page="share">
+    <h2 data-t="shareTitle"></h2>
+    <p class="soft" data-t="shareText"></p>
+    <h3 data-t="shareCan"></h3>
+    <div class="panel"><div class="group"><p id="shareNone" class="soft" data-t="shareNone"></p><ul id="shareRows" class="list rows"></ul></div></div>
+    <div id="shareDone" hidden><h3 data-t="shareDone"></h3>
+      <div class="panel"><div class="group"><ul id="shareDoneRows" class="list rows"></ul></div></div></div>
+    <h3 data-t="shareMakers"></h3>
+    <div class="panel"><div class="group"><ul id="makers" class="list rows"></ul></div></div>
+  </section>
+
   <!-- Hidden on phones: one needs the right-click menu, the other too much memory. -->
   <section class="later computer" data-page="experiments">
     <h2 data-t="navExperiments"></h2>
@@ -177,6 +190,6 @@
 <script src="/sites/update.js"></script>
 <script src="/checks/voice/score.js"></script>
 <script src="/checks/text/model.js"></script>
-<script src="database.js"></script><script src="stats.js"></script><script src="options.js"></script><script src="ui.js"></script>
+<script src="database.js"></script><script src="stats.js"></script><script src="share.js"></script><script src="options.js"></script><script src="ui.js"></script>
 </body>
 </html>

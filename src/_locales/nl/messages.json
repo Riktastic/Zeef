@@ -1009,5 +1009,152 @@
   },
   "videoActionHint": {
     "message": "Zet hem in je database en verberg hem in lijsten"
+  },
+  "navShare": {
+    "message": "Iets terugdoen"
+  },
+  "shareTitle": {
+    "message": "Iets terugdoen"
+  },
+  "shareText": {
+    "message": "Zeef gebruikt lijsten die anderen gratis maken. Heb je AI gevonden die er nog niet op staat, of een fout? Zeef vult hun formulier voor je in. Je leest het en verstuurt het zelf."
+  },
+  "shareCan": {
+    "message": "Wat je kunt delen"
+  },
+  "shareNone": {
+    "message": "Nu niets om te delen. Als je zelf een AI-kanaal of AI-artiest verbergt, verschijnt die hier."
+  },
+  "shareMissing": {
+    "message": "Staat nog niet op de lijst van $1."
+  },
+  "shareWrong": {
+    "message": "Staat op de lijst van $1, maar jij toont het altijd."
+  },
+  "shareStart": {
+    "message": "Voorstellen"
+  },
+  "shareCorrect": {
+    "message": "Fout melden"
+  },
+  "shareNotAI": {
+    "message": "Niet vanwege AI"
+  },
+  "shareSkip": {
+    "message": "Niet delen"
+  },
+  "shareChannelRules": {
+    "message": "Stel alleen een kanaal voor dat zijn video’s vooral met AI maakt. Een kanaal dat over AI praat of het een beetje gebruikt, hoort niet op de lijst."
+  },
+  "shareArtistRules": {
+    "message": "Stel alleen een artiest voor van wie de muziek met AI is gemaakt. Iemand controleert elk voorstel met de hand."
+  },
+  "shareWrongRules": {
+    "message": "Meld alleen een fout als je zeker weet dat een mens dit maakt."
+  },
+  "shareRules": {
+    "message": "Lees hun regels"
+  },
+  "shareWhy": {
+    "message": "Wat is er met AI gemaakt?"
+  },
+  "share_voice": {
+    "message": "De stem"
+  },
+  "share_visuals": {
+    "message": "De beelden"
+  },
+  "share_scripts": {
+    "message": "Het verhaal of de tekst"
+  },
+  "share_music": {
+    "message": "De muziek"
+  },
+  "share_mass": {
+    "message": "Heel veel uploads die op elkaar lijken"
+  },
+  "shareVideo": {
+    "message": "Link naar een video waarin je dat ziet"
+  },
+  "shareLink": {
+    "message": "Link waaruit het blijkt (mag je overslaan)"
+  },
+  "shareSure": {
+    "message": "Hoe zeker ben je?"
+  },
+  "sure_high": {
+    "message": "Heel zeker"
+  },
+  "sure_medium": {
+    "message": "Vrij zeker"
+  },
+  "shareWords": {
+    "message": "Nog iets anders? (liefst in het Engels)"
+  },
+  "shareWordsWrong": {
+    "message": "Hoe weet je dat een mens dit maakt? (liefst in het Engels)"
+  },
+  "sharePublic": {
+    "message": "Opent het formulier op GitHub, waar je een gratis account nodig hebt. Iedereen kan lezen wat je daar verstuurt. Geen account? Kopieer de tekst en plaats die op de Discord-server van AiSList."
+  },
+  "sharePublicArtist": {
+    "message": "Voor GitHub heb je een gratis account nodig, en iedereen kan lezen wat je daar verstuurt. Een e-mail ziet alleen loved.music, met je e-mailadres."
+  },
+  "shareOpen": {
+    "message": "Open het formulier op GitHub"
+  },
+  "shareEmail": {
+    "message": "Schrijf een e-mail"
+  },
+  "shareCopy": {
+    "message": "Kopieer de tekst"
+  },
+  "shareCopyFail": {
+    "message": "Kopiëren lukte niet"
+  },
+  "shareNoReason": {
+    "message": "Kies minstens één ding dat met AI is gemaakt."
+  },
+  "shareNoVideo": {
+    "message": "Voeg een link naar een YouTube-video toe. De makers hebben die nodig om het te controleren."
+  },
+  "shareNoLink": {
+    "message": "Dat is geen link. Een link begint met https://."
+  },
+  "shareNoWords": {
+    "message": "Leg in een zin uit hoe je dit weet."
+  },
+  "shareDone": {
+    "message": "Al gedeeld"
+  },
+  "shareOn": {
+    "message": "Formulier geopend op $1."
+  },
+  "shareBack": {
+    "message": "Niet verstuurd? Zet terug"
+  },
+  "shareMakers": {
+    "message": "Wie de lijsten maken"
+  },
+  "makerChannels": {
+    "message": "AI-kanalen op YouTube. Bijgehouden door vrijwilligers."
+  },
+  "makerArtists": {
+    "message": "AI-artiesten op Spotify. Met de hand gecontroleerd."
+  },
+  "makerPictures": {
+    "message": "Websites met AI-foto’s. Ken je er nog een? Maak een melding op hun pagina."
+  },
+  "makerFilters": {
+    "message": "AI-samenvattingen en AI-knoppen op websites. Lees op de pagina hoe je kunt helpen."
+  },
+  "makerKnown": {
+    "message": "Het vervolg op Soul Over AI. Daar komen de artiesten in Zeef vandaan die zelf zeggen dat ze AI gebruiken."
+  },
+  "makerSupport": {
+    "message": "Steun ze"
+  },
+  "sharePopup": {
+    "message": "Ook voorstellen aan de makers van de lijst"
   }
 }

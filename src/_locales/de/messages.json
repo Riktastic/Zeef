@@ -1009,5 +1009,152 @@
   },
   "videoActionHint": {
     "message": "In deine Datenbank aufnehmen und in Listen ausblenden"
+  },
+  "navShare": {
+    "message": "Etwas zurückgeben"
+  },
+  "shareTitle": {
+    "message": "Etwas zurückgeben"
+  },
+  "shareText": {
+    "message": "Zeef verwendet Listen, die andere kostenlos machen. Hast du KI gefunden, die dort fehlt, oder einen Fehler? Zeef füllt ihr Formular für dich aus. Du liest es und schickst es selbst ab."
+  },
+  "shareCan": {
+    "message": "Was du teilen kannst"
+  },
+  "shareNone": {
+    "message": "Im Moment gibt es nichts zu teilen. Wenn du selbst einen KI-Kanal oder KI-Künstler ausblendest, erscheint er hier."
+  },
+  "shareMissing": {
+    "message": "Steht noch nicht auf der Liste von $1."
+  },
+  "shareWrong": {
+    "message": "Steht auf der Liste von $1, aber du zeigst es immer."
+  },
+  "shareStart": {
+    "message": "Vorschlagen"
+  },
+  "shareCorrect": {
+    "message": "Fehler melden"
+  },
+  "shareNotAI": {
+    "message": "Nicht wegen KI"
+  },
+  "shareSkip": {
+    "message": "Nicht teilen"
+  },
+  "shareChannelRules": {
+    "message": "Schlage nur einen Kanal vor, der seine Videos vor allem mit KI macht. Ein Kanal, der über KI spricht oder sie nur ein wenig nutzt, gehört nicht auf die Liste."
+  },
+  "shareArtistRules": {
+    "message": "Schlage nur einen Künstler vor, dessen Musik mit KI gemacht ist. Jemand prüft jeden Vorschlag von Hand."
+  },
+  "shareWrongRules": {
+    "message": "Melde nur dann einen Fehler, wenn du sicher bist, dass ein Mensch das macht."
+  },
+  "shareRules": {
+    "message": "Ihre Regeln lesen"
+  },
+  "shareWhy": {
+    "message": "Was ist mit KI gemacht?"
+  },
+  "share_voice": {
+    "message": "Die Stimme"
+  },
+  "share_visuals": {
+    "message": "Die Bilder"
+  },
+  "share_scripts": {
+    "message": "Die Geschichte oder der Text"
+  },
+  "share_music": {
+    "message": "Die Musik"
+  },
+  "share_mass": {
+    "message": "Sehr viele Uploads, die sich ähneln"
+  },
+  "shareVideo": {
+    "message": "Link zu einem Video, das es zeigt"
+  },
+  "shareLink": {
+    "message": "Link, der es zeigt (kannst du weglassen)"
+  },
+  "shareSure": {
+    "message": "Wie sicher bist du?"
+  },
+  "sure_high": {
+    "message": "Sehr sicher"
+  },
+  "sure_medium": {
+    "message": "Ziemlich sicher"
+  },
+  "shareWords": {
+    "message": "Noch etwas? (wenn möglich auf Englisch)"
+  },
+  "shareWordsWrong": {
+    "message": "Woher weißt du, dass ein Mensch das macht? (wenn möglich auf Englisch)"
+  },
+  "sharePublic": {
+    "message": "Öffnet das Formular auf GitHub, wo du ein kostenloses Konto brauchst. Alle können lesen, was du dort abschickst. Kein Konto? Kopiere den Text und poste ihn auf dem Discord-Server von AiSList."
+  },
+  "sharePublicArtist": {
+    "message": "Für GitHub brauchst du ein kostenloses Konto, und alle können lesen, was du dort abschickst. Eine E-Mail sieht nur loved.music, mit deiner Adresse."
+  },
+  "shareOpen": {
+    "message": "Formular auf GitHub öffnen"
+  },
+  "shareEmail": {
+    "message": "E-Mail schreiben"
+  },
+  "shareCopy": {
+    "message": "Text kopieren"
+  },
+  "shareCopyFail": {
+    "message": "Kopieren hat nicht geklappt"
+  },
+  "shareNoReason": {
+    "message": "Wähle mindestens eine Sache, die mit KI gemacht ist."
+  },
+  "shareNoVideo": {
+    "message": "Füge einen Link zu einem YouTube-Video hinzu. Die Macher brauchen ihn zum Prüfen."
+  },
+  "shareNoLink": {
+    "message": "Das ist kein Link. Ein Link beginnt mit https://."
+  },
+  "shareNoWords": {
+    "message": "Erkläre in einem Satz, woher du das weißt."
+  },
+  "shareDone": {
+    "message": "Schon geteilt"
+  },
+  "shareOn": {
+    "message": "Formular geöffnet am $1."
+  },
+  "shareBack": {
+    "message": "Nicht abgeschickt? Zurücklegen"
+  },
+  "shareMakers": {
+    "message": "Wer die Listen macht"
+  },
+  "makerChannels": {
+    "message": "KI-Kanäle auf YouTube. Von Freiwilligen gepflegt."
+  },
+  "makerArtists": {
+    "message": "KI-Künstler auf Spotify. Von Hand geprüft."
+  },
+  "makerPictures": {
+    "message": "Websites für KI-Bilder. Kennst du noch eine? Erstelle eine Meldung auf ihrer Seite."
+  },
+  "makerFilters": {
+    "message": "KI-Zusammenfassungen und KI-Knöpfe auf Websites. Lies auf der Seite, wie du helfen kannst."
+  },
+  "makerKnown": {
+    "message": "Die Fortsetzung von Soul Over AI. Von dort kommen die Künstler in Zeef, die selbst sagen, dass sie KI verwenden."
+  },
+  "makerSupport": {
+    "message": "Unterstützen"
+  },
+  "sharePopup": {
+    "message": "Auch den Machern der Liste vorschlagen"
   }
 }
