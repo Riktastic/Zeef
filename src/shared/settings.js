@@ -11,6 +11,7 @@
     titles: false, // YouTube videos whose own title says that they are AI
     hashtags: true, // posts tagged #aiart and similar
     answers: true, // answers and summaries written by AI, such as Google's AI Overviews
+    ownAi: [], // AI that somebody uses on purpose, see sites/own-ai.js. Zeef leaves it alone
     aiSites: true, // pictures from websites for AI pictures, when you search for pictures
     summaries: true, // summaries written by AI in web shops
     artists: true, // AI artists on Spotify and YouTube Music, from two lists

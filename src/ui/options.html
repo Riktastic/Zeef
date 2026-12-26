@@ -52,6 +52,10 @@
   <section class="later" data-page="find">
     <h2 data-t="findTitle"></h2>
     <div class="folds">
+      <details class="fold" data-part="own"><summary><b data-t="ownAi"></b><span class="soft count" id="ownAiCount"></span></summary><div>
+        <p class="soft" data-t="ownAiText"></p>
+        <div id="ownAi"></div>
+      </div></details>
       <details class="fold"><summary><b data-t="placeOther"></b><span class="soft count"></span></summary><div>
       <label class="switch"><b data-t="findAnswers"></b><span class="soft" data-t="findAnswersText"></span><input type="checkbox" data-key="answers"></label>
       <label class="switch"><b data-t="findSites"></b><span class="soft" data-t="findSitesText"></span><input type="checkbox" data-key="aiSites"></label>
@@ -69,10 +73,8 @@
       <label class="switch"><b data-t="findHashtags"></b><span class="soft" data-t="findHashtagsText"></span><input type="checkbox" data-key="hashtags"></label>
       <label class="switch"><b data-t="findPictures"></b><span class="soft" data-t="findPicturesText"></span><input type="checkbox" id="images"></label>
       </div></details>
-      <details class="fold"><summary><b data-t="placeMusic"></b><span class="soft count"></span></summary><div>
+      <details class="fold"><summary><b data-t="placeMusicShops"></b><span class="soft count"></span></summary><div>
       <label class="switch"><b data-t="findArtists"></b><span class="soft" data-t="findArtistsText"></span><input type="checkbox" data-key="artists"></label>
-      </div></details>
-      <details class="fold"><summary><b data-t="placeShops"></b><span class="soft count"></span></summary><div>
       <label class="switch"><b data-t="findSummaries"></b><span class="soft" data-t="findSummariesText"></span><input type="checkbox" data-key="summaries"></label>
       </div></details>
     </div>
@@ -162,6 +164,7 @@
 <script src="/checks/words.js"></script>
 <script src="/checks/prints.js"></script>
 <script src="/sites/sites.js"></script>
+<script src="/sites/own-ai.js"></script>
 <script src="/sites/youtube/rules.js"></script>
 <script src="/sites/youtube/channels.js"></script>
 <script src="/sites/social/rules.js"></script>

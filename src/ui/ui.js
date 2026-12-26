@@ -33,6 +33,11 @@
         }
       }
     };
+    /** Somebody uses this AI on purpose, or doesn't any more. Read again first: another tab may have changed it. */
+    const useAi = async (id, yes) => {
+      const rest = (await Z.read('ownAi')).ownAi.filter(other => other !== id);
+      return store.set({ ownAi: yes ? [...rest, id] : rest });
+    };
     document.documentElement.lang = api.i18n.getUILanguage();
     for (const el of document.querySelectorAll('[data-t]')) el.textContent = Z.t(el.dataset.t);
 
@@ -46,7 +51,7 @@
       el.onchange = () => store.set({ [el.dataset.key]: el.checked });
     }
 
-    Object.assign(Z, { ui: { api, store, cfg, phone, make, $: id => document.getElementById(id) } });
+    Object.assign(Z, { ui: { api, store, cfg, phone, make, useAi, $: id => document.getElementById(id) } });
     await (Z.popup || Z.settings || Z.synthid)();
   } catch (e) {
     console.error('Zeef:', e);

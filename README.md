@@ -69,6 +69,7 @@ Zeef works as soon as it is installed. The first page asks two things, and both 
 Zeef's button opens a small window:
 
 - Click the **sieve** to switch Zeef on or off.
+- **I use Gemini** (or Copilot, Grok, ...): on a website with its own AI. Zeef then shows its answers and buttons.
 - **Hide or report a post**: pick a post on the page, then hide it (and its copies), hide the whole account, or show it again.
 - **Is this text written by AI?** checks the page you're on.
 
@@ -84,6 +85,10 @@ Zeef's button opens a small window:
 On a computer you can also right-click a video, post, picture or selected text to add it to your database, and a channel or account to hide it.
 
 On phones, listening for AI voices starts switched off, because it uses more battery and about 500 MB of memory while it works.
+
+### AI you use yourself
+
+Zeef isn't against AI. If you use or pay for Gemini, Copilot, Search Assist, Brave AI, Yahoo AI, Ecosia AI, Grok or Meta AI, choose it under *Settings, Blocking, AI you use yourself*. Zeef then doesn't hide its answers and buttons, and doesn't use filter lists on its websites. AI posts and videos by others stay hidden. Zeef never touches separate AI websites such as ChatGPT.
 
 ## When something is wrong
 

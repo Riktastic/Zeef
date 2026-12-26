@@ -1,5 +1,10 @@
 # Changes
 
+## 0.22.0
+- *AI you use yourself*: do you use or pay for Gemini, Copilot, Grok or another AI in a website? Choose it in the settings or in the popup, and Zeef leaves its answers and buttons alone. AI posts and videos by others stay hidden.
+- The check of every page stays silent on websites where you talk to an AI yourself, such as ChatGPT and Gemini.
+- Music and shopping share one folded part in the settings.
+
 ## 0.21.0
 - Simpler settings: four pages in the menu instead of eight, and what people rarely need is folded up. Each folded part says how much of it is on.
 - The database shows the first few items, and more when you ask. Channels, accounts and pictures you hid are only there now, and no longer in a second place.

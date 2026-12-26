@@ -4,6 +4,7 @@
   const Z = globalThis.Zeef,
     api = globalThis.browser ?? globalThis.chrome;
   if (window.top !== window || Z.siteFor?.(location.hostname)) return; // supported sites have their own, better checks
+  if (Z.isAssistant(location.hostname)) return;
   const { enabled, trustedSites } = await Z.read('enabled', 'trustedSites');
   if (!enabled || trustedSites.includes(location.hostname)) return;
   const website = Z.generatorOf(location.href);

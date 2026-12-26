@@ -761,17 +761,11 @@
   "findSitesText": {
     "message": "Wenn du bei Google oder Bing nach Bildern suchst. Blendet Bilder von Websites wie Midjourney und Civitai aus."
   },
-  "placeShops": {
-    "message": "Einkaufen"
-  },
   "findSummaries": {
     "message": "KI-Zusammenfassungen in Onlineshops"
   },
   "findSummariesText": {
     "message": "Bei Amazon und eBay. Die Bewertungen, die Menschen geschrieben haben, bleiben."
-  },
-  "placeMusic": {
-    "message": "Musik"
   },
   "findArtists": {
     "message": "KI-Künstler"
@@ -1132,5 +1126,23 @@
   },
   "dbKnown": {
     "message": "Bilder und Texte, die du markiert hast"
+  },
+  "ownAi": {
+    "message": "KI, die du selbst nutzt"
+  },
+  "ownAiText": {
+    "message": "Nutzt du eine davon oder bezahlst du dafür? Schalte sie ein, dann blendet Zeef ihre Antworten und Schaltflächen nicht aus. KI-Beiträge und -Videos von anderen bleiben ausgeblendet."
+  },
+  "ownAiNone": {
+    "message": "Keine ausgewählt"
+  },
+  "ownAiUse": {
+    "message": "Ich nutze $1"
+  },
+  "ownAiHint": {
+    "message": "Zeef zeigt dann ihre Antworten und Schaltflächen."
+  },
+  "placeMusicShops": {
+    "message": "Musik und Einkaufen"
   }
 }

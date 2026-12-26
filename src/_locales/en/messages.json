@@ -761,17 +761,11 @@
   "findSitesText": {
     "message": "When you search for pictures in Google or Bing. Hides pictures from websites such as Midjourney and Civitai."
   },
-  "placeShops": {
-    "message": "Shopping"
-  },
   "findSummaries": {
     "message": "AI summaries in web shops"
   },
   "findSummariesText": {
     "message": "On Amazon and eBay. The reviews that people wrote stay."
-  },
-  "placeMusic": {
-    "message": "Music"
   },
   "findArtists": {
     "message": "AI artists"
@@ -1132,5 +1126,23 @@
   },
   "dbKnown": {
     "message": "Pictures and texts you marked"
+  },
+  "ownAi": {
+    "message": "AI you use yourself"
+  },
+  "ownAiText": {
+    "message": "Do you use or pay for one of these? Switch it on, and Zeef doesn't hide its answers and buttons. AI posts and videos by others stay hidden."
+  },
+  "ownAiNone": {
+    "message": "None chosen"
+  },
+  "ownAiUse": {
+    "message": "I use $1"
+  },
+  "ownAiHint": {
+    "message": "Zeef then shows its answers and buttons."
+  },
+  "placeMusicShops": {
+    "message": "Music and shopping"
   }
 }

@@ -761,17 +761,11 @@
   "findSitesText": {
     "message": "Als je foto’s zoekt in Google of Bing. Verbergt foto’s van websites zoals Midjourney en Civitai."
   },
-  "placeShops": {
-    "message": "Winkelen"
-  },
   "findSummaries": {
     "message": "AI-samenvattingen in webwinkels"
   },
   "findSummariesText": {
     "message": "Bij Amazon en eBay. De beoordelingen die mensen schreven, blijven staan."
-  },
-  "placeMusic": {
-    "message": "Muziek"
   },
   "findArtists": {
     "message": "AI-artiesten"
@@ -1132,5 +1126,23 @@
   },
   "dbKnown": {
     "message": "Foto’s en teksten die je markeerde"
+  },
+  "ownAi": {
+    "message": "AI die je zelf gebruikt"
+  },
+  "ownAiText": {
+    "message": "Gebruik je een van deze of betaal je ervoor? Zet hem aan, dan verbergt Zeef de antwoorden en knoppen ervan niet. AI-berichten en -video's van anderen blijven verborgen."
+  },
+  "ownAiNone": {
+    "message": "Geen gekozen"
+  },
+  "ownAiUse": {
+    "message": "Ik gebruik $1"
+  },
+  "ownAiHint": {
+    "message": "Zeef laat de antwoorden en knoppen dan staan."
+  },
+  "placeMusicShops": {
+    "message": "Muziek en winkelen"
   }
 }

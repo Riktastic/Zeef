@@ -59,6 +59,7 @@ All of it is in `storage.local`, on your device only. The standard values are in
 | `enabled`, `mode`, `channels`, `labels`, ... | Settings |
 | `blocked`, `allowed`, `accounts` | Your lists |
 | `extraLabels`, `extraHashtags`, `trustedSites`, `sitesOff` | Your additions and exceptions |
+| `ownAi` | AI that somebody uses on purpose, by its name in `sites/own-ai.js` |
 | `aiVideos` | IDs of videos with YouTube's AI label |
 | `aiText` | Is the optional text model downloaded? Its files are in the browser's Cache Storage |
 | `heard` | Voice results: up to ten video IDs for each channel |

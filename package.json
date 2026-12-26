@@ -1,6 +1,6 @@
 {
   "name": "zeef",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "description": "Browser extension that hides AI-made videos, posts and answers",
   "license": "MIT",
   "private": true,

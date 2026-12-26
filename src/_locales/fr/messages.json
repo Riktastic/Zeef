@@ -761,17 +761,11 @@
   "findSitesText": {
     "message": "Quand vous cherchez des images dans Google ou Bing. Masque les images de sites comme Midjourney et Civitai."
   },
-  "placeShops": {
-    "message": "Achats"
-  },
   "findSummaries": {
     "message": "Résumés IA dans les boutiques en ligne"
   },
   "findSummariesText": {
     "message": "Sur Amazon et eBay. Les avis écrits par des personnes restent."
-  },
-  "placeMusic": {
-    "message": "Musique"
   },
   "findArtists": {
     "message": "Artistes IA"
@@ -1132,5 +1126,23 @@
   },
   "dbKnown": {
     "message": "Images et textes que vous avez marqués"
+  },
+  "ownAi": {
+    "message": "Les IA que vous utilisez"
+  },
+  "ownAiText": {
+    "message": "Vous en utilisez une, ou vous payez pour l’avoir ? Activez-la : Zeef ne masquera plus ses réponses ni ses boutons. Les publications et vidéos IA des autres restent masquées."
+  },
+  "ownAiNone": {
+    "message": "Aucune"
+  },
+  "ownAiUse": {
+    "message": "J’utilise $1"
+  },
+  "ownAiHint": {
+    "message": "Zeef affiche alors ses réponses et ses boutons."
+  },
+  "placeMusicShops": {
+    "message": "Musique et achats"
   }
 }

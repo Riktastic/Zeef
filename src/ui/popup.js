@@ -2,6 +2,7 @@
 Zeef.popup = async function () {
   const {
     t,
+    ui,
     ui: { api, store, cfg, make, $ }
   } = Zeef;
   const [tab] = await api.tabs.query({ active: true, currentWindow: true });
@@ -123,6 +124,14 @@ Zeef.popup = async function () {
       rest = sitesOff.filter(s => s !== page.site);
     store.set({ sitesOff: $('siteOn').checked ? rest : [...rest, page.site] });
   };
+  // An AI that belongs to this website, and that somebody may use on purpose.
+  const ai = Zeef.OWN_AI.find(a => a.sites.includes(page.site));
+  $('aiRow').hidden = !ai;
+  if (ai) {
+    $('aiName').textContent = t('ownAiUse', ai.name);
+    $('aiOn').checked = cfg.ownAi.includes(ai.id);
+    $('aiOn').onchange = () => ui.useAi(ai.id, $('aiOn').checked);
+  }
   $('post').hidden = !page.posts;
   $('post').onclick = async () => {
     await ask({ type: 'report' });

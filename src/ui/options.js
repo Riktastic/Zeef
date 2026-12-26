@@ -4,6 +4,7 @@ Zeef.settings = async function () {
   const Z = Zeef,
     {
       t,
+      ui,
       ui: { api, store, cfg, phone, make, $ }
     } = Z;
 
@@ -96,9 +97,28 @@ Zeef.settings = async function () {
   /** "2 of 3 on", beside the name of a folded part. Only the main switches count. */
   function countSwitches() {
     for (const count of document.querySelectorAll('.count')) {
+      if (count.id) continue; // has a text of its own
       const inputs = [...count.closest('details').querySelectorAll('.switch:not(.sub, [hidden]) input')];
       count.textContent = t('foldOn', inputs.filter(i => cfg[i.dataset.key || i.id]).length, inputs.length);
     }
+  }
+
+  /* ---------- AI that somebody uses on purpose ---------- */
+  $('ownAi').append(
+    ...Z.OWN_AI.map(ai =>
+      make(
+        'label',
+        { className: 'switch' },
+        make('b', {}, ai.name),
+        make('span', { className: 'soft' }, ai.where),
+        make('input', { type: 'checkbox', value: ai.id, onchange: e => ui.useAi(ai.id, e.target.checked) })
+      )
+    )
+  );
+  function showOwnAi() {
+    for (const input of $('ownAi').querySelectorAll('input')) input.checked = cfg.ownAi.includes(input.value);
+    const names = Z.OWN_AI.filter(ai => cfg.ownAi.includes(ai.id)).map(ai => ai.name);
+    $('ownAiCount').textContent = names.join(', ') || t('ownAiNone');
   }
 
   /* ---------- the menu ---------- */
@@ -336,6 +356,7 @@ Zeef.settings = async function () {
   };
 
   showLevel();
+  showOwnAi();
   heard();
   videos();
   await Promise.all([known(), updates(), Z.database(), Z.showStats(), Z.share()]);
@@ -346,6 +367,7 @@ Zeef.settings = async function () {
     for (const el of document.querySelectorAll('[data-key]')) el.checked = cfg[el.dataset.key];
     for (const key of ['images', 'everyPage']) if (changes[key]) $(key).checked = cfg[key];
     showLevel();
+    showOwnAi();
     if (changes.stats) Z.showStats();
     if (changes.knownImages || changes.knownTexts) known();
     else lists();

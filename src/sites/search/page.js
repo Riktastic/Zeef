@@ -23,7 +23,7 @@
 
   function hideAnswers() {
     const { site, hide, settings } = Z.page;
-    if (!settings().answers) return 0;
+    if (!settings().answers || Z.usesAi(settings(), site.id)) return 0;
     const found = [...(site.answers ? document.querySelectorAll(site.answers) : []), ...(site.heads ? aroundHeadings(site) : [])];
     // One answer can match twice, as a box inside a box. The outer one is enough.
     const boxes = [...new Set(found)].filter(box => !found.some(other => other !== box && other.contains(box)));

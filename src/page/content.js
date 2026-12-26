@@ -116,9 +116,12 @@
     tags = Z.hashtagSet(cfg.extraHashtags);
     texts = Z.packTexts(cfg.knownTexts);
     adapter.load(cfg);
-    style.textContent = on && cfg.answers && site.css ? `${site.css.join(',')}{display:none!important}` : '';
+    // Somebody who uses the AI of this website also wants its buttons, and a filter list may hide those.
+    const own = Z.usesAi(cfg, site.id);
+    style.textContent = on && !own && cfg.answers && site.css ? `${site.css.join(',')}{display:none!important}` : '';
     // Every line of a filter list is a rule of its own, so one that the browser doesn't understand can't stop the others.
-    const extra = on ? Object.entries(saved.filters || {}).flatMap(([url, list]) => (cfg.filterLists.includes(url) ? list[site.id] || [] : [])) : [];
+    const extra =
+      on && !own ? Object.entries(saved.filters || {}).flatMap(([url, list]) => (cfg.filterLists.includes(url) ? list[site.id] || [] : [])) : [];
     style.textContent += extra
       .filter(usable)
       .map(s => `\n${s}{display:none!important}`)
@@ -193,7 +196,7 @@
         const text = el.getAttribute('aria-label');
         if (text.length < 60 && labels.has(Z.norm(text)) && !ignored(el, post)) return ['whyLabel', text.trim()];
       }
-      if (site.author && post.querySelector(site.author)) return ['whyAuthor'];
+      if (site.author && !Z.usesAi(cfg, site.id) && post.querySelector(site.author)) return ['whyAuthor'];
     }
     return hashtag ? ['whyHashtag', hashtag] : null;
   }

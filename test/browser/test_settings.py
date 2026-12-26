@@ -72,6 +72,28 @@ with chromium(extension(), serve) as (c, sw):
     q.go_back()
     q.wait_for_timeout(100)
     ok('menu: the Back button works', q.is_visible('[data-page=share]'))
+    q.click('#menu [href="#find"]')
+    q.click('[data-part=own] summary')
+    ok('own AI: none chosen at first', q.inner_text('#ownAiCount') == TEXT['ownAiNone'])
+    shot(q, 'settings-own-ai', full_page=True)
+    q.check('#ownAi [value=gemini]')
+    q.check('#ownAi [value=copilot]')
+    q.wait_for_timeout(300)
+    ok('own AI: chosen and named', get('ownAi')['ownAi'] == ['gemini', 'copilot'] and q.inner_text('#ownAiCount') == 'Gemini, Copilot')
+    r = extension_page(c, sw, 'ui/options.html', errors=errs)  # any page of Zeef, to pretend that a tab with Google is open
+    r.add_init_script(
+        "chrome.tabs.query=async()=>[{id:1}];chrome.tabs.sendMessage=async()=>({count:1,posts:false,name:'Google Search',site:'google'})"
+    )
+    r.set_viewport_size({'width': 340, 'height': 585})
+    r.goto(r.url.split('/ui/')[0] + '/ui/popup.html')
+    r.wait_for_timeout(400)
+    ok('popup: names the AI of this website', r.is_checked('#aiOn') and 'Gemini' in r.inner_text('#aiName'))
+    shot(r, 'popup-own-ai')
+    r.uncheck('#aiOn')
+    r.wait_for_timeout(300)
+    ok('popup: switches one off, the other stays', get('ownAi')['ownAi'] == ['copilot'] and q.inner_text('#ownAiCount') == 'Copilot')
+    r.close()
+    q.click('[data-part=own] summary')
     for part, page_ in (('stats', 'database'), ('experiments', 'more'), ('updates', 'more')):
         q.goto(q.url.split('#')[0] + '#' + part)
         q.wait_for_timeout(200)

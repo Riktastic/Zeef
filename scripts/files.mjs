@@ -4,6 +4,7 @@
 /** What Zeef knows about websites: no actions, only where things are. */
 export const SITES = [
   'sites/sites.js',
+  'sites/own-ai.js',
   'sites/youtube/rules.js',
   'sites/youtube/channels.js',
   'sites/social/rules.js',
