@@ -56,7 +56,7 @@ for language in ('en', 'nl'):
         # The popup shows what it gets from a page, so give it an example.
         page.add_init_script("""if(globalThis.chrome?.tabs){chrome.tabs.query=async()=>[{id:1}];
           chrome.tabs.sendMessage=async()=>({count:7,broken:false,posts:true,channel:'',voice:'',name:'LinkedIn',site:'linkedin'})}""")
-        page.set_viewport_size({'width': 340, 'height': 486})
+        page.set_viewport_size({'width': 340, 'height': 508})
         page.goto(f'{home}/ui/popup.html')
         page.wait_for_timeout(700)
         popup = page.screenshot(scale='css')

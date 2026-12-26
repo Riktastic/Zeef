@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#1b4f9c"/>
+<g stroke="#ffffff" stroke-linecap="round"><path d="M319.8224 319.8224L424 424" stroke-width="60"/><path d="M116.17760000000001 116.17760000000001L84 84" stroke-width="37.2"/></g>
+<circle cx="420" cy="420" r="12" fill="#1b4f9c"/>
+<clipPath id="in"><circle cx="218" cy="218" r="144"/></clipPath>
+<circle cx="218" cy="218" r="144" fill="#1b4f9c"/>
+<path clip-path="url(#in)" d="M115.5 0V512M0 115.5H512M156.5 0V512M0 156.5H512M197.5 0V512M0 197.5H512M238.5 0V512M0 238.5H512M279.5 0V512M0 279.5H512M320.5 0V512M0 320.5H512" stroke="#8fb0e3" stroke-width="10"/>
+<circle cx="218" cy="218" r="144" fill="none" stroke="#ffffff" stroke-width="32"/>
+<path d="M218 110C218.0 192.1 243.9 218.0 326 218C243.9 218.0 218.0 243.9 218 326C218.0 243.9 192.1 218.0 110 218C192.1 218.0 218.0 192.1 218 110Z" fill="#1b4f9c" stroke="#1b4f9c" stroke-width="18" stroke-linejoin="round"/>
+<path d="M218 110C218.0 192.1 243.9 218.0 326 218C243.9 218.0 218.0 243.9 218 326C218.0 243.9 192.1 218.0 110 218C192.1 218.0 218.0 192.1 218 110Z" fill="#f2b233"/>
+</svg>

@@ -81,6 +81,6 @@ Zeef is niet tegen AI-hulpmiddelen. Het filtert alleen wat ze als informatie pub
 
 ## Pictures
 
-In `store/screenshots/`, 1280 by 800 pixels, made by `store/make.py`. The icon is `src/assets/icon128.png`.
+In `store/screenshots/`, 1280 by 800 pixels, made by `store/make.py`. The icon is `src/assets/icon128.png`, made by `tools/logo/make.py`, with a version for print in `store/logo.svg`.
 
 **Privacy policy:** link to `PRIVACY.md` on GitHub.

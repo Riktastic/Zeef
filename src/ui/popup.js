@@ -10,19 +10,24 @@ Zeef.popup = async function () {
   const website = Zeef.generatorOf(tab?.url); // a website for AI pictures. The address is known because somebody clicked the button
 
   /* ---------- the sieve: on or off ---------- */
-  // Where the grains lie, from the bottom up. More than ten looks full, and the text has the number.
+  // Where the sparkles lie: the first one in the middle. More than ten looks full, and the text has the number.
   const PLACES = [
-    [88, 46],
-    [70, 47],
-    [106, 47],
-    [52, 48],
-    [124, 48],
-    [79, 33],
-    [97, 33],
-    [61, 34],
-    [115, 34],
-    [88, 20]
+    [76, 60],
+    [98, 46],
+    [54, 74],
+    [54, 44],
+    [98, 76],
+    [76, 32],
+    [76, 88],
+    [104, 61],
+    [46, 59],
+    [92, 92]
   ];
+  /** A star with four points around x and y, as in the logo (tools/logo/make.py). */
+  function sparkle(x, y, r) {
+    const near = 0.24 * r;
+    return `M${x} ${y - r}C${x} ${y - near} ${x + near} ${y} ${x + r} ${y}C${x + near} ${y} ${x} ${y + near} ${x} ${y + r}C${x} ${y + near} ${x - near} ${y} ${x - r} ${y}C${x - near} ${y} ${x} ${y - near} ${x} ${y - r}Z`;
+  }
   function draw(on) {
     const n = page?.count || 0;
     $('sieve').setAttribute('aria-checked', on);
@@ -43,11 +48,9 @@ Zeef.popup = async function () {
               : t('pageMany', n.toLocaleString());
     $('grains').replaceChildren(
       ...PLACES.slice(0, n).map(([x, y], i) => {
-        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         for (const [k, v] of [
-          ['cx', x],
-          ['cy', y],
-          ['r', 8.5],
+          ['d', sparkle(x, y, n === 1 ? 34 : n < 6 ? 19 : 16)],
           ['class', 'grain'],
           ['style', `--n:${i}`]
         ])
@@ -60,7 +63,7 @@ Zeef.popup = async function () {
   $('sieve').onclick = () => {
     cfg.enabled = !cfg.enabled;
     store.set({ enabled: cfg.enabled });
-    $('sieve').classList.toggle('drop', cfg.enabled); // the grains fall back into the sieve
+    $('sieve').classList.toggle('drop', cfg.enabled); // the sparkles fall back into the sieve
     draw(cfg.enabled);
   };
   $('options').onclick = async () => {

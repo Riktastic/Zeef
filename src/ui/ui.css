@@ -1,5 +1,5 @@
 /* Zeef - how the popup and the settings look.
- * The look is an enamel kitchen sieve: white, a blue rim, and yellow grains for what was caught.
+ * The look is a round kitchen sieve: a blue rim, thin mesh, and yellow sparkles for what was caught.
  * Yellow is only used for caught AI content, so it always means the same. */
 @font-face {
   font-family: Hyperlegible;
@@ -16,7 +16,7 @@
   --rim: #1b4f9c;
   --on-rim: #fff;
   --grain: #f2b233;
-  --hole: #1b4f9c;
+  --mesh: #b4c9e8;
   --bowl: #fff;
 }
 @media (prefers-color-scheme: dark) {
@@ -28,8 +28,8 @@
     --line: #31445f;
     --rim: #8db8f5;
     --on-rim: #0f1a2b;
-    --hole: #1a2940;
-    --bowl: #dfe9f6;
+    --mesh: #45658f;
+    --bowl: #1a2940;
   }
 }
 * {
@@ -215,27 +215,34 @@ button {
 }
 #sieve svg {
   width: 140px;
-  height: 105px;
+  height: 119px;
   overflow: visible;
 }
 #sieve .bowl {
   fill: var(--bowl);
+}
+#sieve :is(.rim, .arm, .hook, .mesh) {
+  fill: none;
   stroke: var(--rim);
-  stroke-width: 5;
+  stroke-width: 11;
+  stroke-linecap: round;
 }
-#sieve .rim {
-  fill: var(--rim);
+#sieve .arm {
+  stroke-width: 19;
 }
-#sieve .hole {
-  fill: var(--hole);
+#sieve .hook {
+  stroke-width: 12;
 }
-@media (prefers-color-scheme: dark) {
-  #sieve .hole {
-    fill: #1b4f9c;
-  }
+#sieve .mesh {
+  stroke: var(--mesh);
+  stroke-width: 2.5;
 }
 #sieve .grain {
   fill: var(--grain);
+  stroke: var(--bowl);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  paint-order: stroke;
 }
 #sieve .state {
   display: block;

@@ -5,13 +5,14 @@
 <body class="popup">
 <div class="bar"><strong>Zeef</strong><button id="options" class="plain" data-t="settings"></button></div>
 
-<!-- One large switch. The grains in the sieve are the AI items on this page. -->
+<!-- One large switch. It looks like the logo, and each sparkle in the sieve is an AI item on this page. -->
 <button id="sieve" role="switch" aria-checked="true" aria-describedby="status">
-  <svg viewBox="0 0 176 132" aria-hidden="true">
+  <svg viewBox="0 0 176 150" aria-hidden="true">
+    <path class="arm" d="M112 96L150 134"/><path class="hook" d="M40 24L30 14"/>
+    <circle class="bowl" cx="76" cy="60" r="50"/>
+    <path class="mesh" d="M34 34v52M48 20v80M62 13v94M76 11v98M90 13v94M104 20v80M118 34v52M50 18h52M36 32h80M29 46h94M27 60h98M29 74h94M36 88h80M50 102h52"/>
     <g id="grains"></g>
-    <path class="bowl" d="M24 62h128c0 38-26 64-64 64S24 100 24 62z"/>
-    <g class="hole"><circle cx="60" cy="80" r="5"/><circle cx="88" cy="80" r="5"/><circle cx="116" cy="80" r="5"/><circle cx="74" cy="97" r="5"/><circle cx="102" cy="97" r="5"/><circle cx="88" cy="113" r="5"/></g>
-    <rect class="rim" x="6" y="54" width="164" height="13" rx="6.5"/>
+    <circle class="rim" cx="76" cy="60" r="50"/>
   </svg>
   <span class="state" id="state"></span>
   <span id="status" role="status"></span>
