@@ -44,8 +44,8 @@ def serve(r):
 
 
 def damage(d):
-    os.remove(d + '/voice/model/model.2.bin')
-    os.remove(d + '/marks/worker.js')
+    os.remove(d + '/checks/voice/model/model.2.bin')
+    os.remove(d + '/checks/marks/worker.js')
     os.remove(d + '/vendor/pattern-detector/patterns.bin')
 
 

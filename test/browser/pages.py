@@ -19,6 +19,19 @@ P = {
     'www.linkedin.com/feed/': '<div id=a data-id="urn:li:activity:1"><span aria-label="Made with AI"></span>post</div><div id=b data-id="urn:li:activity:2">Ordinary post</div>',
     'www.google.com/search': '<div id=rcnt><div id=center_col><div id=aio><div><div role=heading>AI-overzicht</div><p>made up</p></div></div><div id=rso><div id=r1><a href="https://a.example"><h3>AI Overview</h3></a></div><div id=r2><h2>AI Overview</h2><a href="https://b.example"><h3>Result</h3></a></div></div></div></div>',
 }
+# Search engines. The names are those of the real websites, see src/sites/search/rules.js.
+RESULT = '<li id=r1><h2><a href="https://a.example">Copilot, AI Summary and Search Assist explained</a></h2></li>'
+P['www.bing.com/search'] = (
+    f'<ol id=b_results><li class="b_ans b_top" id=ai><div id=copans_container>made up</div></li><li class=b_ans id=sum>12 x 12 = 144</li>{RESULT}</ol>'
+)
+P['duckduckgo.com/'] = f'<ol><li id=ai><div><div data-testid=duckassist-answer-content>made up</div></div></li>{RESULT}</ol>'
+P['search.brave.com/search'] = f'<main><div id=llm-snippet><p id=ai>made up</p></div>{RESULT}</main>'
+P['search.yahoo.com/search'] = (
+    f'<div id=web><ol><li id=ai><div class=genAiDD>made up</div></li>{RESULT}<li><div id=asked><b>Why?</b><div class=summary-container id=ai2><p class=ai-summary>AI</p>made up</div></div></li></ol></div>'
+)
+P['www.ecosia.org/search'] = (
+    f'<section><article data-test-id=ai-overview><div class=ai-overview__card id=ai>made up</div></article>{RESULT}</section>'
+)
 P['news.example/ai'] = '<nav>ChatGPT</nav><article><h1>Ten facts</h1><p>This article was generated with the help of ChatGPT.</p></article>'
 P['news.example/human'] = (
     '<article><h1>AI and me</h1><p>I wrote every word.</p><blockquote>As an AI language model, I cannot do that.</blockquote></article><section class=comments>This post was written by AI!</section><footer>Built with an AI website builder</footer>'

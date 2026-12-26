@@ -18,7 +18,7 @@
   }
   function pixels(blob, keep) {
     if (!worker) {
-      worker = new Worker(new URL('marks/worker.js', location.origin + '/'));
+      worker = new Worker(new URL('checks/marks/worker.js', location.origin + '/'));
       worker.onmessage = e => {
         waiting.get(e.data.id)?.(e.data);
         waiting.delete(e.data.id);

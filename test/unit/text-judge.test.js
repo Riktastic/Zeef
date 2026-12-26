@@ -1,7 +1,7 @@
 // From the scores of the text model to a careful answer.
 const test = require('node:test');
 const assert = require('node:assert');
-require('../../src/text/judge.js');
+require('../../src/checks/text/judge.js');
 const { textPieces, soundsWritten } = globalThis.Zeef;
 
 const EN = 'the cat and the dog walk to the shop with a bag for you ';
@@ -37,7 +37,7 @@ test('of a longer text two pieces must agree', () => {
 });
 
 test('the outline of a model points at the numbers in the original file', () => {
-  require('../../src/text/outline.js');
+  require('../../src/checks/text/outline.js');
   const { readFileSync } = require('node:fs');
   const file = new Uint8Array(readFileSync(`${__dirname}/../fixtures/tiny-model.onnx`));
   const outline = Buffer.from(globalThis.Zeef.modelOutline(file, 'model'));

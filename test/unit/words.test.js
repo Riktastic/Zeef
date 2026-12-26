@@ -1,7 +1,7 @@
 // Labels and hashtags.
 const test = require('node:test');
 const eq = require('node:assert').strictEqual;
-require('../../src/shared/words.js');
+require('../../src/checks/words.js');
 const Z = globalThis.Zeef;
 
 test('hashtags match whole tags only', () => {

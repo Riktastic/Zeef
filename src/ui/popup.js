@@ -77,7 +77,7 @@ Zeef.popup = async function () {
     };
     try {
       const target = { tabId: tab.id }; // works on any website, because somebody clicked
-      await api.scripting.executeScript({ target, files: ['page/page-text.js'] });
+      await api.scripting.executeScript({ target, files: ['checks/evidence.js', 'anywhere/read-page.js'] });
       const [
         {
           result: { signs, text }

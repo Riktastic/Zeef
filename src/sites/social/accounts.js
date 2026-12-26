@@ -1,19 +1,5 @@
-/* Zeef - turns links and names into keys that can be compared, for YouTube channels and accounts on other sites. */
+/* Zeef - turns links to accounts on social media into keys that can be compared. */
 (function (root) {
-  /** Turns "@Name", a channel URL or path, or "UC..." into one comparable key, or '' when it is no channel. */
-  function channelKey(input) {
-    let s = (input || '').trim();
-    try {
-      s = decodeURIComponent(s);
-    } catch {
-      /* keep the raw text */
-    }
-    let m = s.match(/(?:^|\/channel\/)(UC[\w-]{22})(?![\w-])/);
-    if (m) return m[1]; // ids are case sensitive
-    m = s.match(/(?:^|youtube\.com\/|^\/)@([^\s/?#,|;"'<>]+)/i);
-    return m ? '@' + m[1].normalize('NFC').toLowerCase() : '';
-  }
-
   /** The account behind a link, as "site:/path". Only the part that names the account is kept; '' when it names none. */
   function accountKey(siteId, href) {
     let u;
@@ -41,16 +27,5 @@
       .toLowerCase()}`;
   }
 
-  /** One channel per line. Comments and lines that are no channel are skipped. */
-  function parseList(text) {
-    const out = new Set();
-    for (const line of (text || '').split(/\r?\n/)) {
-      if (/^\s*(#|!|\/\/|$)/.test(line)) continue;
-      const k = channelKey(line);
-      if (k) out.add(k);
-    }
-    return out;
-  }
-
-  root.Zeef = Object.assign(root.Zeef || {}, { channelKey, accountKey, parseList });
+  root.Zeef = Object.assign(root.Zeef || {}, { accountKey });
 })(globalThis);

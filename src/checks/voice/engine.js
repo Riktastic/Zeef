@@ -1,7 +1,7 @@
 /* Zeef - starts the voice check. Firefox runs this in the background page, Edge in a hidden page (engine.html). */
 (function (root) {
   const Z = root.Zeef,
-    ask = Z.thread('voice/worker.js');
+    ask = Z.thread('checks/voice/worker.js');
 
   /** Returns { score, limits }, where score is null without speech, or { error }. */
   Z.hear = audio => ask({ audio }, [audio.buffer]);

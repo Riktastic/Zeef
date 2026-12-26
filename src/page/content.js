@@ -1,9 +1,23 @@
-/* Zeef - runs inside the supported websites and hides AI-made posts, videos and answers.
+/* Zeef - runs inside the websites that Zeef knows and hides AI-made posts, videos and answers.
  *
  * How it works:
  *   1. a MutationObserver tells us that the page changed; we wait a moment so many changes become one scan
  *   2. scan() looks at every post and decides, with a reason, whether to hide it
  *   3. hiding only sets a "data-zeef" attribute; content.css does the rest, so we never break the site's own code
+ *
+ * This file only has what all known websites share. What one kind of website needs is its "adapter", in sites/<kind>/page.js.
+ * An adapter may have these functions; what it leaves out does nothing (see NOTHING below):
+ *   load(settings)          the settings changed
+ *   prepare(posts)          before a scan, for questions that are better asked once for all posts
+ *   reason(post)            a reason to hide a post that only this kind of website has: [name of the reason, detail] or null
+ *   print(post)             a text that changes when reason() may give another answer
+ *   works(posts)            false when the posts look as if the website changed
+ *   extra()                 hides things that aren't posts, and returns how many
+ *   whose(post)             the key of the account or channel behind a post
+ *   hideAll(key)            the message to the background that hides everything of that account or channel
+ *   showAgain(post, why)    the message that undoes this reason for good, or null
+ *   open()                  the channel of the open page
+ *   clicked(element, post)  the key under the mouse, for the right-click menu
  *
  * Nothing on the page is sent anywhere. The background script only compares channel names with a local list.
  */
@@ -13,14 +27,24 @@
     api = globalThis.browser ?? globalThis.chrome;
   const site = Z.siteFor(location.hostname);
   if (!site) return;
+  const NOTHING = {
+    load() {},
+    async prepare() {},
+    reason: () => null,
+    print: () => '',
+    works: () => true,
+    extra: () => 0,
+    whose: () => '',
+    hideAll: () => null,
+    showAgain: () => null,
+    open: () => '',
+    clicked: (_element, post) => (post ? adapter.whose(post) : '')
+  };
+  const adapter = { ...NOTHING, ...Z.adapters[site.kind] };
 
   let cfg; // current settings
   let on = false; // is Zeef active on this site?
   let texts = Z.packTexts([]); // fingerprints of texts you marked as AI
-  let hidden = new Set(); // accounts you hide on this site
-  let aiVideos = new Set(); // videos that YouTube labelled as AI
-  let allowed = new Set(); // channels you always want to see
-  let labelSeen = { id: '', at: 0 }; // see rememberLabel
   let labels, tags; // texts and hashtags to look for
   let timer = 0,
     busy = false,
@@ -33,7 +57,6 @@
     healthy = false,
     broken = false; // see "Does this site still work?"
 
-  const verdicts = new Map(); // channel -> why it is hidden, or '' when it is fine
   const state = new WeakMap(); // post -> what we decided; forgotten automatically when the post disappears
   const style = document.createElement('style');
   const observer = new MutationObserver(() => queue());
@@ -83,10 +106,7 @@
     labels = Z.labelSet(cfg.extraLabels);
     tags = Z.hashtagSet(cfg.extraHashtags);
     texts = Z.packTexts(cfg.knownTexts);
-    aiVideos = new Set(cfg.aiVideos);
-    allowed = new Set(cfg.allowed.map(Z.channelKey));
-    hidden = new Set(cfg.accounts.filter(a => a.startsWith(`${site.id}:`)));
-    verdicts.clear();
+    adapter.load(cfg);
     style.textContent = on && cfg.answers && site.css ? `${site.css.join(',')}{display:none!important}` : '';
     if (!style.isConnected) (document.head || document.documentElement).append(style);
   }
@@ -95,25 +115,10 @@
    * What is in a post?
    * ------------------------------------------------------------------ */
 
-  const CHANNEL_LINKS = 'a[href^="/@"], a[href^="/channel/UC"], a[href*="youtube.com/@"], a[href*="youtube.com/channel/UC"]';
-  const channelsIn = el => [...new Set([...el.querySelectorAll(CHANNEL_LINKS)].map(a => Z.channelKey(a.getAttribute('href'))).filter(Boolean))];
-
-  /** The channels of a video in a list, also when only YouTube could tell. */
-  const channelsOf = post => {
-    const found = channelsIn(post);
-    return found.length ? found : [Z.videos.ownerOf(Z.videos.videoIn(post), queue)].filter(Boolean);
-  };
-
   /** True for text inside a part we should ignore, such as a comment below the post. */
   function ignored(node, post) {
     const part = site.ignore && node.closest(site.ignore);
     return !!part && part !== post && post.contains(part);
-  }
-
-  /** The account that wrote a post, as "x:/name". */
-  function accountOf(post) {
-    const link = site.account && post.querySelector(site.account);
-    return link ? Z.accountKey(site.id, link.getAttribute('href')) : '';
   }
 
   /** The written text of a post, without names, dates and buttons. Sites often give every line its own element, so we
@@ -193,33 +198,16 @@
     }
   }
 
+  /** Hides something that isn't a post. It stays visible when somebody clicked it. */
+  function hide(box, reason) {
+    const s = state.get(box) || { shown: false };
+    state.set(box, s);
+    mark(box, reason, s.shown);
+  }
+
   function clearAll() {
     for (const el of document.querySelectorAll('[data-zeef]')) mark(el, '');
     document.getElementById('zeef-note')?.remove();
-  }
-
-  /** Hides the largest block around an AI heading that contains no ordinary search result. */
-  function hideAnswers() {
-    let n = 0;
-    for (const h of document.querySelectorAll('h1, h2, [role="heading"]')) {
-      if (!site.heads.includes(Z.norm(h.textContent)) || h.closest('a')) continue;
-      let box = h.closest('[data-zeef]');
-      if (!box) for (let p = h; p && !p.matches(site.headStop) && !p.querySelector(site.headResult); p = p.parentElement) box = p;
-      if (!box) continue;
-      const s = state.get(box) || { shown: false };
-      state.set(box, s);
-      mark(box, Z.t('whyAnswer'), s.shown);
-      n++;
-    }
-    return n;
-  }
-
-  /** Asks the background about channels we have not seen yet, all in one message. */
-  async function lookUp(keys) {
-    const ask = [...new Set(keys)].filter(k => k && !verdicts.has(k));
-    if (!ask.length) return;
-    const found = await send({ type: 'check', keys: ask });
-    if (found) for (const k of ask) verdicts.set(k, found[k] || '');
   }
 
   async function scan() {
@@ -237,36 +225,21 @@
       }
 
       const posts = site.posts ? [...document.querySelectorAll(site.posts)].filter(el => !el.parentElement?.closest(site.posts)) : [];
-      const channels = new Map();
-      if (site.channels && cfg.channels) {
-        for (const el of posts) channels.set(el, channelsOf(el));
-        const open = pageChannel();
-        await lookUp([...channels.values()].flat().concat(open));
-        if (verdicts.get(open)) note(open, Z.t({ whyMine: 'noteMine', whyVoice: 'noteVoiceChannel' }[verdicts.get(open)] || 'noteChannel'));
-        else if (!openVideoLabel()) document.querySelector('#zeef-note[data-kind="channel"], #zeef-note[data-kind="label"]')?.remove();
-      }
+      await adapter.prepare(posts);
 
       for (const el of posts)
         try {
-          const list = channels.get(el) || [];
-          const hit = list.find(k => verdicts.get(k)) || '';
           // Sites reuse the same element for a new post while you scroll. The fingerprint tells us when to look again.
           const text = el.textContent;
-          const picture = (cfg.images && !hit && Z.pictureReason?.(el)) || '';
-          const who = hidden.size ? accountOf(el) : '';
-          const mine = hidden.has(who) ? ['whyAccount'] : null;
-          const labelled = site.channels && cfg.labels && aiVideos.has(Z.videos.videoIn(el));
-          const print = `${hit}|${labelled}|${mine}|${picture}|${list}|${text.length}|${text.slice(0, 160)}|${el.getElementsByTagName('*').length}`;
+          const picture = (cfg.images && Z.pictureReason?.(el)) || '';
+          const print = `${adapter.print(el)}|${picture}|${text.length}|${text.slice(0, 160)}|${el.getElementsByTagName('*').length}`;
           let s = state.get(el);
           if (!s || s.print !== print || s.cfg !== cfg) {
-            const copy = !mine && texts.size ? Z.findText(Z.textPrint(mainText(el)), texts) : '';
-            const known = copy ? [copy === 'same' ? 'whyText' : 'whyNearText'] : null;
+            const own = adapter.reason(el);
+            const copy = !own && texts.size ? Z.findText(Z.textPrint(mainText(el)), texts) : '';
             const why =
-              mine ||
-              known ||
-              (hit ? [verdicts.get(hit), hit] : null) ||
-              (labelled ? ['whyYoutube'] : null) ||
-              (site.channels && cfg.titles && !list.some(k => allowed.has(k)) && Z.titleSaysAI(Z.videos.titleOf(el)) ? ['whyTitle'] : null) ||
+              own ||
+              (copy ? [copy === 'same' ? 'whyText' : 'whyNearText'] : null) ||
               (cfg.labels || cfg.hashtags ? reasonIn(el) : null) ||
               (picture ? [picture] : null);
             const reason = why ? Z.t(...why) : '';
@@ -278,12 +251,12 @@
         } catch (e) {
           oops(e);
         } // this post stays visible, the others are still checked
-      if (posts.length && !(site.channels && posts.length >= 10 && cfg.channels && ![...channels.values()].some(l => l.length))) {
+      if (posts.length && adapter.works(posts)) {
         if (broken) document.querySelector('#zeef-note[data-kind="broken"]')?.remove();
         healthy = true;
         broken = false;
       }
-      if (site.heads && cfg.answers) count += hideAnswers();
+      count += adapter.extra();
       report();
     } catch (e) {
       oops(e);
@@ -305,8 +278,8 @@
 
   /** Hides everything from the account behind this post. Returns false when we can't tell whose post it is. */
   async function hideAccount(post) {
-    const key = site.channels ? channelsOf(post)[0] : accountOf(post);
-    return !!key && !!(await send(site.channels ? { type: 'block', key } : { type: 'account', key }));
+    const key = adapter.whose(post);
+    return !!key && !!(await send(adapter.hideAll(key)));
   }
 
   /** Updates the number on the toolbar button, only when it changed. */
@@ -314,51 +287,6 @@
     if (count === lastCount) return;
     lastCount = count;
     send({ type: 'count', count });
-  }
-
-  /* ------------------------------------------------------------------ *
-   * The video or channel that is open right now (YouTube)
-   * ------------------------------------------------------------------ */
-
-  function pageChannel() {
-    if (!site.channels) return '';
-    const own = Z.channelKey(location.pathname); // a channel's own page
-    if (own) return own;
-    const box = location.pathname.startsWith('/shorts/') ? site.shortsOwner : location.pathname === '/watch' ? site.owner : '';
-    const link = box && [...document.querySelectorAll(box)].map(b => b.querySelector(CHANNEL_LINKS)).find(Boolean);
-    return link ? Z.channelKey(link.getAttribute('href')) : '';
-  }
-
-  /** YouTube's own disclosure ("altered or synthetic content") below the open video, or a title that says it itself. */
-  function openVideoLabel() {
-    if (!cfg.labels || !/^\/(watch|shorts\/)/.test(location.pathname)) return false;
-    for (const box of document.querySelectorAll(site.description)) {
-      const why = cfg.labels && labelOnly(box);
-      if (why) {
-        note(pageChannel(), Z.t('noteLabel'), 'label');
-        rememberLabel();
-        return true;
-      }
-    }
-    if (!cfg.titles || !Z.titleSaysAI(document.title.replace(/ - YouTube$/, ''))) return false;
-    note(pageChannel(), Z.t('noteTitle'), 'label', [[Z.t('hideChannel'), () => send({ type: 'block', key: pageChannel() })]]);
-    return true;
-  }
-  /** Remembers that YouTube labels this video, so that it can be hidden in lists. When you go to another video, the old
-   *  label can stay on the page for a moment. So it only counts when it is still there after a few seconds. */
-  function rememberLabel() {
-    const id = Z.videos.videoId(location.href);
-    if (!id || aiVideos.has(id)) return;
-    if (labelSeen.id !== id) {
-      labelSeen = { id, at: Date.now() };
-      setTimeout(queue, 4200);
-    } else if (Date.now() - labelSeen.at >= 4000) send({ type: 'aiVideo', id });
-  }
-  function labelOnly(box) {
-    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
-    for (let n; (n = walk.nextNode());)
-      if (n.nodeValue.length < 60 && !n.parentElement?.closest('.caption-window') && labels.has(Z.norm(n.nodeValue))) return n.nodeValue.trim();
-    return '';
   }
 
   /* ------------------------------------------------------------------ *
@@ -399,9 +327,8 @@
   async function show(post) {
     const s = state.get(post);
     if (!s) return;
-    if (['whyMine', 'whyChannel', 'whyVoice'].includes(s.why)) await send({ type: 'allow', key: channelsOf(post).find(k => verdicts.get(k)) });
-    else if (s.why === 'whyYoutube') await send({ type: 'notAiVideo', id: Z.videos.videoIn(post) });
-    else if (s.why === 'whyAccount') await send({ type: 'unaccount', key: accountOf(post) });
+    const undo = adapter.showAgain(post, s.why);
+    if (undo) await send(undo);
     s.shown = true;
     mark(post, '');
   }
@@ -411,6 +338,7 @@
     document.getElementById('zeef-note')?.remove();
     Z.report.start({
       hideAccount,
+      canHideAccount: 'whose' in Z.adapters[site.kind],
       remember,
       site,
       rules,
@@ -465,12 +393,7 @@
     e => {
       if (!site.posts || !(e.target instanceof Element)) return;
       const post = outer(e.target);
-      if (!site.channels) {
-        lastClicked = post ? accountOf(post) : '';
-        return;
-      }
-      const link = e.target.closest(CHANNEL_LINKS);
-      lastClicked = link ? Z.channelKey(link.getAttribute('href')) : post ? channelsOf(post)[0] || '' : pageChannel();
+      lastClicked = adapter.clicked(e.target, post);
     },
     true
   );
@@ -482,7 +405,7 @@
       openReport();
     }
     if (msg.type === 'page')
-      reply({ site: site.id, name: site.name, count, broken, posts: !!site.posts, channel: pageChannel(), voice: Z.voiceStatus?.() || '' });
+      reply({ site: site.id, name: site.name, count, broken, posts: !!site.posts, channel: adapter.open(), voice: Z.voiceStatus?.() || '' });
   });
 
   // Settings apply at once in every open tab. A new voice result only needs a fresh look at the channels.
@@ -499,9 +422,19 @@
     queue();
   });
 
+  // What the adapters and the other files in this folder may use.
+  Z.page = {
+    site,
+    send,
+    mainText,
+    hide,
+    settings: () => cfg,
+    active: () => on && alive(),
+    rescan: queue,
+    isLabel: text => labels.has(Z.norm(text)),
+    pageChannel: adapter.open
+  };
   await load();
-  // The voice check (voice/listen.js) and the picture check (marks/feed.js) use these.
-  Object.assign(Z, { page: { site, note, pageChannel, send, mainText, settings: () => cfg, active: () => on && alive(), rescan: queue } });
 
   observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['href'] });
   queue();

@@ -5,7 +5,7 @@
  * A higher score means "more like AI". The limits that turn a score into a verdict are in model.json.
  */
 /* global ort */
-const RUNTIME = new URL('../vendor/onnxruntime/', location.href).href,
+const RUNTIME = new URL('/vendor/onnxruntime/', location.href).href,
   MODEL = new URL('model/', location.href).href;
 importScripts(`${RUNTIME}ort.wasm.min.js`);
 ort.env.wasm.numThreads = 1; // more threads need special page headers and would slow your browser

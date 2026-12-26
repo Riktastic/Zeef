@@ -1,7 +1,7 @@
 // From voice samples to a verdict.
 const test = require('node:test');
 const eq = require('node:assert').strictEqual;
-require('../../src/voice/score.js');
+require('../../src/checks/voice/score.js');
 const Z = globalThis.Zeef;
 
 test('voice memory needs two different videos', () => {

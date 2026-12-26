@@ -7,9 +7,9 @@ It uses the small multilingual model of [SlopTotal](https://github.com/pablocaeg
 ## How it works
 
 1. `ui/options.js` downloads two files (597 MB) straight from the makers on [Hugging Face](https://huggingface.co/sloptotal/multilingual-fast-ai-detector-small), always the same version. A file that differs from the expected SHA-256 fingerprint is refused. They stay in the browser's own storage.
-2. `text/judge.js` skips texts under 80 words and languages other than English and Dutch. It cuts a longer text into pieces of 350 words: the start, the middle and the end.
-3. `text/worker.js` gives every piece a score, in a separate thread: [tokenizers.js](https://github.com/huggingface/tokenizers.js) of Hugging Face makes numbers of the words, and ONNX Runtime runs the model.
-4. `text/judge.js` says "AI" when the score is over the limit of that language. Of a longer text, two pieces must agree.
+2. `checks/text/judge.js` skips texts under 80 words and languages other than English and Dutch. It cuts a longer text into pieces of 350 words: the start, the middle and the end.
+3. `checks/text/worker.js` gives every piece a score, in a separate thread: [tokenizers.js](https://github.com/huggingface/tokenizers.js) of Hugging Face makes numbers of the words, and ONNX Runtime runs the model.
+4. `checks/text/judge.js` says "AI" when the score is over the limit of that language. Of a longer text, two pieces must agree.
 
 `page/guess.js` checks one post at a time, and only posts on the screen. The text never leaves the computer.
 
@@ -35,7 +35,7 @@ Please keep in mind:
 
 About 1.5 seconds for each piece of text, and 3 to 7 seconds to start. The browser used about 2.2 GB while starting, 0.9 GB while working, and gave that back after three quiet minutes.
 
-Without `text/outline.js` it used over 3 GB, because ONNX Runtime then keeps all numbers of the model twice.
+Without `checks/text/outline.js` it used over 3 GB, because ONNX Runtime then keeps all numbers of the model twice.
 
 ## Why this one
 
@@ -51,7 +51,7 @@ Zeef's limits are stricter than 1%, so it finds less than this table shows.
 
 ## Measuring again
 
-Do this before you change the version of the model in `text/model.js`.
+Do this before you change the version of the model in `checks/text/model.js`.
 
 ```bash
 git clone https://github.com/pablocaeg/sloptotal /tmp/sloptotal     # for its test texts; we used version b1b45bd

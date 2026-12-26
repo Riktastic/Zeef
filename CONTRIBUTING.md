@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. The most useful contributions are fixes in `src/shared/sites.js` when a website changes, exact AI label texts in other languages, and reports of real content that was hidden by mistake.
+Thank you for helping. The most useful contributions are fixes in `src/sites/` when a website changes, exact AI label texts in other languages, and reports of real content that was hidden by mistake.
 
 ## Getting started
 
@@ -17,13 +17,23 @@ Load `dist/edge` in Edge (`edge://extensions`, **Load unpacked**), or `dist/fire
 
 ```
 src/
-  shared/       used everywhere: settings, label words, channel names, site rules, fingerprints
-  page/         runs in web pages: finding, hiding and reporting posts
-  background/   runs in the background: lists, downloads, menus, pictures
+  sites/        websites that Zeef knows. In each folder: rules.js (where things are) and page.js (what only they need)
+    youtube/    channels, video titles, YouTube's own AI label, taking sound samples
+    social/     Facebook, Instagram, Threads, TikTok, X, Reddit, LinkedIn and Pinterest
+    search/     AI answers in Google, Bing, DuckDuckGo, Yahoo, Brave and Ecosia
+    update.js   downloads newer rules
+  page/         what those websites share: checking, hiding, marking and reporting posts
+  anywhere/     websites that Zeef does not know: finding the article, and websites that make AI pictures
+  checks/       ways to recognise AI. They know nothing about websites, so everything above can use them
+    words.js    AI labels and hashtags
+    evidence.js what a text says about itself, and forgotten chatbot text
+    prints.js   fingerprints of texts and pictures you marked
+    marks/      marks in picture files and pixels
+    voice/      the voice check, with its model
+    text/       the optional check of written text
+  background/   lists, downloads, menus, pictures
   ui/           popup, settings, welcome page and the SynthID check
-  marks/        AI marks in picture files and pixels
-  voice/        the AI voice check, with its model in voice/model/
-  text/         the optional check of written text
+  shared/       settings and threads, used everywhere
   vendor/       code by others, never edited
   assets/       icons and font
   _locales/     every text people see, one folder for each language
@@ -42,9 +52,11 @@ licenses/       licence texts of the libraries
 
 | To change... | Look in |
 |---|---|
-| where Zeef finds posts on a website | `src/shared/sites.js` |
-| the wording of AI labels and hashtags | `src/shared/words.js` |
-| the list of websites for AI pictures | `src/shared/generators.js` |
+| where Zeef finds posts on a website | `rules.js` in that website's folder in `src/sites/` |
+| something that only one kind of website needs | `page.js` in the same folder |
+| what happens on websites Zeef doesn't know | `src/anywhere/` |
+| the wording of AI labels and hashtags | `src/checks/words.js` |
+| the list of websites for AI pictures | `src/anywhere/generators.js` |
 | a setting | `DEFAULTS` in `src/shared/settings.js` |
 | how hidden posts look | `src/page/content.css` |
 | a text | `src/_locales/` |
@@ -53,11 +65,18 @@ licenses/       licence texts of the libraries
 ## Repairing a site
 
 1. Somebody reports a mistake with **Report a mistake**. The report shows the post's structure.
-2. Change the site in `src/shared/sites.js` (or a label in `src/shared/words.js`) and raise `RULES_VERSION` in `src/shared/sites.js` by one.
+2. Change the site's `rules.js` in `src/sites/` (or a label in `src/checks/words.js`) and raise `RULES_VERSION` in `src/sites/sites.js` by one.
 3. Update the copy of the page in `test/browser/pages.py`, run `npm run build` and the tests.
 4. Commit everything, **including `rules.json`**. Installed copies pick it up within a day.
 
-`rules.json` can only change where Zeef looks and which labels it knows. `src/shared/rules.js` refuses everything else, so new websites, permissions or code still need a new version. Because this file reaches everyone, protect the main branch and review every change to it: a wrong rule can hide too much.
+`rules.json` can only change where Zeef looks and which labels it knows. `src/sites/update.js` refuses everything else, so new websites, permissions or code still need a new version. Because this file reaches everyone, protect the main branch and review every change to it: a wrong rule can hide too much.
+
+## Adding a website
+
+- **A social website or search engine:** add it to `rules.js` in `src/sites/social/` or `src/sites/search/`, with a small copy of its page in `test/browser/pages.py`. Nothing else is needed.
+- **Another kind of website:** make a folder in `src/sites/` with a `rules.js` and a `page.js`, and list both in `scripts/files.mjs`. The top of `src/page/content.js` explains what `page.js` can do.
+
+A test fails when `page/`, `anywhere/` or `checks/` mention a website by name. That keeps the split clear.
 
 ## Texts and languages
 
@@ -114,6 +133,6 @@ python3 test/browser/run.py feeds pictures   # only some
 | `firefox` | The main things again in Firefox | `GECKODRIVER`, and `FIREFOX` if it isn't in its usual place |
 | `voice_firefox` | Voices in Firefox | all of the above and a sound device |
 
-When a browser test fails, look in `test/browser/screenshots/`. `test/browser/pages.py` holds small copies of page structures. When a site changes, update that copy and `sites.js` together.
+When a browser test fails, look in `test/browser/screenshots/`. `test/browser/pages.py` holds small copies of page structures. When a site changes, update that copy and the site's `rules.js` together.
 
 GitHub runs the unit tests, the lint and the Chromium tests for every change.

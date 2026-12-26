@@ -4,7 +4,7 @@
  *
  * A higher score means "more like AI". judge.js turns scores into an answer. */
 /* global ort */
-const RUNTIME = new URL('../vendor/onnxruntime/', location.href).href;
+const RUNTIME = new URL('/vendor/onnxruntime/', location.href).href;
 importScripts(`${RUNTIME}ort.wasm.min.js`, 'model.js', 'outline.js');
 ort.env.wasm.numThreads = 1; // more threads need special page headers and would slow your browser
 ort.env.wasm.wasmPaths = RUNTIME;
@@ -15,7 +15,7 @@ const HIDDEN = /[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\u00ad]/g; // invi
 let ready = null;
 
 async function start() {
-  const { Tokenizer } = await import('../vendor/tokenizers/tokenizers.min.mjs');
+  const { Tokenizer } = await import('/vendor/tokenizers/tokenizers.min.mjs');
   const tokenizer = new Tokenizer(await (await Zeef.textModel.read(0)).json(), { unk_token: '<unk>' });
   const file = new Uint8Array(await (await Zeef.textModel.read(1)).arrayBuffer());
   const model = await ort.InferenceSession.create(Zeef.modelOutline(file, 'model'), {

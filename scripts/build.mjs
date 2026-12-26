@@ -8,9 +8,12 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BACKGROUND_EDGE, BACKGROUND_FIREFOX, EVERY_PAGE, PAGE, VOICE_ONLY } from './files.mjs';
 import '../src/shared/settings.js';
-import '../src/shared/words.js';
-import '../src/shared/sites.js';
-import '../src/shared/rules.js';
+import '../src/checks/words.js';
+import '../src/sites/sites.js';
+import '../src/sites/youtube/rules.js';
+import '../src/sites/social/rules.js';
+import '../src/sites/search/rules.js';
+import '../src/sites/update.js';
 
 process.chdir(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
 const voice = !process.argv.includes('--without-voice');

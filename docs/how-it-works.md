@@ -3,7 +3,7 @@
 ## The route of a post
 
 1. The website adds a post. A `MutationObserver` in `page/content.js` notices, and waits 0.2 seconds so that many changes become one check.
-2. `scan()` finds all posts with the selector for that site in `shared/sites.js`.
+2. `scan()` finds all posts with the selector for that site in `sites/`.
 3. For each post it looks for a reason to hide it, and stops at the first one:
    1. an account you hide
    2. a text you marked as AI, or a near copy of it
@@ -15,13 +15,34 @@
 
 A list you allow always wins over the community list and the voice check.
 
+## Known and unknown websites
+
+| | Websites Zeef knows | All other websites |
+|---|---|---|
+| Folder | `sites/` and `page/` | `anywhere/` |
+| Knows where things are? | Yes, from the `rules.js` of that website | No. It looks for the article with what most websites share |
+| Works | Always | When somebody asks, or on every page if that is switched on |
+| Does | Hides the AI post, video or answer | Only tells what it found, and hides nothing |
+
+Both use the same checks from `checks/`, which know nothing about websites.
+
+`page/content.js` does what all known websites need. What only one kind needs is in its `page.js`, called an *adapter*: YouTube has channels, social media have accounts, and search engines have an answer above the results.
+
+Larger extensions split their source in the same way. We compared these in December 2026:
+
+| Project | Known websites | Unknown websites | What we share with it |
+|---|---|---|---|
+| [Autoconsent](https://github.com/duckduckgo/autoconsent), DuckDuckGo | `rules/` as data, `lib/cmps/` for what needs code | `lib/heuristics.ts` | Data first, code only when needed, and a base that does nothing by itself |
+| [Dark Reader](https://github.com/darkreader/darkreader) | `src/config/` with fixes for each website | `src/generators/`, `src/inject/` | A general method, with exceptions for each website in separate files |
+| [AI Off](https://github.com/joecool1493/aioff) | One data file for each website | | Rules that are data, and names that show which website they belong to |
+
 ## Three places where code runs
 
 | Place | Files | Can do | Can't do |
 |---|---|---|---|
-| The web page, separate from the site's own scripts | `page/`, `voice/listen.js`, `marks/feed.js` | Read and mark posts | Download from other sites |
+| The web page, separate from the site's own scripts | `sites/`, `page/`, `anywhere/` | Read and mark posts | Download from other sites |
 | The background, stopped by the browser when idle | `background/` | Downloads, lists, menus | Remember things in variables. Everything lasting is in storage |
-| Threads | `voice/worker.js`, `marks/worker.js`, `text/worker.js` | Heavy work without slowing a page | Reach the page or storage |
+| Threads | `checks/voice/worker.js`, `checks/marks/worker.js`, `checks/text/worker.js` | Heavy work without slowing a page | Reach the page or storage |
 
 Edge doesn't let a background script start threads. There, a hidden page (`background/engine.html`) does that. Firefox starts them from the background directly.
 
@@ -52,4 +73,4 @@ All of it is in `storage.local`, on your device only. The standard values are in
 - **Exact labels instead of words in a text.** A post that discusses AI isn't an AI post, so a label must be the complete text of an element.
 - **Never hide because of writing style.** Such detectors make mistakes. The optional [text check](text.md) only adds a mark.
 - **No framework.** Nothing to update, and anybody can read the code in a browser.
-- **Rules as data.** `rules.json` can repair a site within a day, and can't contain code. `shared/rules.js` refuses everything it doesn't expect.
+- **Rules as data.** `rules.json` can repair a site within a day, and can't contain code. `sites/update.js` refuses everything it doesn't expect.

@@ -21,7 +21,7 @@ from transformers import Wav2Vec2Model
 
 NAME, LAYERS, SAMPLES = 'facebook/wav2vec2-xls-r-300m', 5, 64000
 OUT = sys.argv[1]
-MODEL = 'src/voice/model'
+MODEL = 'src/checks/voice/model'
 os.makedirs(OUT, exist_ok=True)
 
 info = json.load(open(f'{MODEL}/model.json'))

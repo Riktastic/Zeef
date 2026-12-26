@@ -1,5 +1,5 @@
 /* Zeef - opens a picture and looks for marks in its pixels. A separate thread, so pages stay smooth. */
-importScripts('../shared/prints.js', 'pixels.js');
+importScripts('../prints.js', 'pixels.js');
 const LIMIT = 24e6; // larger pictures would need too much memory on a phone
 
 onmessage = async ({ data: { id, blob, keep } }) => {

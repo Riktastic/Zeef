@@ -1,5 +1,5 @@
 // Checks that the real community list still has the format Zeef expects: npm run check:list
-import '../src/shared/channels.js';
+import '../src/sites/youtube/channels.js';
 let n = 0;
 for (const f of ['aislist_blocklist.txt', 'aislist_blocklist_channelids.txt']) {
   const r = await fetch(`https://raw.githubusercontent.com/Override92/AiSList/HEAD/AiSList/${f}`);

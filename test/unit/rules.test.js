@@ -1,9 +1,12 @@
 // Downloaded site rules: only what we expect gets in.
 const test = require('node:test');
 const eq = require('node:assert').strictEqual;
-require('../../src/shared/words.js');
-require('../../src/shared/sites.js');
-require('../../src/shared/rules.js');
+require('../../src/checks/words.js');
+require('../../src/sites/sites.js');
+require('../../src/sites/youtube/rules.js');
+require('../../src/sites/social/rules.js');
+require('../../src/sites/search/rules.js');
+require('../../src/sites/update.js');
 const Z = globalThis.Zeef;
 
 test('site rules: only what we expect gets in', () => {

@@ -1,9 +1,5 @@
 {
-  "parts": [
-    "model.1.bin",
-    "model.2.bin",
-    "model.3.bin"
-  ],
+  "parts": ["model.1.bin", "model.2.bin", "model.3.bin"],
   "sampleRate": 16000,
   "samples": 64000,
   "minSpeech": 0.5,

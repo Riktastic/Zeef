@@ -15,7 +15,7 @@ AI-made posts, videos and answers can contain false information that looks real.
 What Zeef hides:
 - Posts that Facebook, Instagram, Threads, TikTok, X, Reddit, LinkedIn or Pinterest label as AI
 - YouTube channels on a list of AI channels, kept by volunteers
-- AI answers above your Google results
+- AI answers above the results of Google, Bing, DuckDuckGo, Yahoo, Brave and Ecosia
 - Posts with hashtags such as #aiart
 - Accounts, posts and pictures you choose yourself
 
@@ -37,7 +37,7 @@ Berichten, video's en antwoorden die met AI zijn gemaakt, kunnen onjuiste inform
 Wat Zeef verbergt:
 - Berichten die Facebook, Instagram, Threads, TikTok, X, Reddit, LinkedIn of Pinterest een AI-label geven
 - YouTube-kanalen op een lijst met AI-kanalen die vrijwilligers bijhouden
-- AI-antwoorden boven je Google-resultaten
+- AI-antwoorden boven de resultaten van Google, Bing, DuckDuckGo, Yahoo, Brave en Ecosia
 - Berichten met hashtags zoals #aiart
 - Accounts, berichten en foto's die je zelf kiest
 

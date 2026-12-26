@@ -22,7 +22,7 @@ def data(name):
 
 def small_model(folder):
     """Makes Zeef expect the tiny files."""
-    path = f'{folder}/text/model.js'
+    path = f'{folder}/checks/text/model.js'
     with open(path, encoding='utf8') as f:
         code = f.read()
     for name, file in FILES.items():

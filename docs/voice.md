@@ -2,8 +2,8 @@
 
 ## How it works
 
-1. While a YouTube video plays with sound at normal speed, `src/voice/listen.js` takes up to ten samples of four seconds.
-2. `src/voice/worker.js` skips samples without enough speech (Silero VAD).
+1. While a YouTube video plays with sound at normal speed, `src/sites/youtube/listen.js` takes up to ten samples of four seconds.
+2. `src/checks/voice/worker.js` skips samples without enough speech (Silero VAD).
 3. The first five layers of XLS-R, a speech model from Meta, turn the sound into 1,024 numbers. A small classifier turns those into one score.
 4. With four speech samples, the average decides. A clearly human voice is recognised after two.
 5. AI voice: the video pauses and you choose. Two different AI-sounding videos hide the channel, unless more of its videos sound human.

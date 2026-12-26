@@ -18,7 +18,7 @@ Everything is checked on your own device. There is no account, no server and no 
 | YouTube, while you watch | Listens to a few seconds and pauses the video if the voice sounds like AI |
 | Facebook, Instagram, Threads, TikTok, X, Reddit, LinkedIn, Pinterest | Posts the site labels as AI, posts by Grok, and posts with hashtags such as #aiart |
 | The same social sites | Every post from an account you choose to hide, and posts with chatbot text left in them |
-| Google Search | AI answers above the results |
+| Google, Bing, DuckDuckGo, Yahoo, Brave Search and Ecosia | AI answers above the results |
 | Your own database | Copies of pictures and texts you marked as AI, also when a picture was resized or a few words were changed. You can export and import it |
 | Any website, when you ask | Whether the **text** shows signs of AI |
 | Long posts and texts, as an experiment | Whether the writing looks like AI, in English and Dutch. Needs a download of 597 MB |
@@ -125,14 +125,14 @@ Zeef follows one rule: **when in doubt, show the post.** A fault may never hide 
 flowchart LR
   subgraph page [In the web page]
     content[page/content.js: finds and hides posts]
-    listen[voice/listen.js: takes sound samples]
-    feed[marks/feed.js: looks at pictures]
+    listen[sites/youtube/listen.js: takes sound samples]
+    feed[page/pictures.js: looks at pictures]
   end
   subgraph ext [In the extension]
     background[background/: lists and settings]
-    voice[voice/worker.js: AI voice model]
-    marks[marks/worker.js: marks in pictures]
-    text[text/worker.js: optional AI text model]
+    voice[checks/voice/worker.js: AI voice model]
+    marks[checks/marks/worker.js: marks in pictures]
+    text[checks/text/worker.js: optional AI text model]
   end
   store[(Storage on your device)]
   github[GitHub: channel list and site rules]
@@ -170,6 +170,7 @@ The pattern detector and SlopTotal are young projects with few users. That is wh
 
 **Methods and research we built on**
 
+- [AI Off](https://github.com/joecool1493/aioff) (MIT): the names of the blocks with AI answers in Bing, DuckDuckGo, Brave, Yahoo and Ecosia.
 - [invisible-watermark](https://github.com/ShieldMnt/invisible-watermark): how the hidden watermark of Stable Diffusion is made. Zeef reads it with its own code.
 - [Detecting Audio Deepfakes on the Edge](https://arxiv.org/abs/2606.30780) (Pascu, Oneata, Cucu and Müller, 2026): a few layers of a speech model with a simple classifier.
 - [XLS-R](https://arxiv.org/abs/2111.09296) (Babu and others, 2021): the speech model itself.

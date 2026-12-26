@@ -4,7 +4,7 @@
 (function () {
   const Z = globalThis.Zeef,
     site = Z.siteFor(location.hostname);
-  if (!site?.posts || site.channels) return; // videos have no text to judge
+  if (site?.kind !== 'social') return; // videos have no text to judge
   const answers = new Map(); // text of a post -> is it probably AI?
   let busy = false;
 

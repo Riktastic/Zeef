@@ -61,6 +61,19 @@ with chromium(extension(), serve) as (c, sw):
     ok('LinkedIn icon label', st('#a') and not st('#b'))
     go('www.google.com/search?q=x')
     ok('Google: answer hidden, results stay', st('#aio p') and not st('#r1') and not st('#r2 h3'))
+    for name, page in (
+        ('Bing', 'www.bing.com/search?q=x'),
+        ('DuckDuckGo', 'duckduckgo.com/?q=x'),
+        ('Brave', 'search.brave.com/search?q=x'),
+        ('Yahoo', 'search.yahoo.com/search?p=x'),
+        ('Ecosia', 'www.ecosia.org/search?q=x'),
+    ):
+        go(page)
+        others = [s for s in ('#r1', '#sum', '#asked') if st(s)]
+        boxes = pg.evaluate('document.querySelectorAll("[data-zeef] [data-zeef]").length')
+        ok(f'{name}: answer hidden, results stay', bool(st('#ai')) and not others and not boxes, (st('#ai'), others, boxes))
+    ok('Yahoo: also the answers below questions', go('search.yahoo.com/search?p=x') is None and st('#ai2'))
+    go('www.google.com/search?q=x')
     put({'mode': 'blur'})
     pg.wait_for_timeout(400)
     size = pg.evaluate('document.querySelector("#aio").closest("[data-zeef]").offsetHeight')
@@ -94,7 +107,8 @@ with chromium(extension(), serve) as (c, sw):
     # page text: the popup injects the same two calls
     for name, want in (('ai', 'says'), ('human', '')):
         go(f'news.example/{name}')
-        pg.add_script_tag(path='src/page/page-text.js')
+        pg.add_script_tag(path='src/checks/evidence.js')
+        pg.add_script_tag(path='src/anywhere/read-page.js')
         r = ','.join(x['kind'] for x in pg.evaluate('Zeef.pageSigns(Zeef.readPage())'))
         ok(f'page text: {name}', r == want, r)
     # speed: a feed of 1500 posts, then one new post

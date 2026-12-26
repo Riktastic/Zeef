@@ -74,7 +74,7 @@ z = np.random.default_rng(0).standard_normal((1, 64000)).astype('f')
 s0 = ort.InferenceSession('multi.onnx')
 f = s0.run(None, {'input': z})[L][0].mean(0)
 print('export check', s.run(None, {'input': z})[0][0][0], float(f @ w + b))
-d = '../../src/voice/'
+d = '../../src/checks/voice/'
 [os.remove(d + q) for q in os.listdir(d) if q.startswith('model')]
 S = 45_000_000
 parts = []

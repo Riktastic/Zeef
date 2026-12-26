@@ -1,7 +1,7 @@
 // Fingerprints of pictures and texts you marked.
 const test = require('node:test');
 const eq = require('node:assert').strictEqual;
-require('../../src/shared/prints.js');
+require('../../src/checks/prints.js');
 const { paint } = require('./paint.js');
 const Z = globalThis.Zeef;
 

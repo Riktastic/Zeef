@@ -30,7 +30,7 @@
     "message": "$1 AI-items verborgen op deze pagina"
   },
   "pageOther": {
-    "message": "Zeef verbergt AI-berichten op sociale media, YouTube en Google"
+    "message": "Zeef verbergt AI-berichten op sociale media, YouTube en zoekmachines"
   },
   "pageBroken": {
     "message": "Zeef vindt geen berichten op $1. Misschien is de site veranderd."
@@ -174,10 +174,10 @@
     "message": "Bijvoorbeeld #aiart."
   },
   "findAnswers": {
-    "message": "AI-antwoorden in Google"
+    "message": "AI-antwoorden in zoekmachines"
   },
   "findAnswersText": {
-    "message": "Je ziet alleen gewone zoekresultaten."
+    "message": "In Google, Bing, DuckDuckGo, Yahoo, Brave en Ecosia. Je ziet alleen gewone zoekresultaten."
   },
   "findPictures": {
     "message": "AI-kenmerken in foto’s"
@@ -738,7 +738,7 @@
     "message": "Sociale media"
   },
   "placeOther": {
-    "message": "Google en andere websites"
+    "message": "Zoekmachines en andere websites"
   },
   "extraTitle": {
     "message": "Extra woorden om op te letten"

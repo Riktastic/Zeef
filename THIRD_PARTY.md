@@ -7,8 +7,8 @@ The full licence texts are in [`licenses/`](licenses). `scripts/build.mjs` copie
 | Part | Licence | Files |
 |---|---|---|
 | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.31.1, Microsoft | MIT | `src/vendor/onnxruntime/` |
-| [Silero VAD](https://github.com/snakers4/silero-vad) 6.3 | MIT | `src/voice/model/vad.onnx` |
-| [XLS-R 300M](https://huggingface.co/facebook/wav2vec2-xls-r-300m), Meta AI: the first layers, reduced to 8 bits, with our own classifier added | Apache 2.0 | `src/voice/model/model.*.bin` |
+| [Silero VAD](https://github.com/snakers4/silero-vad) 6.3 | MIT | `src/checks/voice/model/vad.onnx` |
+| [XLS-R 300M](https://huggingface.co/facebook/wav2vec2-xls-r-300m), Meta AI: the first layers, reduced to 8 bits, with our own classifier added | Apache 2.0 | `src/checks/voice/model/model.*.bin` |
 | [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), Braille Institute | SIL OFL 1.1 | `src/assets/fonts/` |
 | [Pattern detector](https://github.com/Rinne414/SynthID-detector) `1ea506e`, Rinne414. Its patterns are averages of public picture sets (Apache 2.0 and CC BY 4.0, [listed by its maker](https://github.com/Rinne414/SynthID-detector/blob/main/results/DATASETS.md)) | MIT | `src/vendor/pattern-detector/` |
 | [tokenizers.js](https://github.com/huggingface/tokenizers.js) 0.3.0, Hugging Face | Apache 2.0 | `src/vendor/tokenizers/` |
@@ -16,6 +16,8 @@ The full licence texts are in [`licenses/`](licenses). `scripts/build.mjs` copie
 | [AiSList](https://github.com/Override92/AiSList), Override92 and contributors | CC BY-NC 4.0 | not included; downloaded by each user |
 
 ## Methods
+
+The names of the blocks with AI answers on five search engines come from [AI Off](https://github.com/joecool1493/aioff) (MIT, `licenses/aioff-MIT.txt`), version of 14 October 2026.
 
 The hidden watermark is read with our own code, following the method of
 [invisible-watermark](https://github.com/ShieldMnt/invisible-watermark) (MIT). The star is our own drawing; no logo files are included.

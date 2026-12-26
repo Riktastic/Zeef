@@ -72,6 +72,20 @@ test('the changelog describes this version', () => {
   assert.ok(read('CHANGELOG.md').includes(`## ${JSON.parse(read('package.json')).version}`));
 });
 
+/* ---------- folders ---------- */
+
+test('knowledge about one website stays in its own folder', () => {
+  const names = /youtube|google|bing|duckduckgo|facebook|instagram|linkedin|tiktok|reddit|twitter|pinterest/i;
+  const withoutComments = file => read(file).replace(/\/\*[\s\S]*?\*\/|(^|\s)\/\/.*/g, '');
+  // report.js has a list of harmless words from addresses, and the marks are named after who made the picture
+  const general = sourceFiles.filter(f => /^src\/(page|anywhere|checks)\//.test(f) && !/report\.js|checks\/marks\//.test(f));
+  assert.ok(general.length > 15);
+  assert.deepStrictEqual(
+    general.filter(f => names.test(withoutComments(f))),
+    []
+  );
+});
+
 /* ---------- build ---------- */
 
 test('every listed file exists, and every script is used somewhere', async () => {
@@ -89,7 +103,8 @@ test('every listed file exists, and every script is used somewhere', async () =>
 });
 
 test('rules.json belongs to this source', () => {
-  for (const file of ['settings', 'words', 'sites', 'rules']) require(`../../src/shared/${file}.js`);
+  const files = ['shared/settings', 'checks/words', 'sites/sites', 'sites/youtube/rules', 'sites/social/rules', 'sites/search/rules', 'sites/update'];
+  for (const file of files) require(`../../src/${file}.js`);
   assert.deepStrictEqual(JSON.parse(read('rules.json')), JSON.parse(JSON.stringify(globalThis.Zeef.bundledRules())));
 });
 

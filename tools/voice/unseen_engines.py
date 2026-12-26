@@ -3,7 +3,7 @@ import json
 
 from train import *
 
-t = json.load(open('../../src/voice/model.json'))['limits']['ai']
+t = json.load(open('../../src/checks/voice/model.json'))['limits']['ai']
 use = dom != 'vocos'
 x = X(3, False)
 VITS = ['libritts', 'ryan', 'alan', 'nathalie', 'vits_vctk', 'css10']

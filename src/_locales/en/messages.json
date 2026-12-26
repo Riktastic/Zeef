@@ -30,7 +30,7 @@
     "message": "$1 AI items hidden on this page"
   },
   "pageOther": {
-    "message": "Zeef hides AI posts on social media, YouTube and Google"
+    "message": "Zeef hides AI posts on social media, YouTube and search engines"
   },
   "pageBroken": {
     "message": "Zeef can’t find any posts on $1. The site may have changed."
@@ -174,10 +174,10 @@
     "message": "For example #aiart."
   },
   "findAnswers": {
-    "message": "AI answers in Google"
+    "message": "AI answers in search engines"
   },
   "findAnswersText": {
-    "message": "You see only ordinary search results."
+    "message": "In Google, Bing, DuckDuckGo, Yahoo, Brave and Ecosia. You see only ordinary search results."
   },
   "findPictures": {
     "message": "AI marks in pictures"
@@ -738,7 +738,7 @@
     "message": "Social media"
   },
   "placeOther": {
-    "message": "Google and other websites"
+    "message": "Search engines and other websites"
   },
   "extraTitle": {
     "message": "Extra words to look for"

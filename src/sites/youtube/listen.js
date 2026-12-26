@@ -9,7 +9,7 @@
     TRIES = 10; // speech samples per video, and when to give up (music, silence)
   const GAP = 2500; // pause between samples, in milliseconds
   // captureStream() without prefix: Edge/Chrome, and Firefox 149 or newer. Older Firefox versions muted the video.
-  if (Z.siteFor(location.hostname)?.id !== 'youtube' || !('captureStream' in HTMLMediaElement.prototype)) return;
+  if (Z.siteFor(location.hostname)?.kind !== 'youtube' || !('captureStream' in HTMLMediaElement.prototype)) return;
 
   const phone = /Android/i.test(navigator.userAgent);
   const done = new Map(); // video id -> 'ai' or 'human', for this tab
@@ -97,14 +97,14 @@
   }
 
   function finish(id, channel, verdict) {
-    const { note, send, settings } = Z.page;
+    const { send, settings } = Z.page;
     done.set(id, verdict);
     status = Z.t(verdict === 'ai' ? 'voiceAI' : 'voiceHuman');
     if (channel) send({ type: 'heard', channel, video: id, ai: verdict === 'ai' });
     if (verdict !== 'ai') return;
     const video = playing();
     if (video && settings().voicePause) video.pause();
-    note(channel, Z.t('noteVoice'), 'voice', [
+    Z.note(channel, Z.t('noteVoice'), 'voice', [
       [Z.t('keepWatching'), () => video?.play()],
       ...(channel ? [[Z.t('hideChannel'), () => send({ type: 'block', key: channel })]] : [])
     ]);

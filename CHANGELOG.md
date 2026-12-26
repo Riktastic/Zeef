@@ -1,5 +1,9 @@
 # Changes
 
+## 0.14.0
+- Hides AI answers in Bing, DuckDuckGo, Yahoo, Brave Search and Ecosia, and in Google in more countries.
+- The source is split into websites that Zeef knows (`sites/`, one folder for each kind), websites that it doesn't know (`anywhere/`), and ways to recognise AI that both use (`checks/`).
+
 ## 0.13.1
 - Setting up takes two questions: a slider for how much Zeef should block, and what should happen to AI posts.
 - The settings have a menu with five parts: look, what to look for, your lists, experiments and updates. Related settings are together, and "For advanced users" is gone.

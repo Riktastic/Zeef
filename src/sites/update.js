@@ -10,7 +10,7 @@
 (function (root) {
   const Z = (root.Zeef = root.Zeef || {});
   const FORMAT = 1; // raise this only when old versions of Zeef can't read the new file
-  const SELECTORS = ['posts', 'ignore', 'account', 'author', 'owner', 'shortsOwner', 'description', 'headStop', 'headResult'];
+  const SELECTORS = ['posts', 'ignore', 'account', 'author', 'owner', 'shortsOwner', 'description', 'headStop', 'headResult', 'answers'];
   const LISTS = ['css', 'heads', 'feeds'];
   const SAFE = /^[^{}<\\;]{1,3000}$/; // without these characters a selector can't turn into other CSS
 

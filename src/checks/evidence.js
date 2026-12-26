@@ -1,4 +1,4 @@
-/* Zeef - looks for evidence that the TEXT of a web page was written by AI. Works on any website.
+/* Zeef - looks for evidence in written text that AI wrote it. For whole pages and for single posts, on any website.
  *
  * Three kinds of evidence count:
  *   says    the page itself says so, in words or in its hidden data
@@ -77,49 +77,5 @@
     return CODES.some(re => re.test(text)) || LEFT.some(re => text.trimStart().search(re) === 0);
   }
 
-  /** Collects what pageSigns() needs. Quotes, code and comments are skipped: those are not the author's words. */
-  function readPage(doc = document) {
-    const main = doc.querySelector('article, main, [role="main"]') || doc.body;
-    const skip = 'script, style, noscript, code, pre, blockquote, q, textarea, nav, [class*="comment" i], [id*="comment" i], #zeef-note, #zeef-image';
-    const walk = doc.createTreeWalker(main, NodeFilter.SHOW_TEXT);
-    let text = '';
-    for (let n; (n = walk.nextNode()) && text.length < 400000;) if (n.nodeValue.trim() && !n.parentElement.closest(skip)) text += n.nodeValue + ' ';
-    // Hidden page data (schema.org) and the author's name.
-    const json = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent);
-    const authors = [...doc.querySelectorAll('meta[name="author"], meta[property="article:author"]')]
-      .map(m => m.content)
-      .concat(
-        [...main.querySelectorAll('[rel="author"], [itemprop="author"], [class*="byline" i], [class*="author" i]')]
-          .slice(0, 5)
-          .map(e => e.textContent)
-      );
-    for (const j of json) for (const m of j.matchAll(/"author"\s*:\s*[[{\s]*[^\]]*?"name"\s*:\s*"([^"]{1,80})"/g)) authors.push(m[1]);
-    // digitalSourceType on an image says something about that image and not about the text.
-    const meta =
-      json.filter(j => !/"@type"\s*:\s*"ImageObject"/.test(j)).join(' ') +
-      [...doc.querySelectorAll('meta[name*="digitalsourcetype" i]')].map(m => m.content).join(' ');
-    return { text: text.replace(/\s+/g, ' '), links: [...main.querySelectorAll('a[href]')].map(a => a.href), meta, authors };
-  }
-  // "AI songs", "AI-generated cover", "made with Suno", "(AI)": the title of a video calls its own content AI.
-  const TITLE_SAYS = [
-    /\b(?:ai|a\.i\.)[- ]?(?:hits|generated|made|songs?|music|covers?|vocals?|animations?|films?|movies?|trailers?|muziek|liedjes?|nummers?|gegenereerd)\b/i,
-    /\b(?:made|created|generated|gemaakt|gegenereerd) (?:with|by|using|met|door) (?:ai|suno|udio|sora|veo|kling)\b/i,
-    /[[(]\s*ai\s*[\])]/i
-  ];
-  // Words that show that a title is ABOUT the subject, so that a person may well be talking: "Is AI music ruining Spotify?",
-  // "This AI song just went number 1", "10 best AI music generators". Missing a video is better than hiding a person.
-  const TITLE_ASKS = new RegExp(
-    '[?]|\\b(?:' +
-      'how|why|what|who|is|are|was|will|can|should|vs|versus|not|no|this|these|that|we|i|my|just|' +
-      'ban\\w*|ruin\\w*|kill\\w*|destroy\\w*|replac\\w*|problem\\w*|truth|crisis|death|end|future|war|danger\\w*|fake|scam|' +
-      'detect\\w*|spot|react\\w*|review\\w*|explain\\w*|tutorial|course|learn|guide|tips|lawsuit|copyright|against|stop|debate|podcast|interview|documentary|' +
-      'news|industry|company|companies|generators?|tools?|apps?|software|websites?|make|making|create|prompts?|' +
-      'hoe|waarom|wat|wie|niet|geen|deze|dit|uitleg|nieuws|maken|reactie' +
-      ')\\b',
-    'i'
-  );
-  /** Does the title of a video call its own content AI? */
-  const titleSaysAI = title => TITLE_SAYS.some(re => re.test(title)) && !TITLE_ASKS.test(title);
-
-  root.Zeef = Object.assign(root.Zeef || {}, { pageSigns, readPage, leftover, titleSaysAI });
+  root.Zeef = Object.assign(root.Zeef || {}, { pageSigns, leftover });
 })(globalThis);

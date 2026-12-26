@@ -1,9 +1,9 @@
 // AI marks in picture files and in pixels.
 const test = require('node:test');
 const eq = require('node:assert').strictEqual;
-require('../../src/marks/file-marks.js');
-require('../../src/shared/generators.js');
-require('../../src/marks/pixels.js');
+require('../../src/checks/marks/file-marks.js');
+require('../../src/anywhere/generators.js');
+require('../../src/checks/marks/pixels.js');
 const { paint } = require('./paint.js');
 const Z = globalThis.Zeef;
 

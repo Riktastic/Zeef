@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 4,
+  "version": 5,
   "labels": [
     "ai info",
     "ai-generated",
@@ -167,8 +167,28 @@
         "ai overviews",
         "ai-overzicht",
         "ai-overzichten",
-        "overzicht met ai"
+        "overzicht met ai",
+        "übersicht mit ki",
+        "aperçu ia",
+        "visión general creada por ia",
+        "vista creada con ia",
+        "overview dell'ai"
       ]
+    },
+    "bing": {
+      "answers": ".b_ans:has(> #copans_container), #copans_container, .b_ans.b_top:has(> .cht_container)"
+    },
+    "duckduckgo": {
+      "answers": "li:has([data-testid=\"duckassist-answer-content\"]), [data-react-module-id=\"wikinlp\"], [data-layout=\"wikinlp\"]"
+    },
+    "brave": {
+      "answers": "#llm-snippet, div.ai-digest"
+    },
+    "yahoo": {
+      "answers": "#web li:has(> .genAiDD), .genAiDD, .summary-container:has(> .ai-summary)"
+    },
+    "ecosia": {
+      "answers": "[data-test-id=\"mainline-result-aiOverview\"], [data-test-id=\"ai-overview\"], .ai-overview__card"
     }
   }
 }

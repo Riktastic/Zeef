@@ -1,7 +1,8 @@
 // Links and names of channels and accounts.
 const test = require('node:test');
 const eq = require('node:assert').strictEqual;
-require('../../src/shared/channels.js');
+require('../../src/sites/youtube/channels.js');
+require('../../src/sites/social/accounts.js');
 const Z = globalThis.Zeef;
 const ID = 'UC' + 'a1_-'.repeat(5) + 'Zz'; // looks like a real channel id
 

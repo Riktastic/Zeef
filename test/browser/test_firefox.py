@@ -107,7 +107,7 @@ if __name__ == '__main__':
     answers = d.execute_async_script(
         """const [files, done] = arguments, bytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
         (async () => {
-          const store = await caches.open('zeef-text-model'), code = await (await fetch('/text/model.js')).text();
+          const store = await caches.open('zeef-text-model'), code = await (await fetch('/checks/text/model.js')).text();
           const source = 'https://huggingface.co/sloptotal/multilingual-fast-ai-detector-small/resolve/' + code.match(/VERSION = '(\\w+)'/)[1] + '/';
           await store.put(source + 'tokenizer.json', new Response(bytes(files[0])));
           await store.put(source + 'onnx/model.onnx', new Response(bytes(files[1])));

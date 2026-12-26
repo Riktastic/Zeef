@@ -279,7 +279,7 @@
               const r = await info.remember(post);
               done(r?.text || r?.pictures ? 'doneCopies' : 'failCopies');
             }),
-            ...(info.site.account || info.site.channels
+            ...(info.canHideAccount
               ? [
                   act('doAccount', async () => {
                     done('busy');

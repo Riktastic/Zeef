@@ -24,7 +24,7 @@ What it doesn't do:
 
 Saving the picture again removes the statement, unless the program keeps it.
 
-Zeef also recognises pictures loaded straight from the website of an AI generator, such as hotpot.ai. It also looks at the address of the page, because such websites often keep their pictures at another address. The list is in `src/shared/generators.js`.
+Zeef also recognises pictures loaded straight from the website of an AI generator, such as hotpot.ai. It also looks at the address of the page, because such websites often keep their pictures at another address. The list is in `src/anywhere/generators.js`.
 
 ## Measurements
 
