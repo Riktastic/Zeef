@@ -16,6 +16,9 @@
  *   whose(post)             the key of the account or channel behind a post
  *   hideAll(key)            the message to the background that hides everything of that account or channel
  *   showAgain(post, why)    the message that undoes this reason for good, or null
+ *   id(post)                what makes this post different from all others, to count it once
+ *   mark(post)              the message to the background that adds this post to your database, when text and pictures aren't enough
+ *   video()                 the id and title of the video that is open, as { id, title }
  *   open()                  the channel of the open page
  *   openName()              its name for people, when the key itself isn't readable
  *   clicked(element, post)  the key under the mouse, for the right-click menu
@@ -38,6 +41,9 @@
     whose: () => '',
     hideAll: () => null,
     showAgain: () => null,
+    id: () => '',
+    mark: () => null,
+    video: () => null,
     open: () => '',
     openName: () => '',
     clicked: (_element, post) => (post ? adapter.whose(post) : '')
@@ -53,7 +59,8 @@
     again = false;
   let count = 0,
     lastCount = -1;
-  let lastClicked = ''; // channel under the last right-click, for the context menu
+  let lastClicked = '', // channel under the last right-click, for the context menu
+    lastPost = null; // and the post
   let rules = 0; // version of the site rules in use
   let seconds = 0,
     healthy = false,
@@ -157,6 +164,8 @@
 
   /** Adds a post to your own database. */
   async function remember(post) {
+    const own = post ? adapter.mark(post) : null;
+    if (own) return { text: false, pictures: 0, own: await send(own) };
     const urls = [...post.querySelectorAll('img')]
       .filter(i => i.naturalWidth >= 200 && i.naturalHeight >= 200)
       .map(i => i.currentSrc)
@@ -212,11 +221,44 @@
     }
   }
 
-  /** Hides something that isn't a post. It stays visible when somebody clicked it. */
-  function hide(box, reason, card) {
+  /** Hides something that isn't a post. It stays visible when somebody clicked it.
+   *  why: [name of the reason, detail], or null to show it again. id: see "Counting". */
+  function hide(box, why, id, card) {
     const s = state.get(box) || { shown: false };
     state.set(box, s);
-    mark(box, reason, s.shown, card);
+    mark(box, why ? Z.t(...why) : '', s.shown, card);
+    if (why) caught(why[0], id);
+  }
+
+  /* ---------- Counting: how many of each kind, see background/stats.js ---------- */
+
+  const KINDS = {
+    whyAnswer: 'answers',
+    whySummary: 'summaries',
+    whyText: 'texts',
+    whyNearText: 'texts',
+    whyLeft: 'texts',
+    whySite: 'pictures',
+    whyPicture: 'pictures',
+    whyPictureEdited: 'pictures',
+    whyPictureKnown: 'pictures',
+    whyVideo: 'videos'
+  };
+  const counted = new Set(); // what this page already reported
+  let toCount = [];
+  /** Remembers that something was hidden. "id" makes sure that the same thing counts once; only a code of it is used. */
+  function caught(why, id) {
+    const kind = KINDS[why] || adapter.counts || 'posts';
+    let h = 0x811c9dc5;
+    for (const c of `${site.id}|${kind}|${id}`) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0;
+    const code = `${h.toString(36)}${String(id).length.toString(36)}`;
+    if (counted.has(code)) return;
+    counted.add(code);
+    toCount.push([kind, code]);
+  }
+  function sendCount() {
+    if (toCount.length && cfg.countStats) send({ type: 'tally', items: toCount });
+    toCount = [];
   }
 
   function clearAll() {
@@ -259,6 +301,7 @@
             const reason = why ? Z.t(...why) : '';
             s = { print, cfg, reason, why: why?.[0], shown: !!s?.shown && s.reason === reason };
             state.set(el, s);
+            if (why) caught(why[0], adapter.id(el) || mainText(el).slice(0, 200) || text.slice(0, 160));
           }
           mark(el, s.reason, s.shown);
           if (s.reason) count++;
@@ -272,6 +315,7 @@
       }
       count += adapter.extra();
       report();
+      sendCount();
     } catch (e) {
       oops(e);
     } finally {
@@ -407,6 +451,7 @@
     e => {
       if (!site.posts || !(e.target instanceof Element)) return;
       const post = outer(e.target);
+      lastPost = post;
       lastClicked = adapter.clicked(e.target, post);
     },
     true
@@ -414,6 +459,18 @@
 
   api.runtime.onMessage.addListener((msg, _sender, reply) => {
     if (msg.type === 'clicked') reply(lastClicked);
+    if (msg.type === 'mark') {
+      // The right-click menu: add the post, video or selected text to your database.
+      const post = lastPost?.isConnected ? lastPost : null;
+      const video = post ? null : adapter.video();
+      if (!post && !(video && msg.what === 'video')) reply('none');
+      else
+        (post ? remember(post) : send({ type: 'video', ...video }).then(own => ({ own }))).then(
+          r => reply(r?.own || r?.text || r?.pictures ? 'done' : 'short'),
+          () => reply('short')
+        );
+      return true; // the answer comes later
+    }
     if (msg.type === 'report') {
       reply(true);
       openReport();
@@ -427,6 +484,7 @@
         posts: !!site.posts,
         channel: adapter.open(),
         channelName: adapter.openName(),
+        video: adapter.video(),
         voice: Z.voiceStatus?.() || ''
       });
   });

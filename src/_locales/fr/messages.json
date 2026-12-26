@@ -916,5 +916,98 @@
   },
   "dbAlways": {
     "message": "Toujours affiché."
+  },
+  "navStats": {
+    "message": "Statistiques"
+  },
+  "statsSince": {
+    "message": "Ce que Zeef a trouvé depuis le $1. Seuls les nombres sont enregistrés, sur cet appareil."
+  },
+  "statsNone": {
+    "message": "Zeef n’a encore rien trouvé. Les nombres apparaîtront ici tout seuls."
+  },
+  "statsToday": {
+    "message": "Aujourd’hui"
+  },
+  "statsWeek": {
+    "message": "7 jours"
+  },
+  "statsTotal": {
+    "message": "Au total"
+  },
+  "statsAll": {
+    "message": "Ensemble"
+  },
+  "statsKeep": {
+    "message": "Compter ce que Zeef trouve"
+  },
+  "statsKeepText": {
+    "message": "Ce que vous revoyez pendant que le navigateur est ouvert compte une fois."
+  },
+  "statsClear": {
+    "message": "Recommencer à zéro"
+  },
+  "statsSure": {
+    "message": "Supprimer tous les nombres ? Cette action est définitive."
+  },
+  "statsPopup": {
+    "message": "$1 contenus IA trouvés au total"
+  },
+  "caught_videos": {
+    "message": "Vidéos"
+  },
+  "caught_posts": {
+    "message": "Publications"
+  },
+  "caught_texts": {
+    "message": "Textes écrits par une IA"
+  },
+  "caught_answers": {
+    "message": "Réponses IA des moteurs de recherche"
+  },
+  "caught_summaries": {
+    "message": "Résumés IA des boutiques en ligne"
+  },
+  "caught_pictures": {
+    "message": "Images"
+  },
+  "caught_music": {
+    "message": "Chansons et albums"
+  },
+  "dbVideos": {
+    "message": "Vidéos"
+  },
+  "whyVideoMine": {
+    "message": "Vidéo IA que vous avez marquée"
+  },
+  "menuVideo": {
+    "message": "Zeef : cette vidéo est de l’IA, la masquer désormais"
+  },
+  "menuPost": {
+    "message": "Zeef : cette publication est de l’IA, la masquer désormais"
+  },
+  "menuText": {
+    "message": "Zeef : ce texte est de l’IA, le masquer désormais"
+  },
+  "videoAdded": {
+    "message": "C’est fait. Zeef masque désormais cette vidéo dans les listes."
+  },
+  "videoNone": {
+    "message": "Zeef ne voit pas de quelle vidéo il s’agit. Faites un clic droit sur l’image ou le titre d’une vidéo."
+  },
+  "postNone": {
+    "message": "Zeef ne trouve pas de publication ici. Faites un clic droit sur le texte ou l’image d’une publication."
+  },
+  "textAdded": {
+    "message": "C’est fait. Zeef masque désormais les publications avec ce texte."
+  },
+  "textShort": {
+    "message": "Ce texte est trop court pour être reconnu. Sélectionnez-en plus."
+  },
+  "videoAction": {
+    "message": "Cette vidéo est de l’IA"
+  },
+  "videoActionHint": {
+    "message": "L’ajouter à votre base et la masquer dans les listes"
   }
 }

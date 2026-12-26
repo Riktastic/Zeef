@@ -357,7 +357,7 @@ Zeef.settings = async function () {
   showLevel();
   heard();
   videos();
-  await Promise.all([known(), updates(), Z.database()]);
+  await Promise.all([known(), updates(), Z.database(), Z.showStats()]);
   // Something changed here or in another tab: show it.
   api.storage.onChanged.addListener(changes => {
     for (const [k, c] of Object.entries(changes)) if (k in Z.DEFAULTS) Object.assign(cfg, Z.clean({ [k]: c.newValue }, [k]));
@@ -365,6 +365,7 @@ Zeef.settings = async function () {
     for (const el of document.querySelectorAll('[data-key]')) el.checked = cfg[el.dataset.key];
     for (const key of ['images', 'everyPage']) if (changes[key]) $(key).checked = cfg[key];
     showLevel();
+    if (changes.stats) Z.showStats();
     if (changes.knownImages || changes.knownTexts) known();
     else lists();
     if (changes.heard) heard();

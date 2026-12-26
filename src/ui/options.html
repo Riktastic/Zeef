@@ -19,6 +19,7 @@
     <a href="#look" data-t="navLook"></a>
     <a href="#lists" data-t="navLists"></a>
     <a href="#database" data-t="navDatabase"></a>
+    <a href="#stats" data-t="navStats"></a>
     <a href="#experiments" data-t="navExperiments" class="computer"></a>
     <a href="#updates" data-t="navUpdates"></a>
   </nav>
@@ -128,6 +129,16 @@
     </div>
   </section>
 
+  <!-- How much was caught. Filled by stats.js. -->
+  <section class="later" data-page="stats">
+    <h2 data-t="navStats"></h2>
+    <p class="soft" id="statsSince"></p>
+    <div class="panel"><table id="statsTable"></table>
+      <label class="switch line"><b data-t="statsKeep"></b><span class="soft" data-t="statsKeepText"></span><input type="checkbox" data-key="countStats"></label>
+      <div class="group"><button id="statsClear" class="plain" data-t="statsClear"></button></div>
+    </div>
+  </section>
+
   <!-- Hidden on phones: one needs the right-click menu, the other too much memory. -->
   <section class="later computer" data-page="experiments">
     <h2 data-t="navExperiments"></h2>
@@ -166,6 +177,6 @@
 <script src="/sites/update.js"></script>
 <script src="/checks/voice/score.js"></script>
 <script src="/checks/text/model.js"></script>
-<script src="database.js"></script><script src="options.js"></script><script src="ui.js"></script>
+<script src="database.js"></script><script src="stats.js"></script><script src="options.js"></script><script src="ui.js"></script>
 </body>
 </html>

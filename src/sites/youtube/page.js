@@ -3,6 +3,7 @@
 (function () {
   const Z = globalThis.Zeef;
   let aiVideos = new Set(); // videos that YouTube labelled as AI
+  let myVideos = new Set(); // videos you marked as AI
   let allowed = new Set(); // channels you always want to see
   let labelSeen = { id: '', at: 0 }; // see rememberLabel
   let inLists = new Map(); // item in a list -> its channels, for the scan that is running
@@ -29,6 +30,8 @@
 
   /** The first hidden channel of an item, or ''. */
   const hitOf = post => (inLists.get(post) || []).find(k => verdicts.get(k)) || '';
+  const isMine = post => myVideos.size > 0 && myVideos.has(Z.videos.videoIn(post));
+  const openTitle = () => document.title.replace(/^\(\d+\) | - YouTube$/g, '');
   const isLabelled = post => Z.page.settings().labels && aiVideos.has(Z.videos.videoIn(post));
 
   /* ---------- the video or channel that is open right now ---------- */
@@ -64,7 +67,7 @@
     if (labelSeen.id !== id) {
       labelSeen = { id, at: Date.now() };
       setTimeout(Z.page.rescan, 4200);
-    } else if (Date.now() - labelSeen.at >= 4000) Z.page.send({ type: 'aiVideo', id, title: document.title.replace(/^\(\d+\) | - YouTube$/g, '') });
+    } else if (Date.now() - labelSeen.at >= 4000) Z.page.send({ type: 'aiVideo', id, title: openTitle() });
   }
   function labelOnly(box) {
     const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
@@ -78,6 +81,7 @@
   (Z.adapters ??= {}).youtube = {
     load(cfg) {
       aiVideos = new Set(cfg.aiVideos);
+      myVideos = new Set(cfg.videos);
       allowed = new Set(cfg.allowed.map(Z.channelKey));
       verdicts.clear();
     },
@@ -92,8 +96,19 @@
       if (why) Z.note(open, Z.t({ whyMine: 'noteMine', whyVoice: 'noteVoiceChannel', whyArtist: 'noteArtist' }[why] || 'noteChannel'));
       else if (!openVideoLabel()) document.querySelector('#zeef-note[data-kind="channel"], #zeef-note[data-kind="label"]')?.remove();
     },
-    print: post => `${hitOf(post)}|${isLabelled(post)}|${inLists.get(post) || ''}`,
+    counts: 'videos',
+    id: post => Z.videos.videoIn(post),
+    mark(post) {
+      const id = Z.videos.videoIn(post);
+      return id ? { type: 'video', id, title: Z.videos.titleOf(post) } : null;
+    },
+    video() {
+      const id = Z.videos.videoId(location.href);
+      return id ? { id, title: openTitle() } : null;
+    },
+    print: post => `${isMine(post)}|${hitOf(post)}|${isLabelled(post)}|${inLists.get(post) || ''}`,
     reason(post) {
+      if (isMine(post)) return ['whyVideoMine'];
       const hit = hitOf(post);
       if (hit) return [verdicts.get(hit), hit];
       if (isLabelled(post)) return ['whyYoutube'];
@@ -105,6 +120,7 @@
     whose: post => channelsOf(post)[0] || '',
     hideAll: key => ({ type: 'block', key }),
     showAgain(post, why) {
+      if (why === 'whyVideoMine') return { type: 'unvideo', id: Z.videos.videoIn(post) };
       if (why === 'whyYoutube') return { type: 'notAiVideo', id: Z.videos.videoIn(post) };
       if (!['whyMine', 'whyChannel', 'whyArtist', 'whyVoice'].includes(why)) return null;
       return { type: 'allow', key: channelsOf(post).find(k => verdicts.get(k)) };

@@ -63,6 +63,8 @@ All of it is in `storage.local`, on your device only. The standard values are in
 | `aiText` | Is the optional text model downloaded? Its files are in the browser's Cache Storage |
 | `heard` | Voice results: up to ten video IDs for each channel |
 | `knownTexts`, `knownImages`, `knownThumbs` | Fingerprints of what you marked, and tiny previews |
+| `videos` | IDs of YouTube videos you marked |
+| `stats` | How many of each kind were caught: in total and for each day |
 | `names` | Readable names for the database: first words, titles and names of artists |
 | `listText`, `listArtists`, `artistNames`, `listInfo`, `listFailed` | The lists of channels and artists, how long they are and when they arrived, and when an update last failed |
 | `filterLists`, `filters` | Addresses of extra filter lists, and the lines from them that Zeef can use |

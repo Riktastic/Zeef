@@ -281,7 +281,7 @@
             act('doCopies', async () => {
               done('busy');
               const r = await info.remember(post);
-              done(r?.text || r?.pictures ? 'doneCopies' : 'failCopies');
+              done(r?.own || r?.text || r?.pictures ? 'doneCopies' : 'failCopies');
             }),
             ...(info.canHideAccount
               ? [

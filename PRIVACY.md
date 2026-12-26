@@ -20,8 +20,10 @@ On Amazon, eBay, Spotify and YouTube Music, Zeef reads the page to find AI summa
 
 **What stays on your device**
 
-You can see and delete all of this in the settings, under *Database*.
+You can see and delete all of this in the settings, under *Database* and *Statistics*.
 
+- Statistics: how many things of each kind Zeef caught on each day, for 400 days. Not what they were or where you saw them. To count nothing twice, short codes of what was counted stay in the browser's memory until you close it. You can switch this off.
+- IDs of videos you marked as AI.
 - To make the database readable: the first words (at most 100 characters) of texts you marked, the titles of videos with YouTube's AI label, and the names of artists on your lists. An exported file doesn't contain these.
 - The IDs of videos where YouTube showed its AI label while you watched, at most 3,000. You can clear them in the settings.
 - Your settings, your lists (including accounts you hide), and for each YouTube channel the voice check judged: the channel name and up to ten video IDs. "Forget these results" in the settings deletes these.

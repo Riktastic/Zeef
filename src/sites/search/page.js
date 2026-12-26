@@ -15,13 +15,19 @@
     return found;
   }
 
+  /** What was asked. The rest of the address changes with every visit, and an answer should count once. */
+  function question() {
+    const words = new URLSearchParams(location.search);
+    return words.get('q') || words.get('p') || location.pathname;
+  }
+
   function hideAnswers() {
     const { site, hide, settings } = Z.page;
     if (!settings().answers) return 0;
     const found = [...(site.answers ? document.querySelectorAll(site.answers) : []), ...(site.heads ? aroundHeadings(site) : [])];
     // One answer can match twice, as a box inside a box. The outer one is enough.
     const boxes = [...new Set(found)].filter(box => !found.some(other => other !== box && other.contains(box)));
-    for (const box of boxes) hide(box, Z.t('whyAnswer'));
+    for (const box of boxes) hide(box, ['whyAnswer'], question());
     return boxes.length;
   }
 
@@ -46,8 +52,9 @@
     if (!settings().aiSites || !site.tiles) return 0;
     let count = 0;
     for (const tile of document.querySelectorAll(site.tiles)) {
-      const name = Z.generatorOf(...addressesOf(tile));
-      if (name || tile.hasAttribute('data-zeef')) hide(tile, name && Z.t('whySite', name), true); // the tile may be used again
+      const addresses = addressesOf(tile),
+        name = Z.generatorOf(...addresses);
+      if (name || tile.hasAttribute('data-zeef')) hide(tile, name ? ['whySite', name] : null, addresses[0], true); // the tile may be used again
       if (name) count++;
     }
     return count;

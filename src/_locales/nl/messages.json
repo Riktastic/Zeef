@@ -916,5 +916,98 @@
   },
   "dbAlways": {
     "message": "Wordt altijd getoond."
+  },
+  "navStats": {
+    "message": "Statistieken"
+  },
+  "statsSince": {
+    "message": "Wat Zeef heeft gevonden sinds $1. Alleen de aantallen worden bewaard, op dit apparaat."
+  },
+  "statsNone": {
+    "message": "Zeef heeft nog niets gevonden. De aantallen verschijnen hier vanzelf."
+  },
+  "statsToday": {
+    "message": "Vandaag"
+  },
+  "statsWeek": {
+    "message": "7 dagen"
+  },
+  "statsTotal": {
+    "message": "Totaal"
+  },
+  "statsAll": {
+    "message": "Samen"
+  },
+  "statsKeep": {
+    "message": "Tellen wat Zeef vindt"
+  },
+  "statsKeepText": {
+    "message": "Iets wat je opnieuw ziet terwijl de browser open is, telt één keer."
+  },
+  "statsClear": {
+    "message": "Opnieuw beginnen vanaf nul"
+  },
+  "statsSure": {
+    "message": "Alle aantallen wissen? Dit kun je niet ongedaan maken."
+  },
+  "statsPopup": {
+    "message": "In totaal $1 AI-items gevonden"
+  },
+  "caught_videos": {
+    "message": "Video’s"
+  },
+  "caught_posts": {
+    "message": "Berichten"
+  },
+  "caught_texts": {
+    "message": "Teksten door AI geschreven"
+  },
+  "caught_answers": {
+    "message": "AI-antwoorden in zoekmachines"
+  },
+  "caught_summaries": {
+    "message": "AI-samenvattingen in webwinkels"
+  },
+  "caught_pictures": {
+    "message": "Foto’s"
+  },
+  "caught_music": {
+    "message": "Nummers en albums"
+  },
+  "dbVideos": {
+    "message": "Video’s"
+  },
+  "whyVideoMine": {
+    "message": "AI-video die je hebt gemarkeerd"
+  },
+  "menuVideo": {
+    "message": "Zeef: deze video is AI, verberg hem voortaan"
+  },
+  "menuPost": {
+    "message": "Zeef: dit bericht is AI, verberg het voortaan"
+  },
+  "menuText": {
+    "message": "Zeef: deze tekst is AI, verberg hem voortaan"
+  },
+  "videoAdded": {
+    "message": "Klaar. Zeef verbergt deze video voortaan in lijsten."
+  },
+  "videoNone": {
+    "message": "Zeef ziet niet welke video dit is. Klik met rechts op de foto of titel van een video."
+  },
+  "postNone": {
+    "message": "Zeef vindt hier geen bericht. Klik met rechts op de tekst of foto van een bericht."
+  },
+  "textAdded": {
+    "message": "Klaar. Zeef verbergt berichten met deze tekst voortaan."
+  },
+  "textShort": {
+    "message": "Deze tekst is te kort om te herkennen. Selecteer er meer van."
+  },
+  "videoAction": {
+    "message": "Deze video is AI"
+  },
+  "videoActionHint": {
+    "message": "Zet hem in je database en verberg hem in lijsten"
   }
 }

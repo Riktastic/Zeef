@@ -65,6 +65,7 @@ const BACKGROUND = [
   'sites/filters.js',
   'background/lists.js',
   'background/pictures.js',
+  'background/stats.js',
   'background/background.js'
 ];
 

@@ -71,6 +71,15 @@ Zeef.popup = async function () {
     close();
   };
 
+  /* ---------- how much was caught so far ---------- */
+  const caught = Object.values((await Zeef.read('stats')).stats.total || {}).reduce((n, x) => n + (Number(x) || 0), 0);
+  $('total').hidden = !caught;
+  $('totalText').textContent = t('statsPopup', caught.toLocaleString());
+  $('total').onclick = async () => {
+    await api.tabs.create({ url: api.runtime.getURL('ui/options.html#stats') });
+    close();
+  };
+
   /* ---------- is this text written by AI? ---------- */
   $('check').onclick = async () => {
     const show = (...parts) => {
@@ -127,6 +136,12 @@ Zeef.popup = async function () {
   $('post').onclick = async () => {
     await ask({ type: 'report' });
     close();
+  };
+
+  $('video').hidden = !page.video;
+  $('video').onclick = async () => {
+    const ok = await api.runtime.sendMessage({ type: 'video', ...page.video }).catch(() => false);
+    $('videoHint').textContent = t(ok ? 'videoAdded' : 'notSaved');
   };
 
   if (!page.channel) return;

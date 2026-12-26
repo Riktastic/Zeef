@@ -916,5 +916,98 @@
   },
   "dbAlways": {
     "message": "Always shown."
+  },
+  "navStats": {
+    "message": "Statistics"
+  },
+  "statsSince": {
+    "message": "What Zeef has caught since $1. Only the numbers are saved, on this device."
+  },
+  "statsNone": {
+    "message": "Zeef hasn’t caught anything yet. The numbers appear here by themselves."
+  },
+  "statsToday": {
+    "message": "Today"
+  },
+  "statsWeek": {
+    "message": "7 days"
+  },
+  "statsTotal": {
+    "message": "In total"
+  },
+  "statsAll": {
+    "message": "Together"
+  },
+  "statsKeep": {
+    "message": "Count what Zeef catches"
+  },
+  "statsKeepText": {
+    "message": "Something you see again while the browser is open counts once."
+  },
+  "statsClear": {
+    "message": "Start again from zero"
+  },
+  "statsSure": {
+    "message": "Delete all numbers? You can’t undo this."
+  },
+  "statsPopup": {
+    "message": "$1 AI items caught in total"
+  },
+  "caught_videos": {
+    "message": "Videos"
+  },
+  "caught_posts": {
+    "message": "Posts"
+  },
+  "caught_texts": {
+    "message": "Texts written by AI"
+  },
+  "caught_answers": {
+    "message": "AI answers in search engines"
+  },
+  "caught_summaries": {
+    "message": "AI summaries in web shops"
+  },
+  "caught_pictures": {
+    "message": "Pictures"
+  },
+  "caught_music": {
+    "message": "Songs and albums"
+  },
+  "dbVideos": {
+    "message": "Videos"
+  },
+  "whyVideoMine": {
+    "message": "AI video you marked"
+  },
+  "menuVideo": {
+    "message": "Zeef: this video is AI, hide it from now on"
+  },
+  "menuPost": {
+    "message": "Zeef: this post is AI, hide it from now on"
+  },
+  "menuText": {
+    "message": "Zeef: this text is AI, hide it from now on"
+  },
+  "videoAdded": {
+    "message": "Done. Zeef hides this video in lists from now on."
+  },
+  "videoNone": {
+    "message": "Zeef can’t see which video this is. Right-click the picture or title of a video."
+  },
+  "postNone": {
+    "message": "Zeef can’t find a post here. Right-click the text or picture of a post."
+  },
+  "textAdded": {
+    "message": "Done. Zeef hides posts with this text from now on."
+  },
+  "textShort": {
+    "message": "This text is too short to recognise again. Select more of it."
+  },
+  "videoAction": {
+    "message": "This video is AI"
+  },
+  "videoActionHint": {
+    "message": "Add it to your database and hide it in lists"
   }
 }

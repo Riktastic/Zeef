@@ -16,6 +16,7 @@ TESTS = [
     ('feeds', True, ''),
     ('lists', True, ''),
     ('database', True, ''),
+    ('stats', True, ''),
     ('settings', True, ''),
     ('report', True, ''),
     ('failures', True, ''),

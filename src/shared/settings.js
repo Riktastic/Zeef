@@ -29,6 +29,8 @@
     blocked: [], // your own YouTube channels (@handle or UC... id) and artists (spotify:id)
     accounts: [], // accounts you hide on other sites, such as "x:/name"
     knownTexts: [], // fingerprints of texts you marked as AI; those of pictures are in "knownImages"
+    videos: [], // ids of YouTube videos you marked as AI
+    countStats: true, // count what was caught, for the page with statistics
     aiVideos: [], // ids of videos that YouTube labelled as AI while you watched them
     allowed: [], // never hide these
     heard: {}, // what the voice check found: { channel: { ai: [video ids], human: [video ids] } }
@@ -50,7 +52,9 @@
 
   // Everything Zeef saves for you, with its standard value.
   // "names" is what somebody can read in the database: the first words of a text you marked, the title of a video, the name of an artist.
-  const STORED = { ...DEFAULTS, knownImages: [], knownThumbs: {}, names: {} };
+  const STORED = { ...DEFAULTS, knownImages: [], knownThumbs: {}, names: {}, stats: {} };
+  /** The kinds that the statistics count. */
+  const CAUGHT = ['videos', 'posts', 'texts', 'answers', 'summaries', 'pictures', 'music'];
   const LOOKS = ['bar', 'blur', 'icon', 'hide'];
   const isObject = o => !!o && typeof o === 'object' && !Array.isArray(o),
     strings = a => (Array.isArray(a) ? a.filter(s => typeof s === 'string') : []);
@@ -90,5 +94,5 @@
     return r;
   }
 
-  root.Zeef = Object.assign(root.Zeef || {}, { DEFAULTS, STORED, t, clean, read, download });
+  root.Zeef = Object.assign(root.Zeef || {}, { DEFAULTS, STORED, CAUGHT, t, clean, read, download });
 })(globalThis);

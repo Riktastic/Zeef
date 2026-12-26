@@ -77,6 +77,21 @@ const handlers = {
     if (title) await saveName(`video:${id}`, title);
     return true;
   },
+  /** A YouTube video that you marked as AI. */
+  async video({ id, title }) {
+    const { videos } = await Z.read('videos');
+    if (!/^[\w-]{11}$/.test(id)) return false;
+    if (!videos.includes(id)) await api.storage.local.set({ videos: [...videos, id] });
+    if (title) await saveName(`video:${id}`, title);
+    return true;
+  },
+  async unvideo({ id }) {
+    const { videos } = await Z.read('videos');
+    await api.storage.local.set({ videos: videos.filter(v => v !== id) });
+    await forgetName(`video:${id}`);
+    return true;
+  },
+  tally: ({ items }) => tally(items),
   async notAiVideo({ id }) {
     const { aiVideos } = await Z.read('aiVideos');
     await api.storage.local.set({ aiVideos: aiVideos.filter(v => v !== id) });
@@ -116,7 +131,20 @@ const handlers = {
 api.runtime.onMessage.addListener((msg, sender, reply) => {
   if (!Object.hasOwn(handlers, msg.type)) return; // not for us
   const run = async () => handlers[msg.type](msg, sender);
-  const changes = ['heard', 'block', 'allow', 'account', 'unaccount', 'remember', 'rememberPicture', 'aiVideo', 'notAiVideo'].includes(msg.type);
+  const changes = [
+    'heard',
+    'block',
+    'allow',
+    'account',
+    'unaccount',
+    'remember',
+    'rememberPicture',
+    'aiVideo',
+    'notAiVideo',
+    'video',
+    'unvideo',
+    'tally'
+  ].includes(msg.type);
   const job = changes ? (saving = saving.then(run, run)) : run();
   job.then(reply, e => {
     console.warn(`Zeef: “${msg.type}” failed.`, e);
@@ -161,6 +189,26 @@ async function openSynthid(url, page = '') {
   await api.tabs.create({ url: `${api.runtime.getURL('ui/synthid.html')}#${encodeURIComponent(url)}&${encodeURIComponent(page)}` });
 }
 
+/* ---------- the right-click menu: add to your database ---------- */
+
+/** Adds the post, video or selected text under the mouse, and says on the page whether that worked. */
+async function markFromMenu({ menuItemId: what, selectionText = '' }, tabId) {
+  // On a website that Zeef knows, the page finds the whole post. A few selected words of it would never be recognised.
+  let done = await api.tabs.sendMessage(tabId, { type: 'mark', what }).catch(() => 'none');
+  if (what === 'text' && done !== 'done') {
+    const print = Z.textPrint(selectionText);
+    done = print ? 'done' : 'short';
+    const add = () => handlers.remember({ text: print, words: selectionText.slice(0, 200), urls: [] });
+    if (print) await (saving = saving.then(add, add));
+  }
+  const says = {
+    video: { done: 'videoAdded', short: 'videoNone', none: 'videoNone' },
+    post: { done: 'doneCopies', short: 'failCopies', none: 'postNone' },
+    text: { done: 'textAdded', short: 'textShort' }
+  }[what][done];
+  if (says) await api.scripting.executeScript({ target: { tabId }, func: showAnswer, args: [Z.t(says)] }).catch(() => {});
+}
+
 /* ---------- browser events ---------- */
 
 api.storage.onChanged.addListener(c => {
@@ -181,6 +229,19 @@ api.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
       contexts: ['link', 'image', 'page', 'video'],
       documentUrlPatterns: ['*://*.youtube.com/*']
     });
+    api.contextMenus.create({
+      id: 'video',
+      title: Z.t('menuVideo'),
+      contexts: ['link', 'image', 'page', 'video'],
+      documentUrlPatterns: ['*://www.youtube.com/*', '*://m.youtube.com/*']
+    });
+    api.contextMenus.create({
+      id: 'post',
+      title: Z.t('menuPost'),
+      contexts: ['link', 'image', 'page', 'video'],
+      documentUrlPatterns: Z.SITES.filter(s => s.kind === 'social').flatMap(s => s.hosts.map(h => `*://*.${h}/*`))
+    });
+    api.contextMenus.create({ id: 'text', title: Z.t('menuText'), contexts: ['selection'] });
     api.contextMenus.create({
       id: 'account',
       title: Z.t('menuAccount'),
@@ -221,6 +282,7 @@ api.runtime.onStartup.addListener(async () => {
 api.contextMenus?.onClicked.addListener(async (info, tab) => {
   if (info.menuItemId === 'synthid') return openSynthid(info.srcUrl, info.pageUrl);
   if (['image', 'remember'].includes(info.menuItemId)) return checkImage(info.srcUrl, tab.id, info.menuItemId === 'remember', info.pageUrl);
+  if (['video', 'post', 'text'].includes(info.menuItemId)) return markFromMenu(info, tab.id);
   const key = await api.tabs.sendMessage(tab.id, { type: 'clicked' }).catch(() => '');
   const done = key && (await (info.menuItemId === 'account' ? handlers.account({ key }) : put(key, 'blocked')).catch(() => false));
   if (!done) await api.action.setBadgeText({ tabId: tab.id, text: '?' }).catch(() => {}); // no channel under the mouse, or not saved

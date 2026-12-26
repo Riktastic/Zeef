@@ -39,6 +39,8 @@
   }
 
   (Z.adapters ??= {}).music = {
+    counts: 'music',
+    id: post => post.querySelector('a[href*="/track/"], a[href*="watch?v="], a[href*="/album/"]')?.href.split('&')[0] || artistsIn(post)[0],
     load: () => verdicts.clear(),
     async prepare(posts) {
       inLists = new Map(posts.map(el => [el, artistsIn(el)]));

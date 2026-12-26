@@ -41,7 +41,7 @@
       const box = el.closest('[data-zeef]') || around(el, site);
       if (box) boxes.add(box);
     }
-    for (const box of boxes) hide(box, Z.t('whySummary'));
+    for (const box of boxes) hide(box, ['whySummary'], location.pathname);
     return boxes.size;
   }
 

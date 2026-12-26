@@ -34,7 +34,9 @@ for (const { name, texts } of languages) {
 
 test('no text is left over, and none is missing', () => {
   const isUsed = key =>
-    new RegExp(`['"_]${key}(['"_]|$)`, 'm').test(code) || (key.endsWith('Text') && new RegExp(`['"]${key.slice(0, -4)}['"]`).test(code)); // t(`${name}Text`)
+    new RegExp(`['"_]${key}(['"_]|$)`, 'm').test(code) ||
+    code.includes(`${key.split('_')[0]}_\${`) || // t(`caught_${kind}`)
+    (key.endsWith('Text') && new RegExp(`['"]${key.slice(0, -4)}['"]`).test(code)); // t(`${name}Text`)
   assert.deepStrictEqual(
     Object.keys(english).filter(key => !isUsed(key)),
     []

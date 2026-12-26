@@ -916,5 +916,98 @@
   },
   "dbAlways": {
     "message": "Wird immer gezeigt."
+  },
+  "navStats": {
+    "message": "Statistik"
+  },
+  "statsSince": {
+    "message": "Was Zeef seit dem $1 gefunden hat. Nur die Zahlen werden gespeichert, auf diesem Gerät."
+  },
+  "statsNone": {
+    "message": "Zeef hat noch nichts gefunden. Die Zahlen erscheinen hier von selbst."
+  },
+  "statsToday": {
+    "message": "Heute"
+  },
+  "statsWeek": {
+    "message": "7 Tage"
+  },
+  "statsTotal": {
+    "message": "Insgesamt"
+  },
+  "statsAll": {
+    "message": "Zusammen"
+  },
+  "statsKeep": {
+    "message": "Zählen, was Zeef findet"
+  },
+  "statsKeepText": {
+    "message": "Was du bei geöffnetem Browser noch einmal siehst, zählt nur einmal."
+  },
+  "statsClear": {
+    "message": "Wieder bei null anfangen"
+  },
+  "statsSure": {
+    "message": "Alle Zahlen löschen? Das lässt sich nicht rückgängig machen."
+  },
+  "statsPopup": {
+    "message": "Insgesamt $1 KI-Inhalte gefunden"
+  },
+  "caught_videos": {
+    "message": "Videos"
+  },
+  "caught_posts": {
+    "message": "Beiträge"
+  },
+  "caught_texts": {
+    "message": "Von KI geschriebene Texte"
+  },
+  "caught_answers": {
+    "message": "KI-Antworten in Suchmaschinen"
+  },
+  "caught_summaries": {
+    "message": "KI-Zusammenfassungen in Onlineshops"
+  },
+  "caught_pictures": {
+    "message": "Bilder"
+  },
+  "caught_music": {
+    "message": "Songs und Alben"
+  },
+  "dbVideos": {
+    "message": "Videos"
+  },
+  "whyVideoMine": {
+    "message": "KI-Video, das du markiert hast"
+  },
+  "menuVideo": {
+    "message": "Zeef: Dieses Video ist KI, ab jetzt ausblenden"
+  },
+  "menuPost": {
+    "message": "Zeef: Dieser Beitrag ist KI, ab jetzt ausblenden"
+  },
+  "menuText": {
+    "message": "Zeef: Dieser Text ist KI, ab jetzt ausblenden"
+  },
+  "videoAdded": {
+    "message": "Fertig. Zeef blendet dieses Video ab jetzt in Listen aus."
+  },
+  "videoNone": {
+    "message": "Zeef erkennt nicht, welches Video das ist. Klicke mit rechts auf das Bild oder den Titel eines Videos."
+  },
+  "postNone": {
+    "message": "Zeef findet hier keinen Beitrag. Klicke mit rechts auf den Text oder das Bild eines Beitrags."
+  },
+  "textAdded": {
+    "message": "Fertig. Zeef blendet Beiträge mit diesem Text ab jetzt aus."
+  },
+  "textShort": {
+    "message": "Dieser Text ist zu kurz, um ihn wiederzuerkennen. Wähle mehr davon aus."
+  },
+  "videoAction": {
+    "message": "Dieses Video ist KI"
+  },
+  "videoActionHint": {
+    "message": "In deine Datenbank aufnehmen und in Listen ausblenden"
   }
 }

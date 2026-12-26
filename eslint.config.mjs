@@ -14,6 +14,8 @@ const background = [
   'refreshRules',
   'put',
   'saveName',
+  'tally',
+  'showAnswer',
   'forgetName',
   'openEngine',
   'look',

@@ -808,3 +808,29 @@ body:not(.welcome) .first {
   margin-top: 12px;
   accent-color: var(--rim);
 }
+
+/* The page with statistics. */
+#statsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+#statsTable :is(th, td) {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+#statsTable th:first-child {
+  padding-left: 0;
+  text-align: left;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#statsTable thead th {
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 600;
+}
+#statsTable tfoot :is(th, td) {
+  font-weight: 750;
+}

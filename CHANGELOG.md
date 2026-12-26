@@ -1,5 +1,10 @@
 # Changes
 
+## 0.19.0
+- Statistics: how many videos, posts, texts, AI answers, summaries, pictures and songs Zeef caught today, in 7 days and in total. Only numbers, on your own device.
+- Right-click a video, a post or selected text to add it to your database. Pictures already had this.
+- The popup can add the video that is open. This also works on phones.
+
 ## 0.18.0
 - A page with everything in your database, under *Settings, Database*. Search it, see why something is hidden, and remove it.
 - The same page searches the downloaded lists of AI channels and artists, and can always show somebody who is on them by mistake.

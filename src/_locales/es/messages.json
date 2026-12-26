@@ -916,5 +916,98 @@
   },
   "dbAlways": {
     "message": "Se muestra siempre."
+  },
+  "navStats": {
+    "message": "Estadísticas"
+  },
+  "statsSince": {
+    "message": "Lo que Zeef ha encontrado desde el $1. Solo se guardan los números, en este dispositivo."
+  },
+  "statsNone": {
+    "message": "Zeef aún no ha encontrado nada. Los números aparecerán aquí solos."
+  },
+  "statsToday": {
+    "message": "Hoy"
+  },
+  "statsWeek": {
+    "message": "7 días"
+  },
+  "statsTotal": {
+    "message": "En total"
+  },
+  "statsAll": {
+    "message": "Todo junto"
+  },
+  "statsKeep": {
+    "message": "Contar lo que encuentra Zeef"
+  },
+  "statsKeepText": {
+    "message": "Lo que vuelves a ver con el navegador abierto cuenta una vez."
+  },
+  "statsClear": {
+    "message": "Empezar de cero"
+  },
+  "statsSure": {
+    "message": "¿Borrar todos los números? No se puede deshacer."
+  },
+  "statsPopup": {
+    "message": "$1 contenidos de IA encontrados en total"
+  },
+  "caught_videos": {
+    "message": "Vídeos"
+  },
+  "caught_posts": {
+    "message": "Publicaciones"
+  },
+  "caught_texts": {
+    "message": "Textos escritos por IA"
+  },
+  "caught_answers": {
+    "message": "Respuestas de IA en buscadores"
+  },
+  "caught_summaries": {
+    "message": "Resúmenes de IA en tiendas en línea"
+  },
+  "caught_pictures": {
+    "message": "Imágenes"
+  },
+  "caught_music": {
+    "message": "Canciones y álbumes"
+  },
+  "dbVideos": {
+    "message": "Vídeos"
+  },
+  "whyVideoMine": {
+    "message": "Vídeo de IA que marcaste"
+  },
+  "menuVideo": {
+    "message": "Zeef: este vídeo es de IA, ocultarlo a partir de ahora"
+  },
+  "menuPost": {
+    "message": "Zeef: esta publicación es de IA, ocultarla a partir de ahora"
+  },
+  "menuText": {
+    "message": "Zeef: este texto es de IA, ocultarlo a partir de ahora"
+  },
+  "videoAdded": {
+    "message": "Listo. Zeef oculta este vídeo en las listas a partir de ahora."
+  },
+  "videoNone": {
+    "message": "Zeef no ve qué vídeo es. Haz clic derecho en la imagen o el título de un vídeo."
+  },
+  "postNone": {
+    "message": "Zeef no encuentra una publicación aquí. Haz clic derecho en el texto o la imagen de una publicación."
+  },
+  "textAdded": {
+    "message": "Listo. Zeef oculta las publicaciones con este texto a partir de ahora."
+  },
+  "textShort": {
+    "message": "Este texto es demasiado corto para reconocerlo. Selecciona más."
+  },
+  "videoAction": {
+    "message": "Este vídeo es de IA"
+  },
+  "videoActionHint": {
+    "message": "Añádelo a tu base de datos y ocúltalo en las listas"
   }
 }

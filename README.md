@@ -72,7 +72,7 @@ Zeef's button opens a small window:
 - **Hide or report a post**: pick a post on the page, then hide it (and its copies), hide the whole account, or show it again.
 - **Is this text written by AI?** checks the page you're on.
 
-**Settings** has six parts, and saves every change at once:
+**Settings** has seven parts, and saves every change at once:
 
 | Part | What you can do there |
 |---|---|
@@ -80,10 +80,11 @@ Zeef's button opens a small window:
 | Look | Choose what happens to AI posts |
 | Your lists | See and undo what you hid, always show a channel, share your list, add a filter list made for uBlock Origin |
 | Database | Search everything Zeef saved and the downloaded lists, see why something is hidden, and remove it |
+| Statistics | How much Zeef caught today, in 7 days and in total |
 | Experiments | New checks that are sometimes wrong (computers only) |
 | Updates | When the lists were last updated, and the version |
 
- On a computer you can also right-click a channel, an account or a picture.
+On a computer you can also right-click a video, post, picture or selected text to add it to your database, and a channel or account to hide it.
 
 On phones, listening for AI voices starts switched off, because it uses more battery and about 500 MB of memory while it works.
 

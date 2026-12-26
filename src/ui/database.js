@@ -30,7 +30,7 @@ Zeef.database = function () {
 
   /** Everything saved, newest first, as { kind, name, detail, link, picture, again, remove }. */
   async function rows() {
-    const s = await Z.read('blocked', 'allowed', 'accounts', 'knownImages', 'knownThumbs', 'knownTexts', 'aiVideos', 'heard', 'names');
+    const s = await Z.read('blocked', 'allowed', 'accounts', 'knownImages', 'knownThumbs', 'knownTexts', 'videos', 'aiVideos', 'heard', 'names');
     const readable = (key, otherwise) => (typeof s.names[key] === 'string' && s.names[key]) || artistName(key) || otherwise;
     const channels = (kind, list) =>
       s[list].map(item => {
@@ -81,15 +81,18 @@ Zeef.database = function () {
           remove: () => change('knownTexts', without(print), print)
         }))
         .reverse(),
-      ...s.aiVideos
-        .map(id => ({
-          kind: 'videos',
-          name: readable(`video:${id}`, id),
-          detail: t('whyYoutube'),
-          link: `https://www.youtube.com/watch?v=${id}`,
-          remove: () => change('aiVideos', without(id), `video:${id}`)
-        }))
-        .reverse(),
+      ...['videos', 'aiVideos'].flatMap(list =>
+        s[list]
+          .map(id => ({
+            kind: 'videos',
+            name: readable(`video:${id}`, id),
+            detail: t(list === 'videos' ? 'dbMine' : 'whyYoutube'),
+            link: `https://www.youtube.com/watch?v=${id}`,
+            again: list === 'videos',
+            remove: () => change(list, without(id), `video:${id}`)
+          }))
+          .reverse()
+      ),
       ...Object.entries(s.heard)
         .map(([key, h]) => ({
           kind: 'voices',
@@ -186,7 +189,7 @@ Zeef.database = function () {
     accounts: 'mineAccounts',
     pictures: 'dbPictures',
     texts: 'dbTexts',
-    videos: 'videosTitle',
+    videos: 'dbVideos',
     voices: 'voiceTitle',
     allowed: 'allowedTitle'
   };
@@ -200,7 +203,7 @@ Zeef.database = function () {
   $('dbKind').onchange = show;
   api.storage.onChanged.addListener(changes => {
     if (changes.listText || changes.listArtists || changes.artistNames) others = null;
-    if (Object.keys(changes).some(k => k in Z.STORED || k === 'listArtists')) show();
+    if (Object.keys(changes).some(k => (k in Z.STORED && k !== 'stats') || k === 'listArtists')) show();
   });
   return show();
 };
