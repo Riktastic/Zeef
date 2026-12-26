@@ -147,16 +147,16 @@
     "message": "Example of a page with one AI post"
   },
   "findTitle": {
-    "message": "What should Zeef look for?"
+    "message": "Choose for yourself"
   },
   "findChannels": {
-    "message": "AI channels"
+    "message": "AI channels on YouTube"
   },
   "findChannelsText": {
     "message": "Hides channels you chose yourself, and channels on a list kept by volunteers."
   },
   "findVoice": {
-    "message": "AI voices"
+    "message": "AI voices on YouTube"
   },
   "findVoiceText": {
     "message": "Listens for a moment whether a voice sounds like AI. It can be wrong. Uses more battery on a phone."
@@ -663,7 +663,7 @@
     "message": "The title says: AI"
   },
   "findTitles": {
-    "message": "AI in the title"
+    "message": "AI in the title on YouTube"
   },
   "findTitlesText": {
     "message": "Hides videos that say so themselves, such as “Top 10 AI songs”. Videos about AI stay."
@@ -748,5 +748,41 @@
   },
   "experimentsText": {
     "message": "These checks are new and sometimes wrong. They only inform you and never hide anything."
+  },
+  "levelTitle": {
+    "message": "How much should Zeef block?"
+  },
+  "levelCertain": {
+    "message": "Only when certain"
+  },
+  "levelCertainText": {
+    "message": "Hides what websites themselves say is AI, and what you hide yourself. You’ll still see a lot of AI."
+  },
+  "levelBalanced": {
+    "message": "Balanced"
+  },
+  "levelBalancedText": {
+    "message": "Also looks for other signs, such as hashtags, video titles and known AI channels. The best choice for most people."
+  },
+  "levelMost": {
+    "message": "As much as possible"
+  },
+  "levelMostText": {
+    "message": "Also checks pictures, and the text of every page you open. Your browser asks for permission first."
+  },
+  "levelAllow": {
+    "message": "Give permission"
+  },
+  "levelRefused": {
+    "message": "Without permission, Zeef can’t check pictures and other websites. Everything else works."
+  },
+  "levelOwn": {
+    "message": "Your own choice. Move the slider to replace it."
+  },
+  "levelOff": {
+    "message": "off"
+  },
+  "findOwn": {
+    "message": "The slider sets these for you. Change what you like."
   }
 }

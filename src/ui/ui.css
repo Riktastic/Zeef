@@ -373,10 +373,14 @@ button {
     grid-template-columns: 200px 1fr;
     align-items: start;
   }
+  .settings:not(.welcome) main > section {
+    grid-column: 2;
+  }
   .settings:not(.welcome) main > h1 {
     grid-column: 1 / -1;
   }
   #menu {
+    grid-row: 2 / span 2;
     position: sticky;
     top: 24px;
     flex-direction: column;
@@ -396,6 +400,102 @@ h4 {
   font-size: 16px;
   font-weight: 650;
 }
+/* The slider: how much to block. The names below it can be clicked too. */
+.panel.level {
+  padding: 14px 20px 18px;
+}
+#level {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 8px no-repeat;
+  cursor: pointer;
+}
+/* The knob. Each browser wants its own line, and ignores a line that names the other one. */
+#level::-webkit-slider-thumb {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rim);
+}
+#level::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rim);
+}
+#levelNames {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+#levelNames button {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  text-align: center;
+}
+#levelNames button:first-child {
+  text-align: left;
+}
+#levelNames button:last-child {
+  text-align: right;
+}
+#levelNames .on {
+  color: var(--ink);
+  font-weight: 700;
+}
+#levelText {
+  margin-top: 14px;
+}
+#levelAllow {
+  margin-top: 14px;
+}
+#levelFinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 6px 16px;
+  margin: 14px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+#levelFinds li {
+  color: var(--soft);
+}
+#levelFinds li::before {
+  content: '–';
+  display: inline-block;
+  width: 24px;
+}
+#levelFinds .on {
+  color: var(--ink);
+}
+#levelFinds .on::before {
+  content: '✓';
+  color: var(--rim);
+  font-weight: 700;
+}
+/* In the settings, the switches below the slider already show this. */
+body:not(.welcome) #levelFinds {
+  display: none;
+}
+/* Only for people who listen to the page. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 /* A setting that belongs to the switch above it. Without that switch it does nothing, so it isn't shown. */
 .switch.sub {
   margin-left: 20px;

@@ -1,6 +1,7 @@
 # Changes
 
 ## 0.13.1
+- Setting up takes two questions: a slider for how much Zeef should block, and what should happen to AI posts.
 - The settings have a menu with five parts: look, what to look for, your lists, experiments and updates. Related settings are together, and "For advanced users" is gone.
 
 ## 0.13.0

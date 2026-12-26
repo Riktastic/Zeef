@@ -1,6 +1,6 @@
 """The popup, the welcome page and the settings (Chromium)."""
 
-from common import chromium, extension, extension_page, finish, ok, shot
+from common import TEXT, chromium, extension, extension_page, finish, ok, shot
 from pages import LIST
 
 
@@ -23,19 +23,45 @@ with chromium(extension(), serve) as (c, sw):
     # the welcome page opened by itself after installing
     ok('welcome page after installing', any(x.url.endswith('options.html#welcome') for x in c.pages), [x.url for x in c.pages])
     q = page('ui/options.html#welcome')
-    ok('welcome: only the first choices', q.is_visible('#done') and not q.is_visible('#menu'))
+    ok('welcome: only two questions', q.is_visible('#level') and q.is_visible('#looks') and q.is_visible('#done') and not q.is_visible('#menu'))
+    shot(q, 'welcome', full_page=True)
+    q.evaluate('chrome.permissions.request = async () => window.answer')  # a test can't click on the browser's own question
+    on = lambda: sorted(k for k, v in get(['labels', 'community', 'hashtags', 'titles', 'voice', 'images', 'everyPage']).items() if v)
+
+    def slide(key):
+        q.focus('#level')
+        q.keyboard.press(key)
+        q.wait_for_timeout(250)
+
+    ok('slider: starts in the middle', q.input_value('#level') == '2' and q.inner_text('#levelText') == TEXT['levelBalancedText'])
+    slide('ArrowLeft')
+    ok('slider: only when certain', on() == ['labels'], on())
+    slide('End')
+    usual = ['community', 'hashtags', 'labels', 'titles', 'voice']
+    ok('slider: the last step waits for permission', on() == usual and q.is_visible('#levelAllow'), on())
+    q.click('#levelAllow')
+    q.wait_for_timeout(200)
+    ok('slider: no permission is explained', q.inner_text('#levelText') == TEXT['levelRefused'] and on() == usual, on())
+    q.evaluate('() => { window.answer = true; chrome.permissions.contains = async () => true }')
+    q.click('#levelAllow')
+    q.wait_for_timeout(300)
+    ok('slider: with permission everything is on', on() == sorted([*usual, 'images', 'everyPage']) and not q.is_visible('#levelAllow'), on())
+    q.click('#levelNames button:nth-child(2)')
+    q.wait_for_timeout(250)
+    ok('slider: back to the middle by its name', on() == usual and q.input_value('#level') == '2', on())
     q.click('#more')
     ok('welcome: more settings', q.is_visible('#menu') and not q.is_visible('#done'))
+    q.click('#menu [href="#look"]')
     q.check('input[value=blur]')
     q.wait_for_timeout(200)
     ok('settings: a look is saved at once', get('mode')['mode'] == 'blur' and q.get_attribute('#demo', 'data-look') == 'blur')
     seen = {}
-    for name in ('look', 'find', 'lists', 'experiments', 'updates'):
+    for name in ('find', 'look', 'lists', 'experiments', 'updates'):
         q.click(f'#menu [href="#{name}"]')
         q.wait_for_timeout(100)
         seen[name] = q.evaluate('[...document.querySelectorAll("[data-page]")].filter(s => s.offsetHeight).map(s => s.dataset.page)')
         current = q.evaluate('[...document.querySelectorAll("#menu [aria-current]")].map(a => a.hash)')
-        ok(f'menu: {name}', seen[name] == [name] and current == [f'#{name}'], (seen[name], current))
+        ok(f'menu: {name}', set(seen[name]) == {name} and current == [f'#{name}'], (seen[name], current))
         shot(q, f'settings-{name}', full_page=True)
     q.go_back()
     q.wait_for_timeout(100)
@@ -43,6 +69,7 @@ with chromium(extension(), serve) as (c, sw):
     q.click('#menu [href="#find"]')
     q.uncheck('[data-key=channels]')
     ok('settings: a detail goes with its switch', not q.is_visible('[data-key=community]') and q.is_visible('[data-key=voicePause]'))
+    ok('settings: an own choice is recognised', q.inner_text('#levelText') == TEXT['levelOwn'])
     q.check('[data-key=channels]')
     q.click('#menu [href="#lists"]')
     box = q.locator('[data-list=blocked]')

@@ -61,7 +61,7 @@ for language in ('en', 'nl'):
         page.wait_for_timeout(700)
         popup = page.screenshot(scale='css')
         page.set_viewport_size({'width': 740, 'height': 640})
-        page.goto(f'{home}/ui/options.html')
+        page.goto(f'{home}/ui/options.html#look')
         page.wait_for_timeout(700)
         settings = page.screenshot()
 

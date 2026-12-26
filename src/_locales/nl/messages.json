@@ -147,16 +147,16 @@
     "message": "Voorbeeld van een pagina met één AI-bericht"
   },
   "findTitle": {
-    "message": "Waar moet Zeef op letten?"
+    "message": "Zelf kiezen"
   },
   "findChannels": {
-    "message": "AI-kanalen"
+    "message": "AI-kanalen op YouTube"
   },
   "findChannelsText": {
     "message": "Verbergt kanalen die je zelf koos, en kanalen op een lijst van vrijwilligers."
   },
   "findVoice": {
-    "message": "AI-stemmen"
+    "message": "AI-stemmen op YouTube"
   },
   "findVoiceText": {
     "message": "Luistert even of een stem op AI lijkt. Dat kan fout zijn. Kost op een telefoon meer batterij."
@@ -663,7 +663,7 @@
     "message": "De titel zegt: AI"
   },
   "findTitles": {
-    "message": "AI in de titel"
+    "message": "AI in de titel op YouTube"
   },
   "findTitlesText": {
     "message": "Verbergt video’s die het zelf zeggen, zoals “Top 10 AI songs”. Video’s over AI blijven staan."
@@ -748,5 +748,41 @@
   },
   "experimentsText": {
     "message": "Deze controles zijn nieuw en soms fout. Ze geven alleen informatie en verbergen nooit iets."
+  },
+  "levelTitle": {
+    "message": "Hoeveel moet Zeef blokkeren?"
+  },
+  "levelCertain": {
+    "message": "Alleen als het zeker is"
+  },
+  "levelCertainText": {
+    "message": "Verbergt wat websites zelf AI noemen, en wat je zelf verbergt. Je ziet dan nog veel AI."
+  },
+  "levelBalanced": {
+    "message": "Gemiddeld"
+  },
+  "levelBalancedText": {
+    "message": "Let ook op andere tekenen, zoals hashtags, titels van video’s en bekende AI-kanalen. Voor de meeste mensen de beste keuze."
+  },
+  "levelMost": {
+    "message": "Zo veel mogelijk"
+  },
+  "levelMostText": {
+    "message": "Controleert ook foto’s, en de tekst van elke pagina die je opent. Je browser vraagt eerst om toestemming."
+  },
+  "levelAllow": {
+    "message": "Toestemming geven"
+  },
+  "levelRefused": {
+    "message": "Zonder toestemming kan Zeef geen foto’s en andere websites controleren. De rest werkt wel."
+  },
+  "levelOwn": {
+    "message": "Je eigen keuze. Verschuif de schuif om die te vervangen."
+  },
+  "levelOff": {
+    "message": "uit"
+  },
+  "findOwn": {
+    "message": "De schuif stelt deze voor je in. Verander wat je wilt."
   }
 }

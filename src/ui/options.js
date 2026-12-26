@@ -15,11 +15,67 @@ Zeef.settings = async function () {
   $('findZeef').textContent = t(phone ? 'welcomeFindPhone' : 'welcomeFind');
   $('more').onclick = () => {
     document.body.classList.remove('welcome');
-    location.hash = 'look';
+    location.hash = 'find';
   };
   $('done').onclick = async () => {
     const tab = await api.tabs.getCurrent();
     tab ? api.tabs.remove(tab.id) : close();
+  };
+
+  /* ---------- how much to block: a slider ---------- */
+  // Every step is a set of ordinary settings, so the switches below it always show what is really on.
+  const FINDS = {
+    labels: 'findLabels',
+    answers: 'findAnswers',
+    channels: 'findChannels',
+    hashtags: 'findHashtags',
+    titles: 'findTitles',
+    voice: 'findVoice',
+    images: 'findPictures',
+    everyPage: 'findPages'
+  };
+  if (!Z.HAS_VOICE) delete FINDS.voice;
+  const CERTAIN = { labels: true, answers: true, channels: true, community: false, hashtags: false, titles: false, voice: false },
+    BALANCED = { ...CERTAIN, community: true, hashtags: true, titles: true, voice: !phone }; // the standard values
+  const LEVELS = [
+    { name: 'levelCertain', values: { ...CERTAIN, images: false, everyPage: false } },
+    { name: 'levelBalanced', values: { ...BALANCED, images: false, everyPage: false } },
+    { name: 'levelMost', values: { ...BALANCED, voice: true, images: true, everyPage: true } }
+  ];
+  const ALL = { origins: ['*://*/*'] }; // the last step needs a permission
+  let waiting = false; // the last step was chosen, but the browser hasn't given permission yet
+
+  function showLevel() {
+    // How many settings differ from each step? Somebody may have changed switches, then no step fits exactly.
+    const off = LEVELS.map(l => Object.keys(l.values).filter(k => (k !== 'voice' || Z.HAS_VOICE) && cfg[k] !== l.values[k]).length);
+    const now = waiting ? 2 : off.indexOf(Math.min(...off)),
+      own = !waiting && off[now] > 0;
+    $('level').value = now + 1;
+    $('level').setAttribute('aria-valuetext', own ? t('levelOwn') : t(LEVELS[now].name));
+    $('levelText').textContent = own ? t('levelOwn') : t(`${LEVELS[now].name}Text`);
+    $('levelAllow').hidden = !waiting;
+    [...$('levelNames').children].forEach((b, i) => b.classList.toggle('on', i === now && !own));
+    $('levelFinds').replaceChildren(
+      ...Object.entries(FINDS).map(([key, name]) => {
+        const li = make('li', { className: cfg[key] ? 'on' : '' }, t(name));
+        if (!cfg[key]) li.append(make('span', { className: 'unseen' }, ` (${t('levelOff')})`));
+        return li;
+      })
+    );
+  }
+  async function setLevel(i) {
+    const { images, everyPage, ...rest } = LEVELS[i].values;
+    const allowed = !images || (await api.permissions.contains(ALL));
+    waiting = !allowed;
+    if (await store.set({ ...rest, images: images && allowed, everyPage: everyPage && allowed })) showLevel();
+  }
+  $('level').setAttribute('aria-label', t('levelTitle'));
+  $('level').oninput = () => setLevel($('level').value - 1);
+  $('levelNames').append(...LEVELS.map((l, i) => make('button', { tabIndex: -1, onclick: () => setLevel(i) }, t(l.name))));
+  $('levelAllow').onclick = async () => {
+    // The browser only allows the question directly after a click, so nothing may come before it.
+    if (await api.permissions.request(ALL).catch(() => false)) setLevel(2);
+    else $('levelText').textContent = t('levelRefused');
   };
 
   /* ---------- the menu ---------- */
@@ -27,8 +83,9 @@ Zeef.settings = async function () {
   const sections = [...document.querySelectorAll('[data-page]')];
   $('menu').setAttribute('aria-label', t('settings'));
   function openSection() {
+    const welcome = document.body.classList.contains('welcome');
     const open = sections.find(s => `#${s.dataset.page}` === location.hash) || sections[0];
-    for (const s of sections) s.hidden = s !== open;
+    for (const s of sections) s.hidden = !welcome && s.dataset.page !== open.dataset.page;
     for (const link of $('menu').children) {
       if (link.hash === `#${open.dataset.page}`) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -261,12 +318,17 @@ Zeef.settings = async function () {
     else $('listInfo').textContent = t('updateFailed');
   };
 
+  showLevel();
   heard();
   videos();
   await Promise.all([known(), updates()]);
   // Something changed here or in another tab: show it.
   api.storage.onChanged.addListener(changes => {
     for (const [k, c] of Object.entries(changes)) if (k in Z.DEFAULTS) Object.assign(cfg, Z.clean({ [k]: c.newValue }, [k]));
+    cfg.voice ??= !phone;
+    for (const el of document.querySelectorAll('[data-key]')) el.checked = cfg[el.dataset.key];
+    for (const key of ['images', 'everyPage']) if (changes[key]) $(key).checked = cfg[key];
+    showLevel();
     if (changes.knownImages || changes.knownTexts) known();
     else lists();
     if (changes.heard) heard();

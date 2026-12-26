@@ -58,7 +58,12 @@ Zeef needs Firefox 149 or newer, or Edge/Chrome 116 or newer.
 
 ## Use
 
-Zeef works as soon as it is installed. Its button opens a small window:
+Zeef works as soon as it is installed. The first page asks two things, and both already have a good answer:
+
+1. **How much should Zeef block?** A slider with three steps: only when certain, balanced, or as much as possible.
+2. **What should happen to AI posts?** Fold up, blur, only mark or remove.
+
+Zeef's button opens a small window:
 
 - Click the **sieve** to switch Zeef on or off.
 - **Hide or report a post**: pick a post on the page, then hide it (and its copies), hide the whole account, or show it again.
@@ -68,8 +73,8 @@ Zeef works as soon as it is installed. Its button opens a small window:
 
 | Part | What you can do there |
 |---|---|
+| What to look for | Move the slider, or switch each check on or off yourself |
 | Look | Choose what happens to AI posts |
-| What to look for | Switch each check on or off, for social media, YouTube, Google and other websites |
 | Your lists | See and undo what you hid, always show a channel, share your list |
 | Experiments | New checks that are sometimes wrong (computers only) |
 | Updates | When the lists were last updated, and the version |

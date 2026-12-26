@@ -15,12 +15,24 @@
 
   <!-- The menu. Each link opens the section with that data-page; see options.js. -->
   <nav class="later" id="menu">
-    <a href="#look" data-t="navLook"></a>
     <a href="#find" data-t="navFind"></a>
+    <a href="#look" data-t="navLook"></a>
     <a href="#lists" data-t="navLists"></a>
     <a href="#experiments" data-t="navExperiments" class="computer"></a>
     <a href="#updates" data-t="navUpdates"></a>
   </nav>
+
+  <!-- The two questions of the welcome page: how much, and what then? Both are also part of the settings. -->
+  <section data-page="find">
+    <h2 data-t="levelTitle"></h2>
+    <div class="panel level">
+      <input type="range" id="level" min="1" max="3" step="1">
+      <div id="levelNames"></div>
+      <p id="levelText" role="status"></p>
+      <button id="levelAllow" class="button main" data-t="levelAllow" hidden></button>
+      <ul id="levelFinds"></ul>
+    </div>
+  </section>
 
   <section data-page="look">
     <h2 data-t="lookTitle"></h2>
@@ -40,6 +52,7 @@
   <!-- What Zeef looks for, sorted by the place where people see it. "sub" belongs to the switch above it. -->
   <section class="later" data-page="find">
     <h2 data-t="findTitle"></h2>
+    <p class="soft" data-t="findOwn"></p>
     <h3 data-t="placeSocial"></h3>
     <div class="panel">
       <label class="switch"><b data-t="findLabels"></b><span class="soft" data-t="findLabelsText"></span><input type="checkbox" data-key="labels"></label>
