@@ -5,7 +5,7 @@ import hashlib
 import os
 import re
 
-from common import FIXTURES, TEXT, chromium, extension, extension_page, finish, ok, shot
+from common import FIXTURES, TEXT, chromium, extension, extension_page, finish, ok, shot, until
 
 FILES = {'tokenizer.json': 'tiny-tokenizer.json', 'onnx/model.onnx': 'tiny-model.onnx'}
 HUMAN = 'the cat and the dog walk to the shop with a bag for you ' * 8
@@ -50,7 +50,7 @@ with chromium(extension(small_model, all_sites=True), serve) as (c, sw):
     page = extension_page(c, sw, 'ui/options.html', errors=errs)
     page.click('#menu [href="#experiments"]')
     page.click('#getText')
-    page.wait_for_function('t => document.querySelector("#textInfo").textContent === t', arg=TEXT['guessFailed'])
+    until(page, lambda: page.inner_text('#textInfo') == TEXT['guessFailed'])
     ok('a damaged download is refused', sw.evaluate('Zeef.read("aiText")')['aiText'] is False and page.is_visible('#getText'))
     damaged = False
     page.click('#getText')
@@ -89,7 +89,7 @@ with chromium(extension(small_model, all_sites=True), serve) as (c, sw):
     )
     popup.goto(f'chrome-extension://{sw.url.split("/")[2]}/ui/popup.html')
     popup.click('#check')
-    popup.wait_for_function('t => document.querySelector("#signs").textContent.includes(t)', arg=TEXT['guessYes'])
+    until(popup, lambda: TEXT['guessYes'] in popup.inner_text('#signs'))
     ok('the popup gives the guess, without "no signs found"', TEXT['textNone'] not in popup.inner_text('#signs'), popup.inner_text('#signs'))
     shot(popup, 'text-popup')
 

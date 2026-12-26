@@ -1,6 +1,6 @@
 """The popup, the welcome page and the settings (Chromium)."""
 
-from common import TEXT, chromium, extension, extension_page, finish, ok, shot
+from common import TEXT, chromium, extension, extension_page, finish, ok, shot, until
 from pages import LIST
 
 
@@ -98,7 +98,7 @@ with chromium(extension(), serve) as (c, sw):
 for language, state in (('nl', 'Zeef staat aan'), ('de', 'Zeef ist an'), ('fr', 'Zeef est activé'), ('es', 'Zeef está activado')):
     with chromium(extension(), serve, language=language) as (c, sw):
         q = extension_page(c, sw, 'ui/popup.html', 340, 600)
-        q.wait_for_function('document.querySelector("#state").textContent', timeout=10000)  # slow computers need a moment
+        until(q, lambda: q.inner_text('#state'))  # slow computers need a moment
         right = q.inner_text('#state') == state and q.evaluate('document.documentElement.lang') == language
         ok(f'the language of the browser: {language}', right, q.inner_text('#state'))
         # dark and light follow the browser, also while the window is open

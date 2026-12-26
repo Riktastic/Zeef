@@ -87,6 +87,15 @@ def extension_page(browser, background, path, width=800, height=900, errors=None
     return page
 
 
+def until(page, check, seconds=30):
+    """Waits until check() is true. Playwright's wait_for_function is no option: Zeef's own pages forbid code from a text."""
+    for _ in range(seconds * 10):
+        if check():
+            return True
+        page.wait_for_timeout(100)
+    return False
+
+
 def presser(browser, page):
     """Zeef's panel is closed to scripts of the page, and to tests. This finds its buttons the way a screen reader does."""
     cdp = browser.new_cdp_session(page)
