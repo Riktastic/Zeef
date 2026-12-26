@@ -97,6 +97,22 @@ with chromium(extension(), serve) as (c, sw):
     pg.evaluate('document.querySelector("#aio").closest("[data-zeef]").click()')
     pg.wait_for_timeout(300)
     ok('and a click shows the post', not st('#aio p'))
+    # Zeef takes over the colours and letters of the website, also when the computer is in another mode.
+    drawn = lambda: pg.evaluate(
+        '() => { const e = document.querySelector("[data-zeef]"), a = getComputedStyle(e, "::after"); return [a.backgroundColor, a.color, a.fontFamily] }'
+    )
+    put({'mode': 'bar'})
+    go('www.facebook.com/')
+    plain = drawn()
+    pg.evaluate('document.body.style.cssText = "background:rgb(15,15,15);color:#fff;font-family:Georgia"; document.body.append("x")')
+    pg.wait_for_timeout(600)
+    dark = drawn()
+    ok(
+        'colours: a dark website gets a dark bar with light text',
+        plain[0] == 'rgb(241, 241, 241)' and dark[0] == 'rgb(37, 37, 37)' and dark[1] != plain[1],
+        (plain, dark),
+    )
+    ok('colours: and its own letters', dark[2].startswith('Georgia'), dark)
     # A menu of the website, such as search suggestions, must stay on top of everything that Zeef draws.
     menu = '''() => { const at = document.querySelector('[data-zeef]').getBoundingClientRect(), m = document.createElement('div');
       m.id = 'menu'; m.style.cssText = `position:absolute;z-index:2;background:#fff;left:0;top:${at.top + scrollY}px;width:100%;height:${at.height}px`;

@@ -70,6 +70,7 @@
 
   const state = new WeakMap(); // post -> what we decided; forgotten automatically when the post disappears
   const style = document.createElement('style');
+  const colors = document.createElement('style'); // the colours of the website, see blend.js
   const observer = new MutationObserver(() => queue());
   /** Asks the background. The answer is null when that fails, and callers treat null as "nothing changed". */
   const send = async msg => {
@@ -319,6 +320,8 @@
         broken = false;
       }
       count += adapter.extra();
+      const first = document.querySelector('[data-zeef], [data-zeef-guess]');
+      if (first) useColors(first);
       report();
       sendCount();
     } catch (e) {
@@ -343,6 +346,13 @@
   async function hideAccount(post) {
     const key = adapter.whose(post);
     return !!key && !!(await send(adapter.hideAll(key)));
+  }
+
+  /** Gives everything that Zeef draws the look of this website. Only touches the page when something changed. */
+  function useColors(el) {
+    const now = Z.blend(el);
+    if (colors.textContent !== now) colors.textContent = now;
+    if (!colors.isConnected) (document.head || document.documentElement).append(colors);
   }
 
   /** Updates the number on the toolbar button, only when it changed. */

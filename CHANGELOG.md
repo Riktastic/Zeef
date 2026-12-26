@@ -1,5 +1,9 @@
 # Changes
 
+## 0.26.0
+- Everything Zeef draws takes the background, text colour and letters of the website. A bar is now dark on a dark website, also when your computer is in light mode.
+- The "AI" mark and the messages at the bottom use the same quiet colours. Blurred posts have round corners.
+
 ## 0.25.1
 - Repair: with *Remove*, removed videos no longer leave holes on YouTube's home page. The next videos move up.
 

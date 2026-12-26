@@ -39,6 +39,7 @@ const files = [
     'sites/update.js',
     'checks/evidence.js',
     'anywhere/generators.js',
+    'page/blend.js',
     'page/note.js',
     'page/report.js',
     'sites/social/page.js',

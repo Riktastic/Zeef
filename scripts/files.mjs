@@ -27,6 +27,7 @@ export const PAGE = [
   'checks/text/judge.js',
   'checks/voice/score.js',
   'checks/marks/pixels.js',
+  'page/blend.js',
   'page/note.js',
   'page/report.js',
   // what only one kind of website needs
