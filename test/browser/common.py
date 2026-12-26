@@ -67,6 +67,11 @@ def chromium(folder, serve=None, args=(), language='en'):
         if serve:
             browser.route(re.compile('^https?://'), serve)
         background = browser.service_workers[0] if browser.service_workers else browser.wait_for_event('serviceworker')
+        # Installing opens the welcome page. Wait for it, or on a slow computer it takes the front spot in the middle of a test.
+        for _ in range(100):
+            if any('options.html' in page.url for page in browser.pages):
+                break
+            browser.pages[0].wait_for_timeout(100)
         yield browser, background
         browser.close()
 
