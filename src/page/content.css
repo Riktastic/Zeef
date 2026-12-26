@@ -22,6 +22,10 @@ html:not([data-zeef-pick]) [data-zeef='hide'] {
   display: none !important;
 }
 
+/* What Zeef draws stays inside the post. Without this it would also cover menus and search suggestions of the website. */
+html:not([data-zeef-pick]) :is([data-zeef='bar'], [data-zeef='blur'], [data-zeef='icon'], [data-zeef-guess]) {
+  isolation: isolate !important;
+}
 html:not([data-zeef-pick]) [data-zeef-lift] {
   position: relative !important;
 }

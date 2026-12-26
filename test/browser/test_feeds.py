@@ -97,6 +97,14 @@ with chromium(extension(), serve) as (c, sw):
     pg.evaluate('document.querySelector("#aio").closest("[data-zeef]").click()')
     pg.wait_for_timeout(300)
     ok('and a click shows the post', not st('#aio p'))
+    # A menu of the website, such as search suggestions, must stay on top of everything that Zeef draws.
+    menu = '''() => { const at = document.querySelector('[data-zeef]').getBoundingClientRect(), m = document.createElement('div');
+      m.id = 'menu'; m.style.cssText = `position:absolute;z-index:2;background:#fff;left:0;top:${at.top + scrollY}px;width:100%;height:${at.height}px`;
+      document.body.prepend(m); const top = document.elementFromPoint(at.left + 40, at.top + at.height / 2)?.id; m.remove(); return top }'''
+    for look in ('bar', 'blur', 'icon'):
+        put({'mode': look})
+        go('www.google.com/search?q=x')
+        ok(f'look "{look}": a menu of the website stays on top', pg.evaluate(menu) == 'menu', pg.evaluate(menu))
     put({'mode': 'icon'})
     go('www.google.com/search?q=x')
     ok(

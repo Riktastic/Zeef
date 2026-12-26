@@ -1,5 +1,8 @@
 # Changes
 
+## 0.24.1
+- Repair: a blurred or folded AI answer no longer covers the menus and search suggestions of the website.
+
 ## 0.24.0
 - Zeef is now officially in beta.
 - Privacy: a page under *More* that says when Zeef uses the internet and what it saves, a switch to never use the internet by itself, and a button that deletes everything.
