@@ -17,12 +17,12 @@
 <header class="hero">
   <nav aria-label="Zeef">
     <a class="logo" href="#top" id="top"><img src="logo.svg" alt="" width="40" height="40">Zeef</a>
-    <a href="#finds">What it finds</a><a href="#limits">Limits</a><a href="#install">Install</a><a href="https://github.com/Riktastic/Zeef">GitHub</a>
+    <a href="#finds">What it finds</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="https://github.com/Riktastic/Zeef">GitHub</a>
   </nav>
   <div class="intro">
     <h1>A sieve for the internet</h1>
     <p>Posts, videos and answers made by AI can look real and still be wrong. Zeef takes them out while you browse. It’s free, open source, and works on your own device.</p>
-    <p class="go"><a class="main" href="#install">Install Zeef</a><a href="#stage">Try it here first</a></p>
+    <p class="go"><a class="main" href="#install">Install the beta</a><a href="#stage">Try it here first</a></p>
   </div>
 
   <!-- The live demo. "popup" is replaced by the popup of the extension; see scripts/website.mjs. -->
@@ -67,34 +67,30 @@
     </dl>
   </section>
 
-  <section class="blue">
-    <div class="wrap two-parts">
-      <div><h2>Not against AI</h2><p>Zeef leaves AI tools alone, such as ChatGPT. Do you use Gemini, Copilot or Grok yourself? Choose it once, and Zeef keeps its answers. It only takes out what others publish as if a person made it.</p></div>
-      <div><h2>Nothing leaves your device</h2><p>There is no account, no server of ours and no tracking. Zeef downloads public lists once a day and compares them on your own computer or phone.</p></div>
+  <section id="privacy" class="blue">
+    <div class="wrap">
+      <h2>Everything stays on your device</h2>
+      <p class="lead">Zeef has no server, no account and no tracking. Nobody can see what you watch, read or hide, and that includes the maker of Zeef.</p>
+      <div class="three">
+        <div><h3>No server needed</h3><p>Posts, pictures, texts and voices are checked on your own computer or phone. What you see there never goes to us or anybody else.</p></div>
+        <div><h3>Few downloads</h3><p>Once a day Zeef gets new lists from GitHub. You can switch that off, and then Zeef doesn’t use the internet by itself at all.</p></div>
+        <div><h3>Yours to delete</h3><p>See everything Zeef saved, and delete it with one button. In private windows it saves nothing by itself.</p></div>
+      </div>
+      <p><a href="https://github.com/Riktastic/Zeef/blob/main/PRIVACY.md">Read every connection that Zeef makes</a></p>
     </div>
   </section>
 
-  <section id="limits" class="wrap">
-    <h2>What it can’t do</h2>
-    <div class="limits">
-      <p class="big"><b>56%</b> of AI voices recognised, in short samples from voice generators it learned from</p>
-      <p class="big"><b>0 of 60</b> recorded business calls with real people wrongly called AI</p>
-      <ul>
-        <li>AI without a label, a tag or a place on a list usually stays visible.</li>
-        <li>Popular paid voices, such as those of ElevenLabs, were not tested.</li>
-        <li>Lists are made by people and can be wrong. One click shows somebody again, for good.</li>
-        <li>On phones, listening for AI voices starts switched off, because it costs battery.</li>
-      </ul>
-    </div>
-    <p><a href="https://github.com/Riktastic/Zeef/blob/main/docs/voice.md">See how we tested</a></p>
+  <section class="wrap">
+    <h2>Not against AI</h2>
+    <p class="lead">Zeef leaves AI tools alone, such as ChatGPT. Do you use Gemini, Copilot or Grok yourself? Choose it once, and Zeef keeps its answers. It only takes out what others publish as if a person made it.</p>
   </section>
 
   <section id="install" class="sheet-band">
     <div class="wrap">
-      <h2>Install Zeef</h2>
-      <p class="lead">Zeef isn’t in the stores yet, so it takes a few more clicks than usual. <a href="https://github.com/Riktastic/Zeef/releases">Get the file for your browser</a> first.</p>
+      <h2>Install the beta</h2>
+      <p class="lead"><b>Zeef is in beta.</b> It works, but you can still find mistakes, and we’d like to <a href="https://github.com/Riktastic/Zeef/issues">hear about them</a>. It isn’t in the stores yet, so it takes a few more clicks than usual. <a href="https://github.com/Riktastic/Zeef/releases">Get the file for your browser</a> first.</p>
       <div class="ways">
-        <div><h3>Edge or Chrome</h3><ol><li>Unzip the file in a folder that you will keep.</li><li>Open <code>edge://extensions</code> or <code>chrome://extensions</code>.</li><li>Switch on <b>Developer mode</b>.</li><li>Choose <b>Load unpacked</b> and pick the folder.</li></ol></div>
+        <div><h3>Chrome, Edge, Brave, Opera, Vivaldi</h3><ol><li>Unzip the file in a folder that you will keep.</li><li>Open <code>chrome://extensions</code>. Your browser changes the address by itself.</li><li>Switch on <b>Developer mode</b>.</li><li>Choose <b>Load unpacked</b> and pick the folder.</li></ol></div>
         <div><h3>Firefox</h3><ol><li>Open <code>about:debugging#/runtime/this-firefox</code>.</li><li>Choose <b>Load Temporary Add-on</b> and pick the file.</li></ol><p>Firefox forgets it when you close the browser, until Zeef is in the Firefox store.</p></div>
         <div><h3>Android</h3><p>Zeef is made for Firefox on Android too. You can install it there once it is in the Firefox store.</p></div>
       </div>

@@ -102,13 +102,13 @@
     "message": "Sommige berichten, video’s en antwoorden zijn door AI gemaakt en kunnen onjuiste informatie bevatten die echt lijkt. Zeef verbergt ze vanaf nu voor je."
   },
   "welcomePrivate": {
-    "message": "Zeef verzamelt niets over jou."
+    "message": "Alles blijft op dit apparaat: geen account, geen tracking, geen server."
   },
   "welcomeFind": {
     "message": "Je vindt Zeef rechtsboven in je browser. Zie je hem niet? Klik op het puzzelstukje en dan op de punaise of het oogje naast Zeef."
   },
   "welcomeFindPhone": {
-    "message": "Je vindt Zeef in het menu van Firefox, onder Extensies."
+    "message": "Je vindt Zeef in het menu van je browser, onder Extensies."
   },
   "welcomeDone": {
     "message": "Klaar"
@@ -1165,5 +1165,47 @@
   },
   "helpGithub": {
     "message": "Zeef op GitHub"
+  },
+  "navPrivacy": {
+    "message": "Privacy"
+  },
+  "privacyShort": {
+    "message": "Alles blijft op dit apparaat"
+  },
+  "privacyText": {
+    "message": "Zeef heeft geen server, geen account en geen tracking. Niemand kan zien wat je bekijkt, leest of verbergt, ook de maker van Zeef niet."
+  },
+  "privacyNet": {
+    "message": "Wanneer gebruikt Zeef internet?"
+  },
+  "privacyNetLists": {
+    "message": "Eén keer per dag, om nieuwe lijsten en regels voor websites te downloaden van GitHub. GitHub ziet dan je IP-adres, zoals bij elke download, en niets over jou."
+  },
+  "privacyNetYoutube": {
+    "message": "Op YouTube, om aan YouTube zelf te vragen van welk kanaal een video is. Zonder je account."
+  },
+  "privacyNetPictures": {
+    "message": "Als je een foto controleert, of Zeef de foto’s in je tijdlijn laat controleren. Zeef downloadt de foto dan opnieuw van dezelfde website, zonder je account."
+  },
+  "offline": {
+    "message": "Niet uit zichzelf internet gebruiken"
+  },
+  "offlineText": {
+    "message": "Geen dagelijkse updates, geen vragen aan YouTube en geen controle van foto’s in je tijdlijn. Zeef mist dan meer. Met de knop kun je nog wel updaten."
+  },
+  "privacyWindows": {
+    "message": "Privévensters"
+  },
+  "privacyWindowsText": {
+    "message": "Zeef werkt daar alleen als je dat in je browser toestaat. Het bewaart dan niets uit zichzelf: geen statistieken, video’s of stemmen."
+  },
+  "deleteAll": {
+    "message": "Alles verwijderen wat Zeef bewaart"
+  },
+  "deleteAllSure": {
+    "message": "Alle instellingen, lijsten, statistieken en alles wat je hebt gemarkeerd verwijderen? Dit kun je niet terugdraaien."
+  },
+  "privacyMore": {
+    "message": "Lees alles over privacy"
   }
 }

@@ -52,14 +52,16 @@ const handlers = {
   },
   /** A picture from a feed. One at a time, and never without the permission you gave in the settings. */
   look({ url }) {
-    const job = looking.then(async () => ((await api.permissions.contains({ origins: [new URL(url).origin + '/*'] })) ? look(url) : null));
+    const job = looking.then(async () =>
+      !(await Z.read('offline')).offline && (await api.permissions.contains({ origins: [new URL(url).origin + '/*'] })) ? look(url) : null
+    );
     looking = job.catch(() => {});
     return job;
   },
   /** Does this picture from a feed have a pattern of Google or OpenAI? Never used to hide anything. */
   pattern({ url }) {
     const job = searching.then(async () => {
-      if (!(await api.permissions.contains({ origins: [new URL(url).origin + '/*'] }))) return null;
+      if ((await Z.read('offline')).offline || !(await api.permissions.contains({ origins: [new URL(url).origin + '/*'] }))) return null;
       if (Z.findPattern) return Z.findPattern(url); // Firefox
       await openEngine();
       return chrome.runtime.sendMessage({ type: 'engine-pattern', url }); // Edge
@@ -131,7 +133,7 @@ const handlers = {
   /** Nothing found on a page that should have posts: a mark on the button, also after the message is closed. */
   async broken(_msg, sender) {
     if (sender.tab) await api.action.setBadgeText({ tabId: sender.tab.id, text: '!' }).catch(() => {});
-    refreshRules(); // perhaps the repair is already there
+    update(); // perhaps the repair is already there
     return true;
   },
   async count({ count }, sender) {
@@ -140,8 +142,12 @@ const handlers = {
   }
 };
 
-api.runtime.onMessage.addListener((msg, sender, reply) => {
+/** What Zeef saves without being asked. In a private window it doesn't. What somebody hides or marks there is still saved. */
+const BY_ITSELF = ['tally', 'aiVideo', 'heard'];
+
+function onMessage(msg, sender, reply) {
   if (!Object.hasOwn(handlers, msg.type)) return; // not for us
+  if (sender.tab?.incognito && BY_ITSELF.includes(msg.type)) return; // nothing about a private window is saved
   const run = async () => handlers[msg.type](msg, sender);
   const changes = [
     'heard',
@@ -163,7 +169,8 @@ api.runtime.onMessage.addListener((msg, sender, reply) => {
     reply(msg.type === 'hear' ? { error: String(e?.message || e) } : null);
   });
   return true; // the answer comes later
-});
+}
+api.runtime.onMessage.addListener(onMessage);
 
 /* ---------- checking every page (off by default) ---------- */
 
@@ -223,10 +230,15 @@ async function markFromMenu({ menuItemId: what, selectionText = '' }, tabId) {
 
 /* ---------- browser events ---------- */
 
+/** Downloads the lists and the site rules, unless somebody doesn't want Zeef to use the internet by itself. */
+async function update() {
+  if ((await Z.read('offline')).offline) return;
+  await Promise.all([refresh(), refreshRules()]);
+}
+
 api.storage.onChanged.addListener(c => {
   if (c.blocked || c.allowed || c.heard || c.community || c.artists || c.listText || c.listArtists) sets = null;
-  if (c.community?.newValue === true || c.artists?.newValue === true || c.filterLists) refresh();
-  if (c.autoRules?.newValue === true) refreshRules();
+  if ([c.community, c.artists, c.autoRules].some(x => x?.newValue === true) || c.offline?.newValue === false || c.filterLists) update();
   if (c.knownImages) known = null;
   if (c.synthid) syncSynthid().catch(e => console.warn('Zeef: the menu could not be changed.', e));
   if (c.everyPage) syncEveryPage().catch(e => console.warn('Zeef: checking every page could not be changed.', e));
@@ -267,8 +279,7 @@ api.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
   });
   daily();
   api.action.setBadgeBackgroundColor({ color: '#1b4f9c' });
-  refresh();
-  refreshRules();
+  update();
   syncEveryPage().catch(e => console.warn('Zeef:', e)); // an update removes registered scripts
   // Until 0.17 the slider also switched the title check on. Nobody chose it, so it goes off once.
   if (reason === 'update' && previousVersion && previousVersion.localeCompare('0.17', 'en', { numeric: true }) < 0)
@@ -277,19 +288,13 @@ api.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
 });
 const daily = () => api.alarms.create('refresh', { periodInMinutes: 24 * 60 });
 api.alarms.onAlarm.addListener(a => {
-  if (['refresh', 'retry'].includes(a.name)) {
-    refresh();
-    refreshRules();
-  }
+  if (['refresh', 'retry'].includes(a.name)) update();
 });
 // Browsers may lose an alarm when they close. A computer that was off for days also gets a new list right away.
 api.runtime.onStartup.addListener(async () => {
   if (!(await api.alarms.get('refresh'))) daily();
   const { listInfo } = await api.storage.local.get('listInfo');
-  if (!(Date.now() - listInfo?.at < 2 * 24 * 3600 * 1000)) {
-    refresh();
-    refreshRules();
-  }
+  if (!(Date.now() - listInfo?.at < 2 * 24 * 3600 * 1000)) update();
 });
 api.contextMenus?.onClicked.addListener(async (info, tab) => {
   if (info.menuItemId === 'synthid') return openSynthid(info.srcUrl, info.pageUrl);

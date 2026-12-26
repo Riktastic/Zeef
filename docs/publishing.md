@@ -2,7 +2,7 @@
 
 ## Which edition?
 
-`npm run package` makes four files in `release/`:
+`npm run package` makes the files in `release/`:
 
 | Edition | Size | For |
 |---|---|---|
@@ -18,7 +18,7 @@ The list of AI channels (AiSList) is for non-commercial use only. Zeef must stay
 1. Push to `main`. GitHub runs the tests.
 2. `package.json` has your project under `zeef.github`. Installed copies download `rules.json` from there, so **that only works when the repository is public**.
 3. Protect `main` (*Settings*, *Rules*): that file reaches every user.
-4. To release: describe the version in `CHANGELOG.md`, raise `version` in `package.json`, and push a tag such as `v0.10.0`. GitHub makes a release with the four files.
+4. To release: describe the version in `CHANGELOG.md`, raise `version` in `package.json`, and push a tag such as `v0.10.0`. GitHub makes a release with all files.
 
 ## The website
 
@@ -37,23 +37,47 @@ The automatic tests use small copies of each site. They can't notice that a site
 - [ ] The popup and settings on an Android phone
 - [ ] Only the complete edition: an AI voice pauses the video, a real voice doesn't, and the sound is never interrupted
 
-## Edge
+## The stores
 
-1. Register at <https://partner.microsoft.com/dashboard/microsoftedge>.
-2. Upload `zeef-edge-<version>-without-voice.zip`.
-3. Copy the texts, permission answers and pictures from [`store/`](../store/listing.md).
+First make the repository public: the privacy policy, the rules that repair websites and the links to GitHub need that. Then run `npm run package`. The texts, answers and pictures are in [`store/`](../store/listing.md). Start with the edition **without-voice**.
 
-## Firefox, including Android
+| Store | Also for | File | Account |
+|---|---|---|---|
+| [Chrome Web Store](https://chrome.google.com/webstore/devconsole) | Brave, Vivaldi and other browsers based on Chromium | `zeef-chromium-…-without-voice.zip` | Google, with a small payment once |
+| [Edge Add-ons](https://partner.microsoft.com/dashboard/microsoftedge) | | the same file | Microsoft, free |
+| [Opera add-ons](https://addons.opera.com/developer/) | Opera GX | the same file | Opera, free |
+| [Firefox Add-ons](https://addons.mozilla.org/developers/) | Firefox on Android | `zeef-firefox-…-without-voice.zip` | Mozilla, free |
+| [App Store](https://appstoreconnect.apple.com/) | Mac, iPhone, iPad | `zeef-safari-…-without-voice.zip` | Apple Developer Program, paid every year |
+
+`test/unit/privacy.test.js` checks the rules of the stores that a computer can check: the length of names and descriptions, the icons, the permissions, and that no text names another browser, which Edge doesn't allow.
+
+### Chrome
+
+Fill in *Store listing*, *Privacy* and *Distribution*. The small tile (440 × 280) is needed too. Choose the visibility *Unlisted* for a beta that only people with the link can install.
+
+### Edge
+
+Under *Availability* you can hide the extension from search while it is a beta. Every language in the package needs a description and a logo of 300 × 300.
+
+### Opera
+
+People who can't wait can install Zeef from the Chrome Web Store in Opera too. The review is by hand and can take long.
+
+### Firefox, including Android
 
 Firefox only keeps add-ons that Mozilla signed.
 
-1. Sign in at <https://addons.mozilla.org/developers/> and submit `zeef-firefox-<version>-without-voice.zip`.
-2. Choose **On this site** to list it publicly. That's also the way to Android.
-3. Tick **Firefox for Android** only after you tested on a real phone.
-4. Mozilla asks whether the code was changed by a tool. Answer **no**: the files are copied as they are. The files in `vendor/` are unchanged files from their makers. The source of `kernel.wasm` is next to it, with the command that builds it.
+1. Choose **On this site** to list it publicly. That's also the way to Android.
+2. Tick **Firefox for Android** only after you tested on a real phone.
+3. Mozilla asks whether the code was changed by a tool. Answer **no**: the files are copied as they are. The files in `vendor/` are unchanged files from their makers. The source of `kernel.wasm` is next to it, with the command that builds it.
 
 `npm run lint:firefox` runs Mozilla's own check first. It should report 0 errors.
 
-## Chrome
+### Safari
 
-The Edge file also works in Chrome. The same texts can be used at <https://chrome.google.com/webstore/devconsole>.
+**Not tested yet.** The package follows Apple's rules on paper, but nobody has run it in Safari. Test it before you offer it to anyone.
+
+1. Make an app record in App Store Connect.
+2. Upload the zip with the [Safari Web Extension Packager](https://developer.apple.com/documentation/safariservices/packaging-and-distributing-safari-web-extensions-with-app-store-connect). This needs no Mac.
+3. Try it yourself with TestFlight, on a Mac and an iPhone, with the checklist above.
+4. Only then send it in for review.

@@ -1,5 +1,12 @@
 # Changes
 
+## 0.24.0
+- Zeef is now officially in beta.
+- Privacy: a page under *More* that says when Zeef uses the internet and what it saves, a switch to never use the internet by itself, and a button that deletes everything.
+- Privacy: in a private window Zeef no longer saves statistics, labelled videos or voices.
+- One file for Chrome, Edge, Brave, Opera and Vivaldi (`zeef-chromium`), and a first file for Safari that still has to be tested.
+- New tests watch all network traffic, and check the rules of the stores.
+
 ## 0.23.0
 - The four choices for AI posts each have a small drawing of what you will see.
 - Experiment: looks for the invisible patterns of Google and OpenAI by itself in the pictures of your feed, and puts a mark on the post. Off until you switch it on, and it never hides anything.

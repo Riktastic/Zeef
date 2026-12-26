@@ -320,6 +320,16 @@ Zeef.settings = async function () {
     () => showModel(false)
   );
 
+  /* ---------- privacy ---------- */
+  $('policy').href = `https://github.com/${Z.GITHUB}/blob/main/PRIVACY.md`;
+  $('deleteAll').onclick = async () => {
+    if (!confirm(t('deleteAllSure'))) return;
+    await Z.textModel.remove().catch(() => false);
+    await api.permissions.remove(ALL).catch(() => false);
+    await Promise.all([api.storage.local.clear(), api.storage.session?.clear()]);
+    location.reload();
+  };
+
   /* ---------- help and ideas ---------- */
   // "GITHUB" comes from package.json, see scripts/build.mjs. The forms are in .github/ISSUE_TEMPLATE.
   $('help').hidden = !Z.GITHUB;

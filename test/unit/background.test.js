@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { BACKGROUND_EDGE } = require('../../scripts/files.mjs');
+const { BACKGROUND_CHROMIUM } = require('../../scripts/files.mjs');
 
 /** Starts lists.js the way a browser does. "net" answers downloads: a text, or an Error. */
 function start(net, saved = {}) {
@@ -39,7 +39,7 @@ function start(net, saved = {}) {
   };
   const world = vm.createContext({ browser, fetch, console: { warn() {} }, AbortSignal, URL, structuredClone });
   // Everything up to lists.js, in the real order. "config.js" only exists after a build.
-  const files = BACKGROUND_EDGE.slice(1, BACKGROUND_EDGE.indexOf('background/lists.js') + 1);
+  const files = BACKGROUND_CHROMIUM.slice(1, BACKGROUND_CHROMIUM.indexOf('background/lists.js') + 1);
   for (const file of files) vm.runInContext(fs.readFileSync(path.join(__dirname, '../../src', file), 'utf8'), world);
   return { saved, alarms, run: script => vm.runInContext(script, world) };
 }

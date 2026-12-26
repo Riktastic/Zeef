@@ -102,13 +102,13 @@
     "message": "Some posts, videos and answers are made by AI and can contain false information that looks real. From now on, Zeef hides them for you."
   },
   "welcomePrivate": {
-    "message": "Zeef doesn’t collect anything about you."
+    "message": "Everything stays on this device: no account, no tracking, no server."
   },
   "welcomeFind": {
     "message": "You’ll find Zeef at the top right of your browser. Don’t see it? Click the puzzle piece and then the pin or eye next to Zeef."
   },
   "welcomeFindPhone": {
-    "message": "You’ll find Zeef in the Firefox menu, under Extensions."
+    "message": "You’ll find Zeef in the menu of your browser, under Extensions."
   },
   "welcomeDone": {
     "message": "Done"
@@ -1165,5 +1165,47 @@
   },
   "helpGithub": {
     "message": "Zeef on GitHub"
+  },
+  "navPrivacy": {
+    "message": "Privacy"
+  },
+  "privacyShort": {
+    "message": "Everything stays on this device"
+  },
+  "privacyText": {
+    "message": "Zeef has no server, no account and no tracking. Nobody can see what you watch, read or hide, and that includes the maker of Zeef."
+  },
+  "privacyNet": {
+    "message": "When does Zeef use the internet?"
+  },
+  "privacyNetLists": {
+    "message": "Once a day, to download new lists and website rules from GitHub. GitHub then sees your IP address, as with every download, and nothing about you."
+  },
+  "privacyNetYoutube": {
+    "message": "On YouTube, to ask YouTube itself which channel made a video. Without your account."
+  },
+  "privacyNetPictures": {
+    "message": "When you check a picture, or let Zeef check the pictures in your feed. Zeef then downloads the picture again from the same website, without your account."
+  },
+  "offline": {
+    "message": "Don’t use the internet by itself"
+  },
+  "offlineText": {
+    "message": "No daily updates, no questions to YouTube and no checks of pictures in your feed. Zeef then misses more. You can still update with the button."
+  },
+  "privacyWindows": {
+    "message": "Private windows"
+  },
+  "privacyWindowsText": {
+    "message": "Zeef only works there if you allow it in your browser. It then saves nothing by itself: no statistics, videos or voices."
+  },
+  "deleteAll": {
+    "message": "Delete everything Zeef saved"
+  },
+  "deleteAllSure": {
+    "message": "Delete all settings, lists, statistics and everything you marked? You can’t undo this."
+  },
+  "privacyMore": {
+    "message": "Read everything about privacy"
   }
 }

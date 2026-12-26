@@ -946,3 +946,23 @@ a.button {
 #help .two {
   margin-top: 14px;
 }
+
+/* What happens with your data. */
+.points {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.points li + li {
+  margin-top: 6px;
+}
+#private {
+  padding: 2px 18px 6px;
+  background: var(--sheet);
+  text-align: center;
+}
+#private button {
+  padding: 8px 4px;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 500;
+}

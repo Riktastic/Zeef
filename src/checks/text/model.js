@@ -19,7 +19,7 @@
     const control = new AbortController();
     let timer = setTimeout(() => control.abort(), QUIET);
     try {
-      const r = await fetch(SOURCE + file.name, { credentials: 'omit', signal: control.signal });
+      const r = await fetch(SOURCE + file.name, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: control.signal });
       if (!r.ok) throw new Error(`The server answered ${r.status}.`);
       const bytes = new Uint8Array(file.size),
         reader = r.body.getReader();

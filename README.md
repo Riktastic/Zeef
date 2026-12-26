@@ -1,10 +1,12 @@
 # Zeef
 
-**Hides AI-made videos, posts and answers while you browse.** For Microsoft Edge (and Chrome), Firefox, and Firefox on Android.
+**Hides AI-made videos, posts and answers while you browse.** For Chrome, Edge, Brave, Opera, Vivaldi, Firefox, and Firefox on Android.
+
+> **Beta.** Zeef works, but you can still find mistakes. Please [report them](../../issues/new/choose).
 
 AI-made content can contain false information that looks real. Zeef (Dutch for *sieve*) takes it out of your feeds, so more of what you read and hear comes from people. It isn't against AI tools: it leaves them alone and only filters what they publish as information.
 
-Everything is checked on your own device. There is no account, no server and no tracking.
+**Everything stays on your device.** There is no account, no server, no tracking and no adverts, and nothing about you is ever sent. [Privacy](PRIVACY.md) names every connection that Zeef makes, and automatic tests watch them.
 
 [Install](#install) | [Use](#use) | [What it can't do](#what-it-cant-do) | [If something goes wrong](#if-something-goes-wrong) | [How it works](#how-it-works) | [Libraries and sources](#libraries-and-sources) | [For developers](#for-developers)
 
@@ -46,9 +48,9 @@ Zeef speaks English, Dutch, German, French and Spanish, and follows the language
 
 Zeef isn't in the stores yet. Download the file for your browser from the *Releases* page.
 
-**Edge or Chrome**
-1. Unzip `zeef-edge-<version>.zip` in a folder you will keep.
-2. Open `edge://extensions` and turn on **Developer mode**.
+**Chrome, Edge, Brave, Opera or Vivaldi**
+1. Unzip `zeef-chromium-<version>.zip` in a folder you will keep.
+2. Open `chrome://extensions` (your browser changes the address by itself) and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder.
 
 **Firefox on a computer**
@@ -57,7 +59,7 @@ Zeef isn't in the stores yet. Download the file for your browser from the *Relea
 
 Firefox removes temporary add-ons when it closes. To keep Zeef, and to use it on Android, it must be signed by Mozilla first. See [Publishing](docs/publishing.md).
 
-Zeef needs Firefox 149 or newer, or Edge/Chrome 116 or newer.
+Zeef needs Firefox 149 or newer, or a browser based on Chromium 116 or newer. There is also a file for **Safari**, which still has to be tested: see [Publishing](docs/publishing.md).
 
 ## Use
 
@@ -80,7 +82,7 @@ Zeef's button opens a small window:
 | Blocking | Move the slider, choose what happens to AI posts, or switch each check on or off yourself |
 | Database | Search everything Zeef saved and the downloaded lists, see why something is hidden, and remove it. Also the statistics |
 | Give back | Suggest what you hid to the makers of the lists, or report a mistake on a list |
-| More | Updates, experiments (computers only), filter lists made for uBlock Origin, extra words to look for, and links to suggest an idea or report a problem |
+| More | Privacy, updates, experiments (computers only), filter lists made for uBlock Origin, extra words to look for, and links to suggest an idea or report a problem |
 
 On a computer you can also right-click a video, post, picture or selected text to add it to your database, and a channel or account to hide it.
 
@@ -200,7 +202,7 @@ Everything else is written for Zeef and uses no framework. The recordings used f
 You need [Node.js](https://nodejs.org) 22.2 or newer. The extension itself has no dependencies; `npm install` only fetches the tools that check the code.
 
 ```bash
-npm run build           # writes dist/edge and dist/firefox
+npm run build           # writes dist/chromium, dist/firefox and dist/safari
 npm test                # quick tests
 npm run website         # writes the website with the live demo to dist/website
 npm run package         # makes the files for the stores, in release/
@@ -214,7 +216,7 @@ npm run package         # makes the files for the stores, in release/
 | [Voices](docs/voice.md) | The voice check and its measurements |
 | [Pictures and texts](docs/images.md) | Marks, fingerprints and their measurements |
 | [Written text](docs/text.md) | The optional text check and its measurements |
-| [Publishing](docs/publishing.md) | GitHub, Firefox and Edge stores |
+| [Publishing](docs/publishing.md) | GitHub, the website and the stores of all browsers |
 | [Store texts](store/listing.md) | Descriptions, permission answers and screenshots for the stores |
 | [Security](SECURITY.md) | Reporting a leak, and what protects users |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each version |

@@ -38,9 +38,9 @@ def shot(page, name, **options):
 
 
 def extension(change=None, all_sites=False):
-    """A copy of dist/edge. "change" may damage it. "all_sites" gives the permission that a test can't click on."""
+    """A copy of dist/chromium. "change" may damage it. "all_sites" gives the permission that a test can't click on."""
     folder = os.path.join(tempfile.mkdtemp(), 'zeef')
-    shutil.copytree('dist/edge', folder)
+    shutil.copytree('dist/chromium', folder)
     if change:
         change(folder)
     if all_sites:

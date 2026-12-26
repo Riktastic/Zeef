@@ -21,6 +21,7 @@
     aiText: false, // experimental: guess whether a text was written by AI; on after the model is downloaded
     synthid: false, // experimental: help with checking a picture on Google's SynthID website
     synthidFeed: false, // experimental: also look for those patterns in the pictures of a feed; needs an extra permission
+    offline: false, // never use the internet by itself: no daily updates, no questions to YouTube, no pictures of a feed
     everyPage: false, // check the text of every page; needs an extra permission
     trustedSites: [], // websites whose text is not checked automatically
     autoRules: true, // download newer site rules once a day
@@ -91,7 +92,12 @@
 
   /** Downloads something. Gives up after a while: a server that never answers must not keep other work waiting. */
   async function download(url, seconds = 30, options = {}) {
-    const r = await fetch(url, { credentials: 'omit', signal: AbortSignal.timeout(seconds * 1000), ...options });
+    const r = await fetch(url, {
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      signal: AbortSignal.timeout(seconds * 1000),
+      ...options
+    });
     if (!r.ok) throw new Error(`The server answered ${r.status}.`);
     return r;
   }

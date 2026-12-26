@@ -8,7 +8,7 @@ Only the newest version gets repairs.
 
 ## What protects users
 
-- **No remote code.** Everything that runs is in the download. The two files Zeef downloads are data, and are checked before use.
+- **No remote code.** Everything that runs is in the download. What Zeef downloads is data, and is checked before use. `test/unit/privacy.test.js` refuses code that could send something.
 - **`rules.json` can only say where to look.** `src/sites/update.js` refuses the whole file when it has anything else, and refuses selectors that could turn into other CSS. The worst a bad file can do is hide too much or too little.
 - **Text from web pages never becomes HTML.** Zeef only uses `textContent`.
 - **Few permissions.** Access to all websites is optional, and is only asked when you use something that needs it. See [PRIVACY.md](PRIVACY.md).

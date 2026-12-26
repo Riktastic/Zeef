@@ -18,6 +18,7 @@ TESTS = [
     ('database', True, ''),
     ('stats', True, ''),
     ('share', True, ''),
+    ('privacy', True, ''),
     ('settings', True, ''),
     ('report', True, ''),
     ('failures', True, ''),

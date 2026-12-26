@@ -410,37 +410,21 @@ dd {
   background: var(--deep);
   color: #fff;
 }
-.two-parts {
+.blue a {
+  color: #fff;
+}
+.three {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 48px 72px;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 32px 56px;
+  margin: 44px 0 36px;
 }
-.two-parts p {
-  max-width: 52ch;
-  margin-top: 16px;
-  font-size: 19px;
+.three h3 {
+  font-size: 22px;
+  font-weight: 750;
 }
-.limits {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.6fr);
-  gap: 32px 48px;
-  margin: 36px 0 28px;
-}
-.big b {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--rim);
-  font-size: clamp(44px, 5.4vw, 68px);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-.limits ul {
-  margin: 0;
-  padding: 4px 0 0 20px;
-}
-.limits li + li {
-  margin-top: 10px;
+.three p {
+  margin-top: 6px;
 }
 .sheet-band {
   background: var(--page);
@@ -499,12 +483,6 @@ footer a + a {
     left: 24%;
     top: -30px;
   }
-  .limits {
-    grid-template-columns: 1fr 1fr;
-  }
-  .limits ul {
-    grid-column: 1 / -1;
-  }
 }
 @media (max-width: 600px) {
   .wrap {
@@ -544,9 +522,6 @@ footer a + a {
   #screen {
     height: 520px;
     padding: 14px 16px;
-  }
-  .limits {
-    grid-template-columns: 1fr;
   }
   footer a + a {
     margin-left: 0;

@@ -72,6 +72,11 @@ Zeef.popup = async function () {
     close();
   };
 
+  $('private').onclick = async () => {
+    await api.tabs.create({ url: api.runtime.getURL('ui/options.html#privacy') });
+    close();
+  };
+
   /* ---------- is this text written by AI? ---------- */
   $('check').onclick = async () => {
     const show = (...parts) => {

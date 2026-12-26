@@ -23,7 +23,7 @@
   /** The channel of a video. Returns '' at first; "found" is called when the answer arrives. */
   function ownerOf(id, found) {
     if (!id || owners.has(id)) return owners.get(id) || '';
-    if (refused) return '';
+    if (refused || Z.page.settings().offline) return '';
     owners.set(id, '');
     if (owners.size > MANY) owners.delete(owners.keys().next().value);
     waiting.push({ id, found });

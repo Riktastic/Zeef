@@ -102,13 +102,13 @@
     "message": "Certaines publications, vidéos et réponses sont créées par une IA et peuvent contenir de fausses informations qui semblent vraies. Désormais, Zeef les masque pour vous."
   },
   "welcomePrivate": {
-    "message": "Zeef ne collecte rien sur vous."
+    "message": "Tout reste sur cet appareil : pas de compte, pas de suivi, pas de serveur."
   },
   "welcomeFind": {
     "message": "Vous trouverez Zeef en haut à droite du navigateur. Vous ne le voyez pas ? Cliquez sur la pièce de puzzle, puis sur l’épingle ou l’œil à côté de Zeef."
   },
   "welcomeFindPhone": {
-    "message": "Vous trouverez Zeef dans le menu de Firefox, sous Extensions."
+    "message": "Vous trouverez Zeef dans le menu de votre navigateur, sous Extensions."
   },
   "welcomeDone": {
     "message": "Terminé"
@@ -1165,5 +1165,47 @@
   },
   "helpGithub": {
     "message": "Zeef sur GitHub"
+  },
+  "navPrivacy": {
+    "message": "Confidentialité"
+  },
+  "privacyShort": {
+    "message": "Tout reste sur cet appareil"
+  },
+  "privacyText": {
+    "message": "Zeef n’a ni serveur, ni compte, ni suivi. Personne ne peut voir ce que vous regardez, lisez ou masquez, pas même le créateur de Zeef."
+  },
+  "privacyNet": {
+    "message": "Quand Zeef utilise-t-il Internet ?"
+  },
+  "privacyNetLists": {
+    "message": "Une fois par jour, pour télécharger de nouvelles listes et règles de sites depuis GitHub. GitHub voit alors votre adresse IP, comme pour tout téléchargement, et rien sur vous."
+  },
+  "privacyNetYoutube": {
+    "message": "Sur YouTube, pour demander à YouTube quelle chaîne a fait une vidéo. Sans votre compte."
+  },
+  "privacyNetPictures": {
+    "message": "Quand vous vérifiez une image, ou laissez Zeef vérifier celles de votre fil. Zeef la télécharge alors à nouveau depuis le même site, sans votre compte."
+  },
+  "offline": {
+    "message": "Ne pas utiliser Internet de lui-même"
+  },
+  "offlineText": {
+    "message": "Pas de mises à jour quotidiennes, pas de questions à YouTube, pas de vérification des images du fil. Zeef en manque alors davantage. Le bouton de mise à jour fonctionne toujours."
+  },
+  "privacyWindows": {
+    "message": "Fenêtres privées"
+  },
+  "privacyWindowsText": {
+    "message": "Zeef n’y fonctionne que si vous l’autorisez dans le navigateur. Il n’enregistre alors rien de lui-même : ni statistiques, ni vidéos, ni voix."
+  },
+  "deleteAll": {
+    "message": "Supprimer tout ce que Zeef a enregistré"
+  },
+  "deleteAllSure": {
+    "message": "Supprimer tous les réglages, listes, statistiques et tout ce que vous avez marqué ? C’est définitif."
+  },
+  "privacyMore": {
+    "message": "Tout lire sur la confidentialité"
   }
 }

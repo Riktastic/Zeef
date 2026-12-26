@@ -92,7 +92,7 @@ test('knowledge about one website stays in its own folder', () => {
 
 test('every listed file exists, and every script is used somewhere', async () => {
   const lists = await import('../../scripts/files.mjs');
-  const listed = [...lists.PAGE, ...lists.EVERY_PAGE, ...lists.BACKGROUND_EDGE, ...lists.BACKGROUND_FIREFOX, ...lists.VOICE_ONLY];
+  const listed = [...lists.PAGE, ...lists.EVERY_PAGE, ...lists.BACKGROUND_CHROMIUM, ...lists.BACKGROUND_FIREFOX, ...lists.VOICE_ONLY];
   assert.deepStrictEqual(
     listed.filter(f => f !== 'config.js' && !fs.existsSync(path.join(ROOT, 'src', f))),
     []

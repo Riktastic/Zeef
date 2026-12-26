@@ -6,12 +6,12 @@ Thank you for helping. The most useful contributions are fixes in `src/sites/` w
 
 ```bash
 npm install          # tools that check the code, nothing for the extension itself
-npm run build        # writes dist/edge and dist/firefox
+npm run build        # writes dist/chromium and dist/firefox
 npm test             # unit tests, a few seconds
 npm run lint         # mistakes and layout; "npm run format" repairs the layout
 ```
 
-Load `dist/edge` in Edge (`edge://extensions`, **Load unpacked**), or `dist/firefox/manifest.json` in Firefox (`about:debugging`). After a change: build again and click *Reload*.
+Load `dist/chromium` in Edge (`edge://extensions`, **Load unpacked**), or `dist/firefox/manifest.json` in Firefox (`about:debugging`). After a change: build again and click *Reload*.
 
 ## Where things are
 

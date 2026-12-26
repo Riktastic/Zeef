@@ -1,12 +1,16 @@
-// Builds the extension: "npm run build" writes dist/edge and dist/firefox.
+// Builds the extension: "npm run build" writes dist/chromium, dist/firefox and dist/safari.
 //
 //   --without-voice   leaves out the voice check and its large model (see docs/publishing.md)
 //
-// The two browsers need slightly different manifests. All other files are the same, and nothing is minified.
+//   dist/chromium   Chrome, Edge, Brave, Opera and Vivaldi
+//   dist/firefox    Firefox, also on Android
+//   dist/safari     Safari on Mac, iPhone and iPad; without the voice check, and not tested yet
+//
+// The browsers need slightly different manifests. All other files are the same, and nothing is minified.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BACKGROUND_EDGE, BACKGROUND_FIREFOX, EVERY_PAGE, PAGE, VOICE_ONLY } from './files.mjs';
+import { BACKGROUND_CHROMIUM, BACKGROUND_FIREFOX, EVERY_PAGE, PAGE, VOICE_ONLY } from './files.mjs';
 import '../src/shared/settings.js';
 import '../src/checks/words.js';
 import '../src/sites/sites.js';
@@ -59,15 +63,18 @@ const base = {
   options_ui: { page: 'ui/options.html', open_in_tab: true },
   content_scripts: [{ matches, js: pageFiles, css: ['page/content.css'], run_at: 'document_start' }],
   // The voice check, the text check and the pattern check are WebAssembly, which the browser only runs with this permission.
-  content_security_policy: { extension_pages: "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" }
+  content_security_policy: {
+    extension_pages:
+      "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https: blob: data:; object-src 'none'; form-action 'none'"
+  }
 };
 
 const targets = {
-  edge: {
+  chromium: {
     ...base,
     permissions: [...base.permissions, 'offscreen'],
     minimum_chrome_version: '116',
-    background: { service_worker: 'background/edge.js' }
+    background: { service_worker: 'background/chromium.js' }
   },
   firefox: {
     ...base,
@@ -76,31 +83,38 @@ const targets = {
       gecko: { id: 'zeef@rik.blue', strict_min_version: '149.0', data_collection_permissions: { required: ['none'] } },
       gecko_android: { strict_min_version: '149.0' }
     }
+  },
+  safari: {
+    ...base,
+    content_scripts: [{ ...base.content_scripts[0], js: PAGE.filter(f => !VOICE_ONLY.includes(f)) }],
+    background: { scripts: BACKGROUND_FIREFOX, persistent: false },
+    browser_specific_settings: { safari: { strict_min_version: '17.0' } }
   }
 };
 
 /* ---------- writing ---------- */
 
 for (const [name, manifest] of Object.entries(targets)) {
+  const hasVoice = voice && name !== 'safari';
   const out = `dist/${name}`;
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   cpSync('src', out, { recursive: true });
-  if (!voice) for (const file of VOICE_ONLY) rmSync(`${out}/${file}`, { recursive: true });
+  if (!hasVoice) for (const file of VOICE_ONLY) rmSync(`${out}/${file}`, { recursive: true });
 
   // The licences of the libraries ask that their texts travel with every copy.
   for (const file of ['LICENSE', 'THIRD_PARTY.md', 'licenses']) cpSync(file, `${out}/${file}`, { recursive: true });
 
-  const config = { GITHUB: zeef.github || '', RULES_URL: rulesUrl, HAS_VOICE: voice, EVERY_PAGE };
+  const config = { GITHUB: zeef.github || '', RULES_URL: rulesUrl, HAS_VOICE: hasVoice, EVERY_PAGE };
   writeFileSync(
     `${out}/config.js`,
     `/* Made by scripts/build.mjs. */\nglobalThis.Zeef = Object.assign(globalThis.Zeef || {}, ${JSON.stringify(config, null, 2)});\n`
   );
-  if (name === 'edge')
+  if (name === 'chromium')
     writeFileSync(
-      `${out}/background/edge.js`,
-      `/* Made by scripts/build.mjs. */\nimportScripts(${BACKGROUND_EDGE.map(f => `'/${f}'`).join(', ')});\n`
+      `${out}/background/chromium.js`,
+      `/* Made by scripts/build.mjs. */\nimportScripts(${BACKGROUND_CHROMIUM.map(f => `'/${f}'`).join(', ')});\n`
     );
   writeFileSync(`${out}/manifest.json`, json(manifest));
-  console.log(`${out} is ready${voice ? '' : ' (without the voice check)'}`);
+  console.log(`${out} is ready${hasVoice ? '' : ' (without the voice check)'}`);
 }

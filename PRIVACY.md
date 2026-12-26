@@ -1,57 +1,62 @@
 # Privacy
 
-Zeef collects nothing and has no server.
+**Everything stays on your device.** Zeef has no server, no account, no tracking and no adverts. It collects nothing, sells nothing and shares nothing. Nobody can see what you watch, read or hide, and that includes the maker of Zeef.
 
-**Connections Zeef makes**
-- Once a day it downloads the lists of AI channels and AI artists from `raw.githubusercontent.com`. If that fails, it tries again every half hour. GitHub sees your IP address, as with any download. You can turn this off in the settings.
-- Once a day it downloads new site rules (`rules.json`) from this project on GitHub. You can turn this off in the settings.
-- YouTube doesn't always say in a list which channel made a video. Zeef then asks YouTube itself, without your login. YouTube already knows which videos it put on your page.
-- If you right-click an image and ask Zeef to check it, Zeef downloads that image again from the site it came from.
-- If you switch on "AI marks in pictures", Zeef downloads the pictures in your feed again from the same servers, without your login.
-- The experimental SynthID check downloads the picture you chose, from the site it came from, and checks it on your computer. If you also want Google's answer, **you** add the picture on Google's website, and Google receives it from you. Zeef sends nothing.
+You can check this yourself: all code is open, nothing in it is made unreadable, and [automatic tests](test/browser/test_privacy.py) watch every connection.
 
-- If you download the text check, it comes from `huggingface.co`, which then sees your IP address. After that the check needs no internet, and the texts stay on your computer.
+## When Zeef uses the internet
 
-- Once a day it downloads the filter lists under *More* from GitHub: Stevo's AI Blocklist, and any list you add yourself. You can remove them there.
+Every connection is a download. Zeef adds nothing about you, and sends no cookies, no login and not the address of the page you're on. The server at the other side sees your IP address, as with every download.
 
-**Shops and music**
+| When | From | What |
+|---|---|---|
+| Once a day (every half hour after a failure) | GitHub | The lists of AI channels and AI artists, the filter lists under *More*, and Zeef's own rules for websites |
+| On YouTube, when a list doesn't say whose video it is | YouTube itself | The name of the channel. YouTube already knows which videos it put on your page |
+| When you ask Zeef to check a picture | The website that shows the picture | The same picture again |
+| When you switch on a check of the pictures in your feed (off at first) | The same servers that show you the pictures | The same pictures again |
+| When you download the text model (off at first) | Hugging Face | The model, once. After that the check needs no internet |
 
-On Amazon, eBay, Spotify and YouTube Music, Zeef reads the page to find AI summaries and artists. What you buy, search or play isn't saved or sent.
+**Don't use the internet by itself**, under *Settings*, *More*, *Privacy*, stops the first two and the checks in your feed.
 
-**Sharing with the makers of the lists**
+Two things only happen when **you** do them: Google gets a picture if you add it on Google's own SynthID website, and the makers of the lists get a suggestion if you send it from the page *Give back*. What you post on GitHub is public.
 
-Zeef never shares anything by itself. On the page *Give back*, you choose one channel or artist and fill in a short form. Zeef then opens GitHub or your email program with that text, and **you** send it. What you post on GitHub is public. Zeef remembers which suggestions you opened, so it doesn't ask again.
+## What Zeef saves on your device
 
-**What stays on your device**
+You can see it under *Settings*, *Database*, and delete all of it with one button under *Settings*, *More*, *Privacy*.
 
-You can see and delete all of this in the settings, under *Database*.
+- Your settings and lists, including the accounts, channels and artists you hide.
+- The downloaded lists.
+- Texts and pictures you marked: a fingerprint, the first 100 characters of the text, and a tiny preview of the picture. An exported file contains only the fingerprints. They can't be turned back into the text or picture, but somebody who has the same picture can tell that it's in the file.
+- Videos you marked, and videos where YouTube showed its AI label while you watched: the ID and title, at most 3,000.
+- For each YouTube channel that the voice check judged: the name and up to ten video IDs.
+- Statistics: how many things of each kind Zeef caught on each day, for 400 days. Not what they were or where you saw them. To count nothing twice, short codes stay in the browser's memory until you close it.
+- Which suggestions you opened under *Give back*, so that Zeef doesn't ask again.
 
-- Statistics: how many things of each kind Zeef caught on each day, for 400 days. Not what they were or where you saw them. To count nothing twice, short codes of what was counted stay in the browser's memory until you close it. You can switch this off.
-- IDs of videos you marked as AI.
-- To make the database readable: the first words (at most 100 characters) of texts you marked, the titles of videos with YouTube's AI label, and the names of artists on your lists. An exported file doesn't contain these.
-- The IDs of videos where YouTube showed its AI label while you watched, at most 3,000. You can clear them in the settings.
-- Your settings, your lists (including accounts you hide), and for each YouTube channel the voice check judged: the channel name and up to ten video IDs. "Forget these results" in the settings deletes these.
-- Sound is held in memory for a few seconds and then discarded. It is never saved or sent.
+Zeef doesn't save which pages you visit, what you search, buy or play, or what you type. Sound is held in memory for a few seconds and never saved.
 
-- Your database of known AI content: fingerprints of the pictures and texts you marked, and tiny previews of the pictures. An exported file contains only the fingerprints, which can't be turned back into the picture or text. Somebody who has the same picture can tell that it's in the file.
+**Private windows.** Zeef only works there if you allow it in your browser. It then saves no statistics, videos or voices. What you hide or mark yourself is saved, because you ask for it.
 
-**Reports**
+**Your browser** may copy settings of extensions to your other devices or to a backup. Zeef doesn't ask it to: it uses the storage that stays on this device (`storage.local`).
 
-"Report a mistake" sends nothing. It shows a report of one post's technical structure, and you copy it yourself. It contains element names, technical names such as `class`, and AI labels you tick. Other text, names, links, pictures and long numbers are left out. Look it over before you share it.
+## Reports
 
-**Permissions**
+"Report a mistake" sends nothing. It shows the technical structure of one post, and you copy it yourself. Text, names, links, pictures and long numbers are left out. Look it over before you share it.
+
+## Permissions
 
 | Permission | Why |
 |---|---|
-| The supported sites | To find and hide AI posts there |
-| `raw.githubusercontent.com/Override92` | To download the list of AI channels |
-| `raw.githubusercontent.com/gounetmusic` | To download the list of AI artists |
-| `raw.githubusercontent.com/Stevoisiak` | To download Stevo's AI Blocklist |
-| `raw.githubusercontent.com`, this project | To download new site rules |
-| Storage, unlimited storage | For your settings and the list |
+| The supported websites | To find and hide AI there |
+| Four addresses on `raw.githubusercontent.com` | To download the lists and the rules |
+| Storage, unlimited storage | For your settings and the lists |
 | Alarms | For the daily update |
 | Context menus | For the right-click options |
-| Active tab, scripting | To check a page or show an image result when you ask |
-| Offscreen (Edge only) | To run the voice, picture and text checks outside the page |
-| Picture servers of the social sites (optional) | Only asked if you switch on the picture check for feeds |
-| All websites (optional) | Only asked if you check an image or switch on "Articles written by AI" |
+| Active tab, scripting | To check a page, or show the answer for a picture, when you ask |
+| Offscreen (not in Firefox and Safari) | To run the checks of voices, pictures and texts on your computer |
+| Other websites (optional) | Only asked when you use something that needs it: checking a picture, the pictures in your feed, or every page |
+
+## For the stores
+
+Zeef's use of information received from browser APIs follows the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use), including the Limited Use requirements. No data is transferred to anybody, used for adverts or credit, or read by people.
+
+Questions? [Open an issue](https://github.com/Riktastic/Zeef/issues), or for a leak, see [SECURITY.md](SECURITY.md). Changes to this page are visible in its history on GitHub.

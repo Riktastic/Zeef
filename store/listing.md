@@ -25,9 +25,10 @@ What Zeef hides:
 You decide what happens: fold a post up, blur it, only mark it, or remove it. One click always brings it back.
 
 Simple: one big button switches Zeef on or off.
-Private: no account, no tracking, no server. Everything is checked on your own device.
+Private: everything stays on your device. No account, no tracking, no adverts, no server. One button deletes everything Zeef saved.
 Honest: Zeef only hides something when there is a clear sign. It will miss AI that nobody labelled.
 Open: the source code is on GitHub.
+Beta: Zeef works, but you can still find mistakes. Please report them on GitHub.
 
 Zeef isn't against AI tools. It only filters what they publish as information.
 
@@ -50,37 +51,53 @@ Wat Zeef verbergt:
 Jij bepaalt wat er gebeurt: een bericht inklappen, vervagen, alleen markeren of weghalen. Met één klik zie je het weer.
 
 Eenvoudig: met één grote knop zet je Zeef aan of uit.
-Privé: geen account, geen tracking, geen server. Alles wordt op je eigen apparaat gecontroleerd.
+Privé: alles blijft op je eigen apparaat. Geen account, geen tracking, geen reclame, geen server. Met één knop verwijder je alles wat Zeef bewaart.
 Eerlijk: Zeef verbergt alleen iets als er een duidelijk teken is. AI die niemand heeft gemarkeerd, kan Zeef missen.
 Open: de broncode staat op GitHub.
+Bèta: Zeef werkt, maar je kunt nog fouten tegenkomen. Meld ze op GitHub.
 
 Zeef is niet tegen AI-hulpmiddelen. Het filtert alleen wat ze als informatie publiceren.
 
 ## Answers for the review
 
-**Single purpose:** hiding or marking AI-made content on websites.
+The stores ask nearly the same questions. Copy these.
 
-**Remote code:** no. Zeef downloads a few data files (lists of channels and artists, and site rules). When somebody asks for it, it also downloads an AI model for text from Hugging Face: numbers that the included ONNX Runtime calculates with. Everything is checked, and nothing of it is code.
+**Category:** Productivity (Chrome, Edge, Opera), Privacy & Security or Other (Firefox), Utilities (Apple).
 
-**Data collection:** none.
+**Single purpose:** Hiding or marking AI-made content on websites.
 
-**WebAssembly (`wasm-unsafe-eval`):** for ONNX Runtime of Microsoft, which runs the voice and text models, and for `vendor/pattern-detector/kernel.wasm`, which looks for invisible patterns in one picture when somebody asks. Its source is included as `kernel.ts`.
+**Privacy policy:** `https://github.com/Riktastic/Zeef/blob/main/PRIVACY.md`. The repository must be public first.
+
+**Does it collect or send personal data?** No. In Chrome's form: tick none of the kinds of data, and tick the three statements below them. Edge: **No**. Firefox reads it from the manifest (`data_collection_permissions: none`). Apple: **Data Not Collected**.
+
+**Remote code:** No. All code is in the package, readable and not minified, except for unchanged libraries in `vendor/`. Zeef downloads data files: lists of channels and artists, filter lists of which only simple CSS selectors are used, and rules for websites. When somebody asks for it, it also downloads an AI model for text from Hugging Face: numbers that the included ONNX Runtime calculates with. Everything is checked before use.
+
+**WebAssembly (`wasm-unsafe-eval`):** For ONNX Runtime of Microsoft, which runs the models, and for `vendor/pattern-detector/kernel.wasm`, which looks for invisible patterns in a picture when somebody switches that on. Its source is included as `kernel.ts`.
 
 | Permission | Why |
 |---|---|
-| Access to the supported websites | To find and hide AI posts there |
-| Access to `raw.githubusercontent.com` | To download the channel list and the site rules |
-| `storage`, `unlimitedStorage` | Settings and the channel list, which has more than 180,000 lines |
+| Access to the supported websites | To find and hide AI-made posts, videos, answers and summaries there. This is the single purpose |
+| Access to `raw.githubusercontent.com` | To download the lists and the rules for websites, once a day |
+| `storage`, `unlimitedStorage` | Settings, the list of channels with more than 180,000 lines, and the optional text model |
 | `alarms` | One update a day |
-| `contextMenus` | Hiding a channel or account, and checking a picture, with a right-click |
+| `contextMenus` | Hiding a channel, post or account, and checking a picture, with a right-click |
 | `activeTab`, `scripting` | Checking the text of the open page, and showing the answer for a picture, when somebody asks |
-| `offscreen` (Edge) | Checking pictures without slowing the page |
-| All websites (optional) | Only asked when somebody checks a picture or switches on the check of every page |
+| `offscreen` | Checking pictures, texts and voices without slowing the page. Not in Firefox and Safari |
+| All websites (optional) | Only asked when somebody checks a picture, or switches on the check of every page |
 
-**How to test:** open Google and search for something that gives an AI answer: it folds up to a bar. On Reddit, a post with #midjourney in the title does the same. Click the bar to see the post.
+**How to test:** open Google and search for something that gives an AI answer: it folds up to a bar. On Reddit, a post with #midjourney in the title does the same. Click the bar to see the post. No account is needed.
 
 ## Pictures
 
-In `store/screenshots/`, 1280 by 800 pixels, made by `store/make.py`. The icon is `src/assets/icon128.png`, made by `tools/logo/make.py`, with a version for print in `store/logo.svg`.
+`npm run build && python3 store/make.py` makes them from the real extension, in `store/screenshots/`:
 
-**Privacy policy:** link to `PRIVACY.md` on GitHub.
+| File | Size | For |
+|---|---|---|
+| `en-1` to `en-3`, `nl-1` to `nl-3` | 1280 × 800 | Chrome, Edge, Firefox |
+| `opera-1` to `opera-3` | 612 × 408 | Opera |
+| `tile` | 440 × 280 | Chrome (needed), Edge |
+| `marquee` | 1400 × 560 | Chrome (optional), Edge |
+| `logo-300` | 300 × 300 | Edge |
+| `logo-1024` | 1024 × 1024 | Apple |
+
+The icon of 128 pixels is `src/assets/icon128.png`. `store/logo.svg` is for print.

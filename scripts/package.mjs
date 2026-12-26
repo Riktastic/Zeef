@@ -1,7 +1,8 @@
 // Makes the files for the stores: "npm run package" writes them to release/.
 //
-//   zeef-edge-<version>.zip          for Edge, with and without the voice check
+//   zeef-chromium-<version>.zip      for Chrome, Edge, Brave, Opera and Vivaldi, with and without the voice check
 //   zeef-firefox-<version>.zip       for Firefox, idem
+//   zeef-safari-<version>-without-voice.zip   for Apple's packager, only without
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -25,7 +26,7 @@ for (const [flag, suffix] of [
   ['', '']
 ]) {
   execFileSync(process.execPath, ['scripts/build.mjs', ...(flag ? [flag] : [])], { stdio: 'inherit' });
-  for (const browser of ['edge', 'firefox']) {
+  for (const browser of ['chromium', 'firefox', ...(flag ? ['safari'] : [])]) {
     const dir = `dist/${browser}`,
       name = `release/zeef-${browser}-${version}${suffix}.zip`;
     const data = zip(filesIn(dir).map(file => [file, readFileSync(`${dir}/${file}`)]));
