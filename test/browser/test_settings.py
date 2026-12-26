@@ -94,6 +94,7 @@ with chromium(extension(), serve) as (c, sw):
     ok('no script errors', not errs, errs)
 with chromium(extension(), serve, language='nl') as (c, sw):
     q = extension_page(c, sw, 'ui/popup.html', 340, 600)
+    q.wait_for_function('document.querySelector("#state").textContent', timeout=10000)  # slow computers need a moment
     ok(
         'Dutch texts in a Dutch browser',
         q.inner_text('#state') == 'Zeef staat aan' and q.evaluate('document.documentElement.lang') == 'nl',
