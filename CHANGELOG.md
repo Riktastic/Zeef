@@ -1,5 +1,8 @@
 # Changes
 
+## 0.25.1
+- Repair: with *Remove*, removed videos no longer leave holes on YouTube's home page. The next videos move up.
+
 ## 0.25.0
 - Experiment: looks for the invisible patterns of Google and OpenAI in YouTube thumbnails, and puts a mark on the video. Off until you switch it on, and it never hides anything.
 

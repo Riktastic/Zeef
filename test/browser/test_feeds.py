@@ -1,6 +1,6 @@
 """Hiding posts on copies of all supported websites (Chromium)."""
 
-from common import TEXT, chromium, extension, finish, ok
+from common import TEXT, chromium, extension, finish, ok, shot
 from pages import AI_LABEL, ARTISTS, LIST, LIST_IDS, WATCH, P, vid
 
 
@@ -114,6 +114,29 @@ with chromium(extension(), serve) as (c, sw):
     put({'mode': 'hide'})
     pg.wait_for_timeout(500)
     ok('mode "hide" works without reload', not pg.is_visible('#aio'))
+    # Removed videos leave no holes on YouTube's home page
+    where = lambda: pg.evaluate(
+        'Object.fromEntries([...document.querySelectorAll("#contents > *")].filter(e => e.offsetHeight).map(e => { const r = e.getBoundingClientRect(); return [e.id, [r.left, r.top, r.width].map(Math.round)] }))'
+    )
+    put({'enabled': False})
+    go('www.youtube.com/grid')
+    before = where()
+    put({'enabled': True})
+    go('www.youtube.com/grid')
+    after = where()
+    ok(
+        'YouTube: the next videos fill the holes',
+        [after[v][:2] for v in ('v0', 'v3', 'v4')] == [before[v][:2] for v in ('v0', 'v1', 'v2')],
+        (before, after),
+    )
+    near = lambda a, b: all(abs(x - y) <= 1 for x, y in zip(a, b))
+    ok('YouTube: every video keeps its width', all(abs(after[v][2] - before['v0'][2]) <= 1 for v in after if v[0] == 'v'), after)
+    ok('YouTube: Shorts stay in their place', near(after['shelf'], before['shelf']), (before['shelf'], after['shelf']))
+    ok('YouTube: what loads more stays at the end', after['end'][1] > max(after[v][1] for v in after if v != 'end'), after)
+    shot(pg, 'youtube-no-holes')
+    go('www.youtube.com/grid2')
+    ok('YouTube: an empty row of Shorts disappears', 'shelf' not in where(), where())
+    go('www.google.com/search?q=x')
     put({'enabled': False})
     pg.wait_for_timeout(500)
     ok('switching off restores the page', pg.is_visible('#aio') and not pg.query_selector_all('[data-zeef]'))

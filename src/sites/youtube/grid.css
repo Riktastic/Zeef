@@ -1,0 +1,31 @@
+/* Zeef - fills the holes on YouTube's home page, for people who choose "Remove".
+ *
+ * YouTube puts rows over the full width between the videos, such as Shorts. A video below such a row can't move up past it,
+ * so removed videos would leave a hole. In a "dense" grid the browser fills that hole with the next video that fits.
+ * The sizes come from YouTube itself (--ytd-...), so everything keeps its place and width. */
+html:not([data-zeef-pick]) ytd-rich-grid-renderer > #contents:has(> [data-zeef='hide']) {
+  display: grid !important;
+  grid-template-columns: repeat(var(--ytd-rich-grid-items-per-row, 3), minmax(0, 1fr)) !important;
+  grid-auto-flow: row dense !important;
+  align-items: start !important;
+  box-sizing: border-box !important;
+  padding-left: var(--ytd-rich-grid-gutter-margin, 0px) !important;
+  padding-right: var(--ytd-rich-grid-gutter-margin, 0px) !important;
+}
+/* Rows over the full width, and the part at the end that loads more. */
+html:not([data-zeef-pick]) ytd-rich-grid-renderer > #contents:has(> [data-zeef='hide']) > :not(ytd-rich-item-renderer) {
+  grid-column: 1 / -1 !important;
+  justify-self: start !important;
+  position: relative !important; /* moved, so that margins of their own stay as they are */
+  left: calc(-1 * var(--ytd-rich-grid-gutter-margin, 0px)) !important;
+  width: calc(100% + 2 * var(--ytd-rich-grid-gutter-margin, 0px)) !important;
+}
+html:not([data-zeef-pick]) ytd-rich-grid-renderer > #contents:has(> [data-zeef='hide']) > ytd-rich-item-renderer {
+  width: auto !important;
+  margin-left: calc(var(--ytd-rich-grid-item-margin, 16px) / 2) !important;
+  margin-right: calc(var(--ytd-rich-grid-item-margin, 16px) / 2) !important;
+}
+/* A row of which everything was removed: its title goes too. */
+html:not([data-zeef-pick]) ytd-rich-section-renderer:has([data-zeef='hide']):not(:has(ytd-rich-item-renderer:not([data-zeef='hide']))) {
+  display: none !important;
+}

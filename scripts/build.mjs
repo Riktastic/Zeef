@@ -61,7 +61,7 @@ const base = {
   optional_host_permissions: ['*://*/*'], // asked on first use of the picture check
   action: { default_popup: 'ui/popup.html', default_title: 'Zeef' },
   options_ui: { page: 'ui/options.html', open_in_tab: true },
-  content_scripts: [{ matches, js: pageFiles, css: ['page/content.css'], run_at: 'document_start' }],
+  content_scripts: [{ matches, js: pageFiles, css: ['page/content.css', 'sites/youtube/grid.css'], run_at: 'document_start' }],
   // The voice check, the text check and the pattern check are WebAssembly, which the browser only runs with this permission.
   content_security_policy: {
     extension_pages:

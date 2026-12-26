@@ -113,3 +113,27 @@ P['music.youtube.com/search'] = '<base href="/">' + ''.join(
     for i, a in (('ai', ID), ('ai2', next(k for k in KNOWN if k.startswith('UC'))), ('human', 'UC' + 'z' * 22))
 )
 ARTISTS = f'artist,id\nThe Prompts,{AI_ARTIST}\n' + ''.join(f'Filler {i},{str(i).rjust(22, "x")}\n' for i in range(600))
+
+# YouTube's home page with the layout of the real one: three videos in a row, and Shorts over the full width after the first row.
+GRID = """<style>body{margin:0}ytd-rich-grid-renderer{display:block;--ytd-rich-grid-items-per-row:3;--ytd-rich-grid-item-margin:16px;--ytd-rich-grid-gutter-margin:24px}
+#contents{display:flex;flex-wrap:wrap}ytd-rich-item-renderer{display:block;height:150px;margin:0 8px 40px;width:calc((100% - 48px)/3 - 16px - .01px);background:#ccd}
+ytd-rich-item-renderer[is-in-first-column]{margin-left:32px}ytd-rich-section-renderer{display:block;width:100%}ytd-rich-shelf-renderer{display:block;margin:0 32px 40px;height:120px;background:#dcc}
+ytd-continuation-item-renderer{display:block;width:100%;height:20px}ytd-rich-shelf-renderer ytd-rich-item-renderer{width:90px;height:90px;margin:0;display:inline-block}</style>"""
+
+
+def grid(channels, shorts):
+    """A home page. "bad" is a channel on the list."""
+    video = lambda i, bad, first: (
+        f'<ytd-rich-item-renderer id=v{i}{" is-in-first-column" if first else ""}><a href="/watch?v=video{i:06}">v{i}</a><a href="/@{"SlopFarm" if bad else "RealPerson"}">x</a></ytd-rich-item-renderer>'
+    )
+    videos = [video(i, c == 'bad', i % 3 == 0) for i, c in enumerate(channels)]
+    shelf = '<ytd-rich-section-renderer id=shelf><ytd-rich-shelf-renderer>Shorts' + ''.join(
+        video(100 + i, c == 'bad', False) for i, c in enumerate(shorts)
+    )
+    shelf += '</ytd-rich-shelf-renderer></ytd-rich-section-renderer>'
+    inside = ''.join(videos[:3]) + shelf + ''.join(videos[3:]) + '<ytd-continuation-item-renderer id=end></ytd-continuation-item-renderer>'
+    return f'{GRID}<ytd-rich-grid-renderer><div id=contents>{inside}</div></ytd-rich-grid-renderer>'
+
+
+P['www.youtube.com/grid'] = grid(['ok', 'bad', 'bad', 'ok', 'ok', 'ok', 'bad', 'ok', 'ok'], ['ok', 'bad'])
+P['www.youtube.com/grid2'] = grid(['ok', 'bad', 'ok', 'ok', 'ok', 'ok'], ['bad', 'bad'])
