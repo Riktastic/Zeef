@@ -48,8 +48,8 @@ const base = {
   action: { default_popup: 'ui/popup.html', default_title: 'Zeef' },
   options_ui: { page: 'ui/options.html', open_in_tab: true },
   content_scripts: [{ matches, js: pageFiles, css: ['page/content.css'], run_at: 'document_start' }],
-  // The voice model is WebAssembly, which the browser only runs with this permission.
-  content_security_policy: { extension_pages: `script-src 'self'${voice ? " 'wasm-unsafe-eval'" : ''}; object-src 'self'` }
+  // The voice check, the text check and the pattern check are WebAssembly, which the browser only runs with this permission.
+  content_security_policy: { extension_pages: "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" }
 };
 
 const targets = {

@@ -8,7 +8,9 @@ Zeef collects nothing and has no server.
 - YouTube doesn't always say in a list which channel made a video. Zeef then asks YouTube itself, without your login. YouTube already knows which videos it put on your page.
 - If you right-click an image and ask Zeef to check it, Zeef downloads that image again from the site it came from.
 - If you switch on "AI marks in pictures", Zeef downloads the pictures in your feed again from the same servers, without your login.
-- The experimental SynthID guide downloads the picture you chose, from the site it came from. **You** then add it on Google's website. Zeef sends Google nothing, but Google receives the picture from you.
+- The experimental SynthID check downloads the picture you chose, from the site it came from, and checks it on your computer. If you also want Google's answer, **you** add the picture on Google's website, and Google receives it from you. Zeef sends nothing.
+
+- If you download the text check, it comes from `huggingface.co`, which then sees your IP address. After that the check needs no internet, and the texts stay on your computer.
 
 **What stays on your device**
 - The IDs of videos where YouTube showed its AI label while you watched, at most 3,000. You can clear them in the settings.
@@ -32,6 +34,6 @@ Zeef collects nothing and has no server.
 | Alarms | For the daily update |
 | Context menus | For the right-click options |
 | Active tab, scripting | To check a page or show an image result when you ask |
-| Offscreen (Edge only) | To run the voice model outside the page |
+| Offscreen (Edge only) | To run the voice, picture and text checks outside the page |
 | Picture servers of the social sites (optional) | Only asked if you switch on the picture check for feeds |
 | All websites (optional) | Only asked if you check an image or switch on "Articles written by AI" |

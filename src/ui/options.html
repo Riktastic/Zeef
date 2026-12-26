@@ -65,7 +65,11 @@
       <div class="group"><h3 data-t="videosTitle"></h3><p id="videosInfo" class="soft"></p><button id="forgetVideos" class="plain" data-t="voiceForget" hidden></button></div>
       <!-- Needs the right-click menu, so it is hidden on phones. -->
       <div class="group computer"><h3 data-t="labTitle"></h3>
-        <label class="switch"><b data-t="synthid"></b><span class="soft" data-t="synthidText"></span><input type="checkbox" data-key="synthid"></label></div>
+        <label class="switch"><b data-t="synthid"></b><span class="soft" data-t="synthidText"></span><input type="checkbox" data-key="synthid"></label>
+        <!-- A large, optional download. Phones have too little memory for it. -->
+        <h3 data-t="guessTitle"></h3><p class="soft" data-t="guessText"></p><p class="soft" data-t="guessAbout"></p>
+        <div class="two"><button id="getText" class="button"></button><button id="removeText" class="plain" data-t="guessRemove" hidden></button></div>
+        <p id="textInfo" class="soft" role="status"></p></div>
       <div class="group"><h3 data-t="knownTitle"></h3><p class="soft" data-t="knownText"></p>
         <div class="two"><button id="exportKnown" class="button" data-t="export"></button><button id="importKnown" class="button" data-t="import"></button><button id="clearKnown" class="plain" data-t="clearAll"></button></div>
         <p id="fileInfo" class="soft" role="status"></p><input type="file" id="knownFile" accept=".json,application/json" hidden></div>
@@ -85,6 +89,7 @@
 <script src="/shared/rules.js"></script>
 <script src="/shared/prints.js"></script>
 <script src="/voice/score.js"></script>
+<script src="/text/model.js"></script>
 <script src="options.js"></script><script src="ui.js"></script>
 </body>
 </html>

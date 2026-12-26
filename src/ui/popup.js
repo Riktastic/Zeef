@@ -78,12 +78,32 @@ Zeef.popup = async function () {
     try {
       const target = { tabId: tab.id }; // works on any website, because somebody clicked
       await api.scripting.executeScript({ target, files: ['page/page-text.js'] });
-      const [{ result }] = await api.scripting.executeScript({ target, func: () => globalThis.Zeef.pageSigns(globalThis.Zeef.readPage()) });
-      if (!result.length) return show(make('p', {}, website ? t('pageGenerator', website) : t('textNone')));
-      show(
-        make('b', {}, t(result.some(s => s.kind !== 'hint') ? 'textStrong' : 'textWeak')),
-        make('ul', {}, ...result.map(s => make('li', {}, t(s.text, s.quote))))
-      );
+      const [
+        {
+          result: { signs, text }
+        }
+      ] = await api.scripting.executeScript({
+        target,
+        func: () => {
+          const read = globalThis.Zeef.readPage();
+          return { signs: globalThis.Zeef.pageSigns(read), text: read.text };
+        }
+      });
+      // Clear signs come first. The optional text model only adds a guess below them.
+      const guess = make('p', { className: 'soft', hidden: !cfg.aiText }, t('guessReading'));
+      if (!signs.length) show(make('p', {}, website ? t('pageGenerator', website) : t('textNone')), guess);
+      else
+        show(
+          make('b', {}, t(signs.some(s => s.kind !== 'hint') ? 'textStrong' : 'textWeak')),
+          make('ul', {}, ...signs.map(s => make('li', {}, t(s.text, s.quote)))),
+          guess
+        );
+      if (!cfg.aiText) return;
+      const r = await api.runtime.sendMessage({ type: 'guess', text }).catch(() => null);
+      const ANSWERS = { ai: 'guessYes', unsure: 'guessUnsure', short: 'guessShort', language: 'guessLanguage' };
+      guess.textContent = t(ANSWERS[r?.answer] || 'guessBroken');
+      guess.classList.toggle('soft', r?.answer !== 'ai');
+      if (r?.answer === 'ai' && !signs.length) show(guess); // not together with "no signs found"
     } catch {
       show(make('p', {}, t('textBlocked')));
     }

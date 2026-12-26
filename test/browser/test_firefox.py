@@ -1,6 +1,7 @@
 """End-to-end test in a real Firefox. Run after "npm run build": python3 test/browser/test_firefox.py
 Needs: pip install selenium. Set FIREFOX and GECKODRIVER when they are not in their usual place."""
 
+import base64
 import http.server
 import json
 import os
@@ -9,6 +10,7 @@ import tempfile
 import threading
 import time
 import zipfile
+from urllib.parse import quote
 
 from selenium import webdriver
 
@@ -97,6 +99,26 @@ def store(d, o):
 if __name__ == '__main__':
     d = start()
     ok('welcome page after installing', d.welcome == 1, d.welcome)
+    # The text check, with the tiny stand-in for its model. The files go straight into the place where downloads are kept.
+    d.get(f'moz-extension://{UUID}/ui/options.html')
+    time.sleep(0.5)
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../fixtures')
+    files = [base64.b64encode(open(f'{here}/{name}', 'rb').read()).decode() for name in ('tiny-tokenizer.json', 'tiny-model.onnx')]
+    answers = d.execute_async_script(
+        """const [files, done] = arguments, bytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+        (async () => {
+          const store = await caches.open('zeef-text-model'), code = await (await fetch('/text/model.js')).text();
+          const source = 'https://huggingface.co/sloptotal/multilingual-fast-ai-detector-small/resolve/' + code.match(/VERSION = '(\\w+)'/)[1] + '/';
+          await store.put(source + 'tokenizer.json', new Response(bytes(files[0])));
+          await store.put(source + 'onnx/model.onnx', new Response(bytes(files[1])));
+          const text = 'the cat and the dog walk to the shop with a bag for you '.repeat(8), out = [await Zeef.textModel.ready()];
+          for (const t of [text, text + 'robotword '.repeat(9)]) out.push((await browser.runtime.sendMessage({ type: 'guess', text: t }))?.answer);
+          await Zeef.textModel.remove();
+          return out;
+        })().then(done, e => done(String(e)))""",
+        files,
+    )
+    ok('text check: tells AI and human text apart', answers == [True, 'unsure', 'ai'], answers)
     store(d, {'blocked': ['@SlopFarm', ID, '@Mine']})
     hidden = lambda: d.execute_script('return [...document.querySelectorAll("[data-zeef]")].map(e=>e.getAttribute("data-zeef-why"))')
     st = lambda s: d.execute_script('return document.querySelector(arguments[0])?.closest("[data-zeef]")?.getAttribute("data-zeef-why")||""', s)
@@ -121,6 +143,19 @@ if __name__ == '__main__':
     ok('LinkedIn', st('#a') and not st('#b'))
     go('www.google.com/search?q=x')
     ok('Google', st('#aio p') and not st('#r1') and not st('#r2 h3'))
+    # The offline pattern check. The picture is inside the address, because a test can't give permission to download one.
+    with open(os.path.join(os.path.dirname(__file__), '../fixtures/google-pattern.png'), 'rb') as f:
+        picture = 'data:image/png;base64,' + base64.b64encode(f.read()).decode()
+    d.get(f'moz-extension://{UUID}/ui/synthid.html#' + quote(picture, safe=''))
+    for _ in range(60):
+        time.sleep(1)
+        if d.execute_script('return document.querySelector("#progress").hidden'):
+            break
+    ok(
+        'SynthID: finds the pattern on this computer',
+        'Google' in d.execute_script('return document.querySelector("#answer").textContent'),
+        d.execute_script('return document.querySelector("main").innerText'),
+    )
     d.quit()
     d = start(phone=True)
     d.set_window_size(500, 800)

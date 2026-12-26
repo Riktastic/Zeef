@@ -21,9 +21,10 @@ Everything is checked on your own device. There is no account, no server and no 
 | Google Search | AI answers above the results |
 | Your own database | Copies of pictures and texts you marked as AI, also when a picture was resized or a few words were changed. You can export and import it |
 | Any website, when you ask | Whether the **text** shows signs of AI |
+| Long posts and texts, as an experiment | Whether the writing looks like AI, in English and Dutch. Needs a download of 597 MB |
 | Social feeds, if you switch it on | Pictures with an AI mark, and videos with Google's AI star in the corner |
 | Any image, when you ask | Whether the file or its pixels carry an AI mark, including Content Credentials (C2PA) |
-| Any image, as an experiment | Helps you check Google's hidden SynthID mark on Google's own website |
+| Any image, as an experiment | Whether it has the invisible pattern of Google's or OpenAI's picture AI, checked on your own computer |
 
 You choose what happens to an AI post:
 
@@ -79,8 +80,8 @@ Please read this before you trust it.
 
 - **It misses things.** Unlabelled AI posts and pictures stay visible.
 - **AI voices: careful, not complete.** In our tests it recognised a little over half (56%) of the short samples from voice generators it learned from, and fewer from generators it didn't know. It flagged none of 60 recorded business calls. Popular paid services such as ElevenLabs were not tested. [All numbers](docs/voice.md).
-- **Pictures: only marked ones.** Most AI pictures carry no mark that survives sharing. Zeef can't read Google's invisible SynthID mark itself. An experiment under *For advanced users* guides you through a check at Google. [Details](docs/images.md).
-- **Text: evidence only.** Zeef never judges writing style, because such detectors accuse many real writers. "No signs found" doesn't mean a person wrote it.
+- **Pictures: only marked ones.** Most AI pictures carry no mark that survives sharing. An experiment under *For advanced users* also looks for the invisible patterns of Google and OpenAI, such as SynthID. That check is sometimes wrong, so it never hides anything by itself. [Details](docs/images.md).
+- **Text: evidence first.** Zeef only hides a text for a clear sign, such as a label or forgotten chatbot text. An optional experiment also guesses from the writing. In our test it found 13% of English and 47% of Dutch AI texts. It can be wrong, so it only adds a mark. "No signs found" doesn't mean a person wrote it. [Details](docs/text.md).
 - **A site built with AI is fine.** Zeef looks at the content and not at how the page was designed.
 - **AI doesn't mean false, and human doesn't mean true.** Zeef only tells you where something came from.
 - **Sites change.** When one changes its layout, that part can stop working until the site rules are updated.
@@ -98,6 +99,7 @@ Zeef follows one rule: **when in doubt, show the post.** A fault may never hide 
 | "That didn't save" | Your disk may be full. Free some space and try again |
 | "Listening didn't work" | Reload the page. The voice check needs about 500 MB of free memory |
 | "Zeef couldn't open this picture" | The website doesn't let Zeef download it, or it's too large |
+| "The writing could not be checked" | Close some tabs: the text check needs about 2 GB of free memory to start. Or remove the download in the settings and download it again |
 | Zeef pauses videos too often | Settings, *For advanced users*, *Pause a video that sounds like AI* |
 
 [How Zeef handles failures](docs/failures.md) describes every case, for developers.
@@ -115,12 +117,14 @@ flowchart LR
     background[background/: lists and settings]
     voice[voice/worker.js: AI voice model]
     marks[marks/worker.js: marks in pictures]
+    text[text/worker.js: optional AI text model]
   end
   store[(Storage on your device)]
   github[GitHub: channel list and site rules]
   content <--> background
   listen --> background --> voice
   feed --> background --> marks
+  content --> background --> text
   background <--> store
   github -- once a day --> background
 ```
@@ -133,16 +137,21 @@ The only regular downloads are two text files from GitHub. Nothing about you or 
 
 | What | Used for | Version | Licence |
 |---|---|---|---|
-| [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), Microsoft | Runs the voice models in your browser | 1.31.1 | MIT |
+| [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), Microsoft | Runs the voice and text models in your browser | 1.31.1 | MIT |
 | [Silero VAD](https://github.com/snakers4/silero-vad), Silero Team | Hears whether somebody is speaking | 6.3 | MIT |
 | [XLS-R 300M](https://huggingface.co/facebook/wav2vec2-xls-r-300m), Meta AI | First five layers: turns speech into numbers for our own classifier | | Apache 2.0 |
 | [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), Braille Institute | The letters in the popup and settings | | SIL OFL 1.1 |
+| [Pattern detector](https://github.com/Rinne414/SynthID-detector), Rinne414 | Experiment: finds invisible patterns of Google's and OpenAI's picture AI | 25 December 2026 | MIT |
+| [tokenizers.js](https://github.com/huggingface/tokenizers.js), Hugging Face | Experiment: turns words into numbers for the text model | 0.3.0 | Apache 2.0 |
 
 **Downloaded by your browser**
 
 | What | Used for | Licence |
 |---|---|---|
 | [AiSList](https://github.com/Override92/AiSList), Override92 and contributors | List of AI channels on YouTube | CC BY-NC 4.0: not for commercial use |
+| [SlopTotal, small multilingual model](https://huggingface.co/sloptotal/multilingual-fast-ai-detector-small) | Experiment: guesses whether a text was written by AI. Only when you click *Download* | MIT |
+
+The pattern detector and SlopTotal are young projects with few users. That is why both are experiments, start switched off, and never hide anything.
 
 **Methods and research we built on**
 
@@ -169,6 +178,7 @@ npm run package         # makes the files for the stores, in release/
 | [Failures](docs/failures.md) | What can go wrong and what Zeef does then |
 | [Voices](docs/voice.md) | The voice check and its measurements |
 | [Pictures and texts](docs/images.md) | Marks, fingerprints and their measurements |
+| [Written text](docs/text.md) | The optional text check and its measurements |
 | [Publishing](docs/publishing.md) | GitHub, Firefox and Edge stores |
 | [Store texts](store/listing.md) | Descriptions, permission answers and screenshots for the stores |
 | [Security](SECURITY.md) | Reporting a leak, and what protects users |

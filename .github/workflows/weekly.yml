@@ -1,4 +1,4 @@
-# Once a week: does the community list still have the format Zeef expects? GitHub mails the owner when this fails.
+# Once a week: does the community list still have the format Zeef expects, and is the text model still there? GitHub mails the owner when this fails.
 name: weekly
 on:
   schedule: [{ cron: '23 5 * * 1' }]
@@ -12,3 +12,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/check-list.mjs
+  text-model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/check-text-model.mjs

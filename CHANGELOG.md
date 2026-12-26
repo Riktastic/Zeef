@@ -1,5 +1,9 @@
 # Changes
 
+## 0.13.0
+- Experiment: guesses whether a text was written by AI, with the model of SlopTotal. An optional download of 597 MB, for English and Dutch. It marks long posts and helps "Is this text written by AI?", and never hides anything.
+- The offline check for invisible patterns, such as SynthID, is back as an experiment.
+
 ## 0.12.1
 - The voice model is built again from Meta's original. Zeef no longer uses a file from a small project without a clear licence.
 

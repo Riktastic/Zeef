@@ -34,6 +34,20 @@ const handlers = {
     await openEngine();
     return chrome.runtime.sendMessage({ type: 'engine', audio }); // Edge
   },
+  /** Was this text probably written by AI? The answer is 'ai', 'unsure', 'short' or 'language'. Never used to hide anything. */
+  async guess({ text }) {
+    const { language, pieces, why } = Z.textPieces(text);
+    if (why) return { answer: why };
+    let r;
+    if (Z.scoreText)
+      r = await Z.scoreText(pieces); // Firefox
+    else {
+      await openEngine();
+      r = await chrome.runtime.sendMessage({ type: 'engine-text', pieces }); // Edge
+    }
+    if (!r?.scores) throw new Error(r?.error || 'no answer');
+    return { answer: Z.soundsWritten(r.scores, language) ? 'ai' : 'unsure' };
+  },
   /** A picture from a feed. One at a time, and never without the permission you gave in the settings. */
   look({ url }) {
     const job = looking.then(async () => ((await api.permissions.contains({ origins: [new URL(url).origin + '/*'] })) ? look(url) : null));

@@ -1,21 +1,24 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Zeef</title>
+<!-- The pattern detector looks for its files next to the page. That's why every other address here starts with "/". -->
+<base href="/vendor/pattern-detector/">
 <link rel="icon" href="/assets/icon48.png"><link rel="stylesheet" href="/ui/ui.css">
-<!-- Experimental: guides somebody through a check on Google's own SynthID website. -->
+<!-- Experimental: looks for the invisible patterns of Google's and OpenAI's picture generators. -->
 <body class="settings guide">
 <main>
   <section><h1 data-t="synTitle"></h1><p data-t="synIntro"></p><img id="picture" alt="" hidden></section>
 
-  <!-- Only for pictures from a website for AI pictures: then there is no need to ask. -->
-  <section id="known" class="panel" hidden>
-    <h2 data-t="synWebsite"></h2>
+  <section class="panel">
+    <h2 id="answer" role="status" data-t="synLooking"></h2>
+    <progress id="progress" max="1"></progress>
     <p id="explain"></p>
-    <button id="remember" class="button" data-t="synRemember"></button>
+    <button id="remember" class="button" data-t="synRemember" hidden></button>
     <p id="remembered" role="status"></p>
   </section>
 
   <section>
+    <h2 data-t="synSure"></h2>
     <ol class="panel steps">
       <li><b data-t="synSave"></b><p id="saveText" data-t="synSaveText"></p><button id="save" class="button" data-t="synSaveButton" disabled></button></li>
       <li><b data-t="synOpen"></b><p data-t="synOpenText"></p><a id="google" class="button" href="https://synthid.com/" target="_blank" rel="noreferrer" data-t="synOpenButton"></a></li>

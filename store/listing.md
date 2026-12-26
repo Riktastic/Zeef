@@ -54,9 +54,11 @@ Zeef is niet tegen AI-hulpmiddelen. Het filtert alleen wat ze als informatie pub
 
 **Single purpose:** hiding or marking AI-made content on websites.
 
-**Remote code:** no. Zeef downloads two data files (a list of channels and site rules). Both are checked, and neither can contain code.
+**Remote code:** no. Zeef downloads two data files (a list of channels and site rules). When somebody asks for it, it also downloads an AI model for text from Hugging Face: numbers that the included ONNX Runtime calculates with. Everything is checked, and nothing of it is code.
 
 **Data collection:** none.
+
+**WebAssembly (`wasm-unsafe-eval`):** for ONNX Runtime of Microsoft, which runs the voice and text models, and for `vendor/pattern-detector/kernel.wasm`, which looks for invisible patterns in one picture when somebody asks. Its source is included as `kernel.ts`.
 
 | Permission | Why |
 |---|---|

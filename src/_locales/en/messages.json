@@ -579,22 +579,22 @@
     "message": "Zeef couldn’t open this window. Close it and try again. If it keeps happening, restart your browser."
   },
   "menuSynthid": {
-    "message": "Zeef: check with Google SynthID (experimental)"
+    "message": "Zeef: look for SynthID (experimental)"
   },
   "labTitle": {
     "message": "Experiments"
   },
   "synthid": {
-    "message": "Check pictures for Google’s hidden mark"
+    "message": "Look for hidden marks from Google and OpenAI"
   },
   "synthidText": {
-    "message": "Adds a choice when you right-click a picture. Zeef then helps you check it on Google’s SynthID website."
+    "message": "Adds a choice when you right-click a picture. The check runs on your own computer and can be wrong, so Zeef never hides anything because of it by itself."
   },
   "synTitle": {
-    "message": "Check a picture with Google"
+    "message": "Was this picture made with AI?"
   },
   "synIntro": {
-    "message": "Pictures made with AI from Google, OpenAI and some others contain a hidden mark called SynthID. Zeef can’t read it, but Google’s website can. This takes three steps."
+    "message": "Many pictures made with AI from Google and OpenAI carry an invisible pattern. Zeef looks for it on your own computer."
   },
   "synSave": {
     "message": "Save the picture"
@@ -629,8 +629,35 @@
   "synNoText": {
     "message": "Then it wasn’t made with one of these companies, or the mark was lost. It doesn’t prove that the picture is real."
   },
+  "synLooking": {
+    "message": "Looking…"
+  },
+  "synProgress": {
+    "message": "Looking… $1%"
+  },
+  "synFound": {
+    "message": "Probably made with AI from $1"
+  },
+  "synFoundText": {
+    "message": "The picture has the pattern that this AI leaves behind. This check is sometimes wrong, so ask Google when it matters."
+  },
+  "synNone": {
+    "message": "No known pattern found"
+  },
+  "synNoneText": {
+    "message": "This doesn’t prove that the picture is real. The pattern can be lost, and other AI doesn’t leave it."
+  },
+  "synSmall": {
+    "message": "This picture is too small to check"
+  },
+  "synError": {
+    "message": "This check didn’t work"
+  },
   "synRemember": {
     "message": "Remember this picture as AI"
+  },
+  "synSure": {
+    "message": "To be sure, ask Google"
   },
   "pageGenerator": {
     "message": "$1 is a website for pictures made with AI"
@@ -658,5 +685,50 @@
   },
   "videosInfo": {
     "message": "Zeef saw the label on $1 videos and hides them in lists."
+  },
+  "guessTitle": {
+    "message": "Guess whether a text was written by AI"
+  },
+  "guessText": {
+    "message": "Marks long posts that look written by AI, and helps “Is this text written by AI?”. English and Dutch only. It misses most AI texts and is sometimes wrong, so it never hides anything."
+  },
+  "guessGet": {
+    "message": "Download ($1 MB)"
+  },
+  "guessAbout": {
+    "message": "The check then runs on your own computer and needs about 2 GB of free memory to start, and 1 GB while it works."
+  },
+  "guessBusy": {
+    "message": "Downloading: $1%. Keep this page open."
+  },
+  "guessReady": {
+    "message": "The text check is ready."
+  },
+  "guessFailed": {
+    "message": "The download didn’t finish. Check your internet and free disk space, and try again."
+  },
+  "guessRemove": {
+    "message": "Remove the download"
+  },
+  "guessMark": {
+    "message": "Probably AI text"
+  },
+  "guessReading": {
+    "message": "Reading the text. This can take half a minute."
+  },
+  "guessYes": {
+    "message": "The writing looks like AI. This is a guess, so don’t accuse anybody because of it."
+  },
+  "guessUnsure": {
+    "message": "The writing gives no clear answer."
+  },
+  "guessShort": {
+    "message": "This text is too short to judge the writing."
+  },
+  "guessLanguage": {
+    "message": "The writing can only be judged in English and Dutch."
+  },
+  "guessBroken": {
+    "message": "The writing could not be checked."
   }
 }

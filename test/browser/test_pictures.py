@@ -162,6 +162,12 @@ with chromium(
         sw.evaluate('openSynthid("https://a.example/hidden-mark.png")')
     g = opened.value
     g.wait_for_selector('#save:enabled')
+    g.wait_for_selector('#progress', state='hidden', timeout=120000)
+    ok(
+        'SynthID: a picture without a pattern is "not found", not "real"',
+        g.inner_text('#answer') == TEXT['synNone'] and g.inner_text('#explain') == TEXT['synNoneText'] and not g.is_visible('#remember'),
+        g.inner_text('#answer'),
+    )
     ok('SynthID: shows the picture', g.evaluate('document.querySelector("#picture").naturalWidth') == 512)
     with g.expect_download() as dl:
         g.click('#save')
@@ -187,6 +193,19 @@ with chromium(
         g.inner_text('#result'),
     )
     shot(g, 'synthid', full_page=True)
+    for maker in ('Google', 'OpenAI'):
+        page = extension_page(c, sw, f'ui/synthid.html#https%3A%2F%2Fa.example%2F{maker.lower()}-pattern.png', errors=errs)
+        page.wait_for_selector('#progress', state='hidden', timeout=120000)
+        ok(
+            f'SynthID: finds the pattern of {maker} on this computer',
+            page.inner_text('#answer') == TEXT['synFound'].replace('$1', maker),
+            page.inner_text('#answer'),
+        )
+    ok('SynthID: finding a pattern hides nothing by itself', len(sw.evaluate('chrome.storage.local.get("knownImages")')['knownImages']) == before + 1)
+    shot(page, 'synthid-found', full_page=True)
+    page.click('#remember')
+    page.wait_for_timeout(1500)
+    ok('SynthID: the found picture can be remembered', page.inner_text('#remembered') == TEXT['picAdded'], page.inner_text('#remembered'))
     for address in ('not-a-picture.png', '%E0%A4%A'):
         bad = extension_page(c, sw, 'ui/synthid.html#' + ('https%3A%2F%2Fa.example%2F' + address if 'png' in address else address), errors=errs)
         bad.wait_for_timeout(600)
@@ -206,8 +225,8 @@ with chromium(
     site.wait_for_timeout(800)
     ok(
         'AI picture website: the SynthID page says so too',
-        site.is_visible('#remember') and 'civitai.com' in site.inner_text('#explain'),
-        site.inner_text('main'),
+        site.inner_text('#answer') == TEXT['synWebsite'] and site.is_visible('#remember'),
+        site.inner_text('#answer'),
     )
     popup = c.new_page()
     popup.add_init_script('if (globalThis.chrome?.tabs) chrome.tabs.query = async () => [{ id: 1, url: "https://civitai.com/images/1" }]')

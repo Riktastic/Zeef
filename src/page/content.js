@@ -501,7 +501,7 @@
 
   await load();
   // The voice check (voice/listen.js) and the picture check (marks/feed.js) use these.
-  Object.assign(Z, { page: { site, note, pageChannel, send, settings: () => cfg, active: () => on && alive(), rescan: queue } });
+  Object.assign(Z, { page: { site, note, pageChannel, send, mainText, settings: () => cfg, active: () => on && alive(), rescan: queue } });
 
   observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['href'] });
   queue();

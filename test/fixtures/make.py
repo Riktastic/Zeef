@@ -8,6 +8,8 @@ The c2pa-*.jpg files are original.jpg, signed with the c2pa-python library and i
 Everything is drawn here. There is no photo or AI picture among them, so there are no licence questions.
 """
 
+import gzip
+import json
 import os
 import subprocess
 import tempfile
@@ -60,6 +62,15 @@ def add_star(picture, size=48, margin=32):
     return out.round().astype(np.uint8)
 
 
+def add_pattern(picture, name, strength=2.0):
+    """A pattern of the pattern detector, faintly on top. This imitates an AI picture; it isn't one."""
+    folder = os.path.join(HERE, '../../src/vendor/pattern-detector')
+    names = [p['name'] for p in json.load(open(f'{folder}/patterns.json'))['patterns']]
+    data = np.frombuffer(gzip.open(f'{folder}/patterns.bin').read(), np.int8).reshape(len(names), 3, 512, 512)
+    luma = cv2.resize(data[names.index(name), 0].astype('f'), picture.shape[1::-1], interpolation=cv2.INTER_CUBIC)
+    return (picture + (strength * luma / luma.std())[..., None]).round().clip(0, 255).astype(np.uint8)
+
+
 def save(name, picture, quality=80):
     cv2.imwrite(os.path.join(HERE, name), picture, [cv2.IMWRITE_JPEG_QUALITY, quality])
 
@@ -93,12 +104,55 @@ def video(name, star):
         )
 
 
+def tiny_text_model():
+    """A stand-in for the large text model, with the same inputs and output: only the word "robotword" sounds like AI to it."""
+    from onnx import TensorProto, helper, numpy_helper, save_model
+
+    vocab = {'<unk>': 0, 'robotword': 1}
+    tokenizer = {
+        'version': '1.0',
+        'truncation': None,
+        'padding': None,
+        'added_tokens': [],
+        'normalizer': {'type': 'Lowercase'},
+        'pre_tokenizer': {'type': 'Whitespace'},
+        'post_processor': None,
+        'decoder': None,
+        'model': {'type': 'WordLevel', 'vocab': vocab, 'unk_token': '<unk>'},
+    }
+    json.dump(tokenizer, open(os.path.join(HERE, 'tiny-tokenizer.json'), 'w'))
+    whole = lambda name: helper.make_tensor_value_info(name, TensorProto.INT64, ['batch', 'length'])
+    table = np.zeros(1000, np.float32)  # the points for every word; large enough to test text/outline.js
+    table[1] = 1
+    graph = helper.make_graph(
+        [
+            helper.make_node('Gather', ['table', 'input_ids'], ['points']),
+            helper.make_node('Cast', ['attention_mask'], ['mask'], to=TensorProto.FLOAT),
+            helper.make_node('Mul', ['points', 'mask'], ['used']),
+            helper.make_node('ReduceSum', ['used', 'axis'], ['count'], keepdims=1),
+            helper.make_node('Sub', ['count', 'five'], ['logits']),
+        ],
+        'tiny',
+        [whole('input_ids'), whole('attention_mask')],
+        [helper.make_tensor_value_info('logits', TensorProto.FLOAT, ['batch', 1])],
+        [
+            numpy_helper.from_array(table, 'table'),
+            helper.make_tensor('axis', TensorProto.INT64, [1], [1]),
+            helper.make_tensor('five', TensorProto.FLOAT, [], [5.0]),
+        ],
+    )
+    save_model(helper.make_model(graph, opset_imports=[helper.make_opsetid('', 17)], ir_version=8), os.path.join(HERE, 'tiny-model.onnx'))
+
+
 if __name__ == '__main__':
+    tiny_text_model()
     save('hidden-mark.png', hide_message(scene(1, 512), SDXL))
     save('star.jpg', add_star(scene(2)))
     save('clean.png', scene(3, 512))
     save('original.jpg', scene(4), 90)
     save('copy.jpg', cv2.resize(scene(4), (380, 380), interpolation=cv2.INTER_AREA), 55)  # what a site makes of the original
+    save('google-pattern.png', add_pattern(scene(6, 640), 'google'))
+    save('openai-pattern.png', add_pattern(scene(7, 640), 'openai'))
     video('star.webm', True)
     video('clean.webm', False)
     open(os.path.join(HERE, 'not-a-picture.png'), 'w').write('This is only text.\n')

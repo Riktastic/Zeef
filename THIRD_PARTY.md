@@ -10,6 +10,9 @@ The full licence texts are in [`licenses/`](licenses). `scripts/build.mjs` copie
 | [Silero VAD](https://github.com/snakers4/silero-vad) 6.3 | MIT | `src/voice/model/vad.onnx` |
 | [XLS-R 300M](https://huggingface.co/facebook/wav2vec2-xls-r-300m), Meta AI: the first layers, reduced to 8 bits, with our own classifier added | Apache 2.0 | `src/voice/model/model.*.bin` |
 | [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), Braille Institute | SIL OFL 1.1 | `src/assets/fonts/` |
+| [Pattern detector](https://github.com/Rinne414/SynthID-detector) `1ea506e`, Rinne414. Its patterns are averages of public picture sets (Apache 2.0 and CC BY 4.0, [listed by its maker](https://github.com/Rinne414/SynthID-detector/blob/main/results/DATASETS.md)) | MIT | `src/vendor/pattern-detector/` |
+| [tokenizers.js](https://github.com/huggingface/tokenizers.js) 0.3.0, Hugging Face | Apache 2.0 | `src/vendor/tokenizers/` |
+| [SlopTotal](https://huggingface.co/sloptotal/multilingual-fast-ai-detector-small) small multilingual model, version `78d0234`, based on [mmBERT](https://huggingface.co/jhu-clsp/mmBERT-small) | MIT | not included; downloaded by users who ask for it |
 | [AiSList](https://github.com/Override92/AiSList), Override92 and contributors | CC BY-NC 4.0 | not included; downloaded by each user |
 
 ## Methods
@@ -44,7 +47,7 @@ Only needed by developers: [ESLint](https://eslint.org) and [Prettier](https://p
 
 ## Adding something
 
-Prefer writing a few lines ourselves. Otherwise only use well-known projects: from an established organisation or with many users, kept up to date for at least a year, and with a clear licence.
+Prefer writing a few lines ourselves. Otherwise only use well-known projects: from an established organisation or with many users, kept up to date for at least a year, and with a clear licence. The pattern detector and SlopTotal don't meet this. The owner of Zeef chose them as experiments, on two conditions: they start switched off, and they never hide anything by themselves.
 
 1. Check that its licence allows sharing it in an MIT project.
 2. Add it to the table above and to the README, with its version.

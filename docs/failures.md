@@ -24,9 +24,12 @@ Four rules decide what Zeef does when something fails:
 | A picture can't be downloaded or opened, or is too large | No verdict | "Zeef couldn't open this picture" | yes |
 | The picture thread crashes or hangs | Stops it, and starts a new one for the next picture | The same message | yes |
 | The voice model is damaged or there's too little memory | No verdict, and the video keeps playing. After two failures it stops trying on that page | "Listening didn't work" in the popup | yes |
+| The text model doesn't arrive completely, or differs from what we expect | Refuses it. The check stays off | "The download didn't finish" | yes |
+| The text check can't start, for example with too little memory | No verdict and no mark | "The writing could not be checked" | |
 | Zeef is updated or removed while a page is open | The old script stops quietly. Hidden posts can still be opened | Nothing. Reload to use the new version | yes |
 | A file that isn't from Zeef is imported | Refuses it and changes nothing | "This isn't a list from Zeef" | yes |
 | The SynthID page can't load a picture | Hides the save button | How to save the picture by hand | yes |
+| The offline pattern check can't start | No verdict. The check at Google still works | "This check didn't work" | yes |
 | No permission for pictures or every page | The switch goes back to off | The switch | |
 
 "Tested" means that an automatic test breaks this on purpose. Most are in `test/browser/test_failures.py`; the others are in `test_report.py` and `test_pictures.py`.

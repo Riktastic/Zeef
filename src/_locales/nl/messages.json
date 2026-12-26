@@ -579,22 +579,22 @@
     "message": "Zeef kan dit venster niet openen. Sluit het en probeer het opnieuw. Blijft het misgaan? Start dan je browser opnieuw op."
   },
   "menuSynthid": {
-    "message": "Zeef: controleer met Google SynthID (experiment)"
+    "message": "Zeef: zoek naar SynthID (experiment)"
   },
   "labTitle": {
     "message": "Experimenten"
   },
   "synthid": {
-    "message": "Foto’s controleren op het verborgen merk van Google"
+    "message": "Zoeken naar verborgen merken van Google en OpenAI"
   },
   "synthidText": {
-    "message": "Geeft een extra keuze als je met rechts op een foto klikt. Zeef helpt je dan de foto te controleren op de SynthID-website van Google."
+    "message": "Geeft een extra keuze als je met rechts op een foto klikt. De controle gebeurt op je eigen computer en kan fout zijn. Zeef verbergt daarom niets vanzelf op basis hiervan."
   },
   "synTitle": {
-    "message": "Een foto controleren bij Google"
+    "message": "Is deze foto met AI gemaakt?"
   },
   "synIntro": {
-    "message": "Foto’s die zijn gemaakt met AI van Google, OpenAI en enkele andere bevatten een verborgen merk: SynthID. Zeef kan het niet lezen, maar de website van Google wel. Dat gaat in drie stappen."
+    "message": "Veel foto’s die met AI van Google en OpenAI zijn gemaakt, bevatten een onzichtbaar patroon. Zeef zoekt ernaar op je eigen computer."
   },
   "synSave": {
     "message": "Bewaar de foto"
@@ -629,8 +629,35 @@
   "synNoText": {
     "message": "Dan is hij niet met AI van een van deze bedrijven gemaakt, of is het merk verdwenen. Het bewijst niet dat de foto echt is."
   },
+  "synLooking": {
+    "message": "Bezig met zoeken…"
+  },
+  "synProgress": {
+    "message": "Bezig met zoeken… $1%"
+  },
+  "synFound": {
+    "message": "Waarschijnlijk gemaakt met AI van $1"
+  },
+  "synFoundText": {
+    "message": "De foto bevat het patroon dat deze AI achterlaat. Deze controle zit er soms naast. Vraag het daarom ook aan Google als het belangrijk is."
+  },
+  "synNone": {
+    "message": "Geen bekend patroon gevonden"
+  },
+  "synNoneText": {
+    "message": "Dit bewijst niet dat de foto echt is. Het patroon kan verdwenen zijn, en andere AI laat het niet achter."
+  },
+  "synSmall": {
+    "message": "Deze foto is te klein om te controleren"
+  },
+  "synError": {
+    "message": "Deze controle is niet gelukt"
+  },
   "synRemember": {
     "message": "Onthoud deze foto als AI"
+  },
+  "synSure": {
+    "message": "Zeker weten? Vraag het aan Google"
   },
   "pageGenerator": {
     "message": "$1 is een website voor foto’s die met AI zijn gemaakt"
@@ -658,5 +685,50 @@
   },
   "videosInfo": {
     "message": "Zeef zag het label bij $1 video’s en verbergt die in lijsten."
+  },
+  "guessTitle": {
+    "message": "Raden of een tekst door AI is geschreven"
+  },
+  "guessText": {
+    "message": "Markeert lange berichten die door AI geschreven lijken, en helpt bij “Is deze tekst door AI geschreven?”. Alleen voor Engels en Nederlands. De controle mist de meeste AI-teksten en is soms fout. Daarom verbergt Zeef niets op basis hiervan."
+  },
+  "guessGet": {
+    "message": "Downloaden ($1 MB)"
+  },
+  "guessAbout": {
+    "message": "De controle gebeurt daarna op je eigen computer en heeft ongeveer 2 GB vrij geheugen nodig bij het starten, en 1 GB tijdens het werk."
+  },
+  "guessBusy": {
+    "message": "Bezig met downloaden: $1%. Houd deze pagina open."
+  },
+  "guessReady": {
+    "message": "De tekstcontrole is klaar voor gebruik."
+  },
+  "guessFailed": {
+    "message": "Het downloaden is niet gelukt. Controleer je internet en vrije schijfruimte, en probeer het opnieuw."
+  },
+  "guessRemove": {
+    "message": "Download verwijderen"
+  },
+  "guessMark": {
+    "message": "Waarschijnlijk AI-tekst"
+  },
+  "guessReading": {
+    "message": "De tekst wordt gelezen. Dit kan een halve minuut duren."
+  },
+  "guessYes": {
+    "message": "De schrijfstijl lijkt op AI. Dit is een gok, dus beschuldig niemand op basis hiervan."
+  },
+  "guessUnsure": {
+    "message": "De schrijfstijl geeft geen duidelijk antwoord."
+  },
+  "guessShort": {
+    "message": "Deze tekst is te kort om de schrijfstijl te beoordelen."
+  },
+  "guessLanguage": {
+    "message": "De schrijfstijl kan alleen in het Engels en Nederlands beoordeeld worden."
+  },
+  "guessBroken": {
+    "message": "De schrijfstijl kon niet gecontroleerd worden."
   }
 }

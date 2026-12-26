@@ -21,7 +21,7 @@ A list you allow always wins over the community list and the voice check.
 |---|---|---|---|
 | The web page, separate from the site's own scripts | `page/`, `voice/listen.js`, `marks/feed.js` | Read and mark posts | Download from other sites |
 | The background, stopped by the browser when idle | `background/` | Downloads, lists, menus | Remember things in variables. Everything lasting is in storage |
-| Threads | `voice/worker.js`, `marks/worker.js` | Heavy work without slowing a page | Reach the page or storage |
+| Threads | `voice/worker.js`, `marks/worker.js`, `text/worker.js` | Heavy work without slowing a page | Reach the page or storage |
 
 Edge doesn't let a background script start threads. There, a hidden page (`background/engine.html`) does that. Firefox starts them from the background directly.
 
@@ -39,6 +39,7 @@ All of it is in `storage.local`, on your device only. The standard values are in
 | `blocked`, `allowed`, `accounts` | Your lists |
 | `extraLabels`, `extraHashtags`, `trustedSites`, `sitesOff` | Your additions and exceptions |
 | `aiVideos` | IDs of videos with YouTube's AI label |
+| `aiText` | Is the optional text model downloaded? Its files are in the browser's Cache Storage |
 | `heard` | Voice results: up to ten video IDs for each channel |
 | `knownTexts`, `knownImages`, `knownThumbs` | Fingerprints of what you marked, and tiny previews |
 | `listText`, `listInfo`, `listFailed` | The community list, when it arrived, and when an update last failed |
@@ -49,6 +50,6 @@ All of it is in `storage.local`, on your device only. The standard values are in
 
 - **Attributes instead of removing posts.** Sites such as Facebook break when elements disappear.
 - **Exact labels instead of words in a text.** A post that discusses AI isn't an AI post, so a label must be the complete text of an element.
-- **No guessing from writing style.** Such detectors accuse real writers.
+- **Never hide because of writing style.** Such detectors make mistakes. The optional [text check](text.md) only adds a mark.
 - **No framework.** Nothing to update, and anybody can read the code in a browser.
 - **Rules as data.** `rules.json` can repair a site within a day, and can't contain code. `shared/rules.js` refuses everything it doesn't expect.

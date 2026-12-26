@@ -7,7 +7,7 @@
  *
  * Two things deliberately do NOT count:
  *   - how the site was built. A designer may use AI for the layout while a person wrote every word.
- *   - writing style. Style detectors accuse many real writers, above all people writing in a second language.
+ *   - writing style. That is a guess at best. The optional check in text/ makes such a guess, and never hides anything.
  */
 (function (root) {
   const AI =

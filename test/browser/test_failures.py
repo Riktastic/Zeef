@@ -3,10 +3,11 @@ Every case here is also described in docs/failures.md."""
 
 import http.server
 import os
+import re
 import threading
 import time
 
-from common import TEXT, chromium, extension, finish, ok
+from common import FIXTURES, TEXT, chromium, extension, extension_page, finish, ok
 
 POST = lambda i, t: f'<article id={i} data-testid=tweet><p>{t}</p></article>'
 FEED = '<!doctype html><body>' + POST('a', 'A nice picture #aiart') + POST('b', 'Hello from me') + POST('c', 'More #aiart')
@@ -45,6 +46,7 @@ def serve(r):
 def damage(d):
     os.remove(d + '/voice/model/model.2.bin')
     os.remove(d + '/marks/worker.js')
+    os.remove(d + '/vendor/pattern-detector/patterns.bin')
 
 
 errs = []
@@ -141,4 +143,12 @@ with chromium(extension(damage, all_sites=True), serve, ['--no-proxy-server']) a
     ok(f'picture check cannot start: reported at once ({time.time() - t:.0f} s)', r is None and time.time() - t < 8, r)
     r = sw.evaluate('handlers.hear({audio:Zeef.packAudio(new Float32Array(64000))})')
     ok('voice model is damaged: an error, no verdict', bool(r and r.get('error')), r)
+    c.route(re.compile('picture.png'), lambda r: r.fulfill(path=f'{FIXTURES}/clean.png', content_type='image/png'))
+    guide = extension_page(c, sw, 'ui/synthid.html#https%3A%2F%2Fa.example%2Fpicture.png')
+    guide.wait_for_selector('#progress', state='hidden', timeout=20000)
+    ok(
+        'pattern check is damaged: says so, and Google can still be asked',
+        guide.inner_text('#answer') == TEXT['synError'] and guide.is_enabled('#save'),
+        guide.inner_text('main'),
+    )
 finish()

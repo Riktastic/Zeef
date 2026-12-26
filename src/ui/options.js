@@ -179,6 +179,40 @@ Zeef.settings = async function () {
     };
   }
 
+  /* ---------- the optional text model ---------- */
+  const showModel = (ready, text = ready ? t('guessReady') : '') => {
+    $('getText').hidden = ready;
+    $('removeText').hidden = !ready;
+    $('textInfo').textContent = text;
+  };
+  $('getText').textContent = t('guessGet', Math.round(Z.textModel.size / 1e6));
+  $('getText').onclick = async () => {
+    $('getText').disabled = true;
+    try {
+      let last = -1;
+      await Z.textModel.get(share => {
+        const percent = Math.floor(share * 100);
+        if (percent !== last) $('textInfo').textContent = t('guessBusy', (last = percent));
+      });
+      if (await store.set({ aiText: true })) showModel(true);
+    } catch (e) {
+      console.warn('Zeef: the text model was not downloaded.', e);
+      showModel(false, t('guessFailed'));
+    } finally {
+      $('getText').disabled = false;
+    }
+  };
+  $('removeText').onclick = async () => {
+    await store.set({ aiText: false });
+    await Z.textModel.remove().catch(() => false);
+    showModel(false);
+  };
+  // The browser may have thrown the files away, for example when somebody cleared all data.
+  Z.textModel.ready().then(
+    ready => showModel(ready && cfg.aiText),
+    () => showModel(false)
+  );
+
   /* ---------- voices and updates ---------- */
   function heard() {
     const all = Object.values(cfg.heard);

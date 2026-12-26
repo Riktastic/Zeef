@@ -4,7 +4,7 @@
 const SHARED = ['shared/settings.js', 'shared/words.js', 'shared/channels.js', 'shared/sites.js', 'shared/rules.js', 'shared/prints.js'];
 
 /** Files that only the voice check needs. An edition without voices leaves them out. */
-export const VOICE_ONLY = ['voice/listen.js', 'voice/worker.js', 'voice/model', 'vendor/onnxruntime'];
+export const VOICE_ONLY = ['voice/listen.js', 'voice/worker.js', 'voice/model'];
 
 /** Runs in the web pages of the supported sites. */
 export const PAGE = [
@@ -14,6 +14,8 @@ export const PAGE = [
   'page/videos.js',
   'page/report.js',
   'page/content.js',
+  'text/judge.js',
+  'page/guess.js',
   'voice/score.js',
   'voice/listen.js',
   'marks/pixels.js',
@@ -29,6 +31,7 @@ const BACKGROUND = [
   ...SHARED,
   'shared/generators.js',
   'voice/score.js',
+  'text/judge.js',
   'marks/file-marks.js',
   'background/lists.js',
   'background/pictures.js',
@@ -37,4 +40,4 @@ const BACKGROUND = [
 
 /** Edge does heavy work in a hidden page (background/engine.html). Firefox does it in the background itself. */
 export const BACKGROUND_EDGE = BACKGROUND;
-export const BACKGROUND_FIREFOX = ['voice/engine.js', 'marks/look.js', ...BACKGROUND];
+export const BACKGROUND_FIREFOX = ['shared/thread.js', 'voice/engine.js', 'text/engine.js', 'marks/look.js', ...BACKGROUND];

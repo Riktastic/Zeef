@@ -86,6 +86,26 @@ html:not([data-zeef-pick]) [data-zeef='icon']:hover::after {
   content: 'AI: ' attr(data-zeef-why);
 }
 
+/* A guess about the text of a post that stays visible. See guess.js. */
+html:not([data-zeef-pick]) [data-zeef-guess]:not([data-zeef]) {
+  position: relative !important;
+}
+html:not([data-zeef-pick]) [data-zeef-guess]:not([data-zeef])::before {
+  content: attr(data-zeef-guess);
+  position: absolute;
+  top: 8px;
+  right: 56px;
+  z-index: 2147483000;
+  padding: 2px 10px;
+  border-radius: 12px;
+  pointer-events: none;
+  background: var(--zeef-page);
+  color: var(--zeef-text);
+  font:
+    600 13px/1.5 system-ui,
+    sans-serif;
+}
+
 /* A message at the bottom of the page. */
 #zeef-note {
   position: fixed;

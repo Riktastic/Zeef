@@ -20,9 +20,10 @@ src/
   shared/       used everywhere: settings, label words, channel names, site rules, fingerprints
   page/         runs in web pages: finding, hiding and reporting posts
   background/   runs in the background: lists, downloads, menus, pictures
-  ui/           popup, settings, welcome page and the SynthID guide
+  ui/           popup, settings, welcome page and the SynthID check
   marks/        AI marks in picture files and pixels
   voice/        the AI voice check, with its model in voice/model/
+  text/         the optional check of written text
   vendor/       code by others, never edited
   assets/       icons and font
   _locales/     every text people see, one folder for each language
@@ -31,6 +32,7 @@ test/unit/      quick tests, without a browser
 test/browser/   tests in real browsers
 test/fixtures/  pictures and videos for the tests, drawn by make.py
 tools/voice/    training and measuring the voice model
+tools/text/     measuring the text model
 docs/           guides
 store/          texts and pictures for the stores
 licenses/       licence texts of the libraries
@@ -73,14 +75,15 @@ Write for people who rarely use a computer: short sentences, say what a button d
 |---|---|---|
 | The channel list | Daily | By itself |
 | Is the channel list still readable? | Weekly | GitHub runs `.github/workflows/weekly.yml` and mails you when it fails |
+| Is the text model still at its address? | Weekly | The same |
 | A site changed its layout | When somebody reports it | "Repairing a site" above |
 | A new version | When needed | Add it to `CHANGELOG.md`, raise `version` in `package.json`, push a tag such as `v0.9.0` |
 
-There are no packages to keep up to date.
+`THIRD_PARTY.md` lists the few parts by others, with their versions. None of them has to be kept up to date to keep working.
 
 ## Rules we follow
 
-Rule zero: **keep it small.** A new check has to catch a lot, be easy to explain, and need no unknown project.
+Rule zero: **keep it small.** A new check has to catch a lot, be easy to explain, and need no unknown project. The two exceptions are in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 1. **Hiding something human is worse than missing something AI.** Every new rule needs a test that shows what it does *not* match.
 2. **Filter information, not tools.** No rules that hide AI buttons or menus.
@@ -105,7 +108,8 @@ python3 test/browser/run.py feeds pictures   # only some
 | `settings` | Popup, welcome page, settings, Dutch | |
 | `report` | Hiding and reporting a post, rule updates | |
 | `failures` | No internet, damaged settings, full disk, missing files | |
-| `pictures` | Marks, your own database, the SynthID guide | |
+| `pictures` | Marks, your own database, the SynthID check | |
+| `text` | The optional text check, with a tiny stand-in for its model | |
 | `voice` | An AI voice and a real one | `CLIP_AI` and `CLIP_HUMAN`: two webm videos |
 | `firefox` | The main things again in Firefox | `GECKODRIVER`, and `FIREFOX` if it isn't in its usual place |
 | `voice_firefox` | Voices in Firefox | all of the above and a sound device |

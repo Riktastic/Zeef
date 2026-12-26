@@ -79,14 +79,26 @@ This doesn't recognise a translation or a text that was rewritten completely. Fo
 - **SynthID**, the invisible mark of Google, OpenAI and others. See below.
 - **Logos of other tools**, such as Sora or Kling. Each needs real examples to test with.
 
-## Experimental: checking SynthID with Google
+## Experimental: SynthID and other invisible patterns
 
-Switch it on under *Settings*, *For advanced users*, *Experiments*. Right-clicking a picture then has an extra choice. It opens a page that:
+Switch it on under *Settings*, *For advanced users*, *Experiments*. Right-clicking a picture then has an extra choice, which opens a page with two checks.
 
-1. saves the original picture to your computer
-2. opens <https://synthid.com>, where you sign in and add the picture yourself
-3. remembers the picture as AI when you say that Google found a mark
+**1. On your own computer.** Zeef uses [Rinne414's pattern detector](https://github.com/Rinne414/SynthID-detector) (MIT). Pictures from Google's and OpenAI's generators share a faint, fixed pattern. The detector compares a picture with six known patterns. It doesn't read SynthID itself, and sends nothing anywhere.
 
-**Why not automatic?** The terms of synthid.com don't allow programs to send pictures. Google has a service for developers, but it needs approval and a secret key, which a public extension can't hold. There are unofficial detectors that work offline. They are made by unknown projects and have to guess the pattern, so Zeef doesn't include one.
+Results published by its maker, for pictures that weren't used to build it (December 2026):
 
-**What Google receives:** the picture, because you add it there. Zeef itself sends nothing. According to synthid.com (December 2026), files are deleted right after the check, and a digital signature of the file is kept for 24 hours to count your checks.
+| Picture | Google | GPT Image 2 | GPT Image 1 and 1.5 |
+|---|---|---|---|
+| Original file | 97% found | 85% | 89% |
+| Saved as JPEG 75 | 94% | 85% | 89% |
+| Screenshot, JPEG 85 | 85% | 78% | 0% |
+
+Wrongly found: 2 of 450 checks of real photos, and 4 of 400 checks of pictures from other AI.
+
+We also tried it on 19 ordinary photos and 92 cut, resized, mirrored or compressed copies: no wrong finds. That's too few to confirm the numbers above. We had no real Google or OpenAI pictures to test with.
+
+**2. At Google.** For certainty. The page saves the original picture and opens <https://synthid.com>, where you sign in and add the picture yourself. Zeef doesn't do that for you, because the terms of that website don't allow programs to send pictures. Google then receives the picture. According to synthid.com (December 2026), files are deleted right after the check, and a digital signature of the file is kept for 24 hours to count your checks.
+
+**Why this doesn't hide pictures in a feed:** at 1 mistake in about 200 photos, somebody who scrolls past a thousand photos would miss several real ones. The search also takes seconds for each picture. And the detector is only a few days old. So it informs, and you decide.
+
+**Why it stays an experiment:** a new AI model can have another pattern, which the detector then misses. A newer version can be copied to `src/vendor/pattern-detector/`; the README there says how.

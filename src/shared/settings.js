@@ -14,6 +14,7 @@
     voice: null, // listen for AI voices; null = automatic (on for computers, off for phones)
     voicePause: true, // pause a video that sounds like AI, instead of only showing a note
     images: false, // look for AI marks in pictures and videos of a feed; needs an extra permission
+    aiText: false, // experimental: guess whether a text was written by AI; on after the model is downloaded
     synthid: false, // experimental: help with checking a picture on Google's SynthID website
     everyPage: false, // check the text of every page; needs an extra permission
     trustedSites: [], // websites whose text is not checked automatically

@@ -3,14 +3,14 @@
 /* ---------- the hidden page of Edge ---------- */
 
 let opening = null;
-/** Edge only: opens the hidden page that is allowed to run the voice thread. */
+/** Edge only: opens the hidden page that is allowed to run threads. */
 async function openEngine() {
   if (await chrome.offscreen.hasDocument()) return;
   opening ??= chrome.offscreen
     .createDocument({
       url: 'background/engine.html',
       reasons: ['WORKERS'],
-      justification: 'Checks on this computer whether a voice or picture is AI.'
+      justification: 'Checks on this computer whether a voice, picture or text is AI.'
     })
     .finally(() => {
       opening = null;

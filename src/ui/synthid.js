@@ -1,8 +1,11 @@
-/* Zeef - experimental: helps somebody check one picture on Google's SynthID website. Started by ui.js.
+/* Zeef - experimental: was this picture made with AI from Google or OpenAI? Started by ui.js.
  *
- * Why not automatically? Only Google can read SynthID reliably, and the terms of synthid.com forbid programs to send
- * pictures. So the person sends the picture, and Zeef does the work around it: saving the original file, and
- * remembering the picture when the answer is "AI".
+ * Two checks, from quick to certain:
+ *   1. here, on this computer: compares the picture with known patterns (vendor/pattern-detector)
+ *   2. at Google: the person sends the picture to synthid.com. Zeef only helps with saving the original file and
+ *      remembering the answer, because Google's terms forbid programs to send pictures.
+ *
+ * The first check is wrong now and then. So it only informs, and never hides anything by itself.
  *
  * The addresses of the picture and its page are behind the "#", which browsers never send to a server. */
 Zeef.synthid = async function () {
@@ -31,15 +34,22 @@ Zeef.synthid = async function () {
     $('result').textContent = t('synNoText');
   };
 
-  const website = Z.generatorOf(url, page);
-  if (website) {
-    $('explain').textContent = t('picMaker', website);
-    $('known').hidden = false;
+  /** Shows the outcome of the first check. */
+  function answer(title, text = '', maker = '') {
+    $('progress').hidden = true;
+    $('answer').textContent = t(title, maker);
+    $('explain').textContent = text && t(text, maker);
+    $('remember').hidden = !maker;
   }
 
+  // A website for AI pictures says more than any pattern, so there is no need to search.
+  const website = Z.generatorOf(url, page);
+
+  /* ---------- the picture ---------- */
+  let blob;
   try {
     if (!/^(https?:|data:image\/)/.test(url)) throw new Error('not a picture address');
-    const blob = await (await Z.download(url, 20)).blob(); // the original bytes: a changed file can lose its mark
+    blob = await (await Z.download(url, 20)).blob(); // the original bytes: a changed file can lose its mark
     if (!blob.type.startsWith('image/')) throw new Error(`not a picture but ${blob.type}`);
     const file = URL.createObjectURL(blob);
     $('picture').src = file;
@@ -52,5 +62,27 @@ Zeef.synthid = async function () {
     console.warn('Zeef: the picture could not be loaded.', e);
     $('save').hidden = true;
     $('saveText').textContent = t('synFailed');
+    if (!website) return answer('picFailed');
+  }
+  if (website) return answer('synWebsite', 'picMaker', website);
+
+  /* ---------- the check on this computer ---------- */
+  try {
+    const { Checker, browserCanRunIt } = await import('/vendor/pattern-detector/checker.js');
+    if (!browserCanRunIt()) throw new Error('this browser is too old for the pattern check');
+    // "wide" also looks for cut and resized pictures. That takes most of the time, so there is a progress bar.
+    const report = ({ stage, progress = 0 }) => {
+      if (stage !== 'wide') return;
+      $('progress').value = progress;
+      $('answer').textContent = t('synProgress', Math.round(progress * 100));
+    };
+    const found = await new Checker().check(blob, { wide: true, signal: new AbortController().signal, report });
+    if (found.unreadable) answer('synError', 'synNoneText');
+    else if (found.tooSmall) answer('synSmall', 'synNoneText');
+    else if (found.name) answer('synFound', 'synFoundText', found.name.startsWith('openai') ? 'OpenAI' : 'Google');
+    else answer('synNone', 'synNoneText');
+  } catch (e) {
+    console.warn('Zeef: the pattern check failed.', e);
+    answer('synError', 'synNoneText');
   }
 };

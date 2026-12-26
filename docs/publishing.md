@@ -6,8 +6,8 @@
 
 | Edition | Size | For |
 |---|---|---|
-| **without-voice** | 0.2 MB | The stores. A small download, and quicker to review |
-| complete | 89 MB | People who also want the check for AI voices |
+| **without-voice** | 6 MB | The stores. A small download, and quicker to review |
+| complete | 90 MB | People who also want the check for AI voices |
 
 Both may be shared: all parts have a clear licence, see [THIRD_PARTY.md](../THIRD_PARTY.md). Starting a store with the small edition is easier. You can add the voice check in a later version: settings stay as they are.
 
@@ -44,7 +44,7 @@ Firefox only keeps add-ons that Mozilla signed.
 1. Sign in at <https://addons.mozilla.org/developers/> and submit `zeef-firefox-<version>-without-voice.zip`.
 2. Choose **On this site** to list it publicly. That's also the way to Android.
 3. Tick **Firefox for Android** only after you tested on a real phone.
-4. Mozilla asks whether the code was changed by a tool. Answer **no**: the files are copied as they are. ONNX Runtime, in the complete edition only, is an unchanged file from its makers.
+4. Mozilla asks whether the code was changed by a tool. Answer **no**: the files are copied as they are. The files in `vendor/` are unchanged files from their makers. The source of `kernel.wasm` is next to it, with the command that builds it.
 
 `npm run lint:firefox` runs Mozilla's own check first. It should report 0 errors.
 
