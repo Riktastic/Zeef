@@ -1,5 +1,8 @@
 # Changes
 
+## 0.25.0
+- Experiment: looks for the invisible patterns of Google and OpenAI in YouTube thumbnails, and puts a mark on the video. Off until you switch it on, and it never hides anything.
+
 ## 0.24.1
 - Repair: a blurred or folded AI answer no longer covers the menus and search suggestions of the website.
 

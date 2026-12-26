@@ -19,6 +19,7 @@
  *   id(post)                what makes this post different from all others, to count it once
  *   mark(post)              the message to the background that adds this post to your database, when text and pictures aren't enough
  *   video()                 the id and title of the video that is open, as { id, title }
+ *   thumbs(post)            addresses of the large thumbnail of a video, the best one first
  *   open()                  the channel of the open page
  *   openName()              its name for people, when the key itself isn't readable
  *   clicked(element, post)  the key under the mouse, for the right-click menu
@@ -44,6 +45,7 @@
     id: () => '',
     mark: () => null,
     video: () => null,
+    thumbs: () => [],
     open: () => '',
     openName: () => '',
     clicked: (_element, post) => (post ? adapter.whose(post) : '')
@@ -516,7 +518,8 @@
     active: () => on && alive(),
     rescan: queue,
     isLabel: text => labels.has(Z.norm(text)),
-    pageChannel: adapter.open
+    pageChannel: adapter.open,
+    thumbs: adapter.thumbs
   };
   await load();
 

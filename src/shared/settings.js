@@ -22,6 +22,7 @@
     synthid: false, // experimental: help with checking a picture on Google's SynthID website
     synthidFeed: false, // experimental: also look for those patterns in the pictures of a feed; needs an extra permission
     offline: false, // never use the internet by itself: no daily updates, no questions to YouTube, no pictures of a feed
+    thumbnails: false, // experimental: the same for thumbnails of videos; needs a permission of its own
     everyPage: false, // check the text of every page; needs an extra permission
     trustedSites: [], // websites whose text is not checked automatically
     autoRules: true, // download newer site rules once a day

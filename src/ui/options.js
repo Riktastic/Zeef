@@ -274,7 +274,8 @@ Zeef.settings = async function () {
   for (const [key, origins] of [
     ['everyPage', ['*://*/*']],
     ['images', Z.pictureOrigins()],
-    ['synthidFeed', Z.pictureOrigins()]
+    ['synthidFeed', Z.pictureOrigins()],
+    ['thumbnails', ['https://i.ytimg.com/*']]
   ]) {
     api.permissions.contains({ origins }).then(yes => {
       $(key).checked = !!cfg[key] && yes;
@@ -387,7 +388,7 @@ Zeef.settings = async function () {
     for (const [k, c] of Object.entries(changes)) if (k in Z.DEFAULTS) Object.assign(cfg, Z.clean({ [k]: c.newValue }, [k]));
     cfg.voice ??= !phone;
     for (const el of document.querySelectorAll('[data-key]')) el.checked = cfg[el.dataset.key];
-    for (const key of ['images', 'synthidFeed', 'everyPage']) if (changes[key]) $(key).checked = cfg[key];
+    for (const key of ['images', 'synthidFeed', 'thumbnails', 'everyPage']) if (changes[key]) $(key).checked = cfg[key];
     showLevel();
     showOwnAi();
     if (changes.stats) Z.showStats();

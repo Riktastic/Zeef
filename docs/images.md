@@ -103,4 +103,6 @@ We also tried it on 19 ordinary photos and 92 cut, resized, mirrored or compress
 
 **By itself in a feed (off by default).** The second switch checks the pictures that you scroll past on social media, one at a time. It uses only the detector's quick search, which finds whole pictures, also when the website made them smaller, but not cut ones. A post with a pattern gets the mark "Maybe an AI picture by Google", and stays visible. Measured on a computer with two processor cores: 0.8 seconds for each picture, and no mistakes in 272 versions of 17 ordinary photos. That's too few photos to promise anything.
 
+**YouTube thumbnails (off by default).** A third switch does the same for the thumbnails you see. It downloads the largest version from YouTube, because the pattern is lost in the small one: the same picture that is found at 1280 pixels wide isn't found at 720. We tried 7 real thumbnails, scaled to 1249 pixels: 3 of the 4 that look like AI were found, 2 by Google and 1 by OpenAI, and none of the 3 others. We don't know for certain how any of them was made. The mark says nothing about the video itself.
+
 **Why it stays an experiment:** a new AI model can have another pattern, which the detector then misses. A newer version can be copied to `src/vendor/pattern-detector/`; the README there says how.

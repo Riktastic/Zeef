@@ -1207,5 +1207,14 @@
   },
   "privacyMore": {
     "message": "Tout lire sur la confidentialité"
+  },
+  "thumbnails": {
+    "message": "Le faire pour les miniatures YouTube"
+  },
+  "thumbnailsText": {
+    "message": "Vérifie une par une la grande version des miniatures que vous voyez et ajoute une marque à la vidéo. La vidéo elle-même peut être vraie. Votre navigateur demande d’abord l’autorisation."
+  },
+  "thumbMark": {
+    "message": "Miniature peut-être créée par l’IA de $1"
   }
 }

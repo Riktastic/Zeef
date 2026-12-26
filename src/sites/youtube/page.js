@@ -98,6 +98,12 @@
     },
     counts: 'videos',
     id: post => Z.videos.videoIn(post),
+    // The marks of AI pictures only survive in the largest size. Not every video has the first one.
+    thumbs(post) {
+      const id = Z.videos.videoIn(post),
+        short = post.querySelector('a[href*="/shorts/"]');
+      return id ? (short ? ['oardefault'] : ['maxresdefault', 'hq720']).map(size => `https://i.ytimg.com/vi/${id}/${size}.jpg`) : [];
+    },
     mark(post) {
       const id = Z.videos.videoIn(post);
       return id ? { type: 'video', id, title: Z.videos.titleOf(post) } : null;

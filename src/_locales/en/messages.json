@@ -1207,5 +1207,14 @@
   },
   "privacyMore": {
     "message": "Read everything about privacy"
+  },
+  "thumbnails": {
+    "message": "Do this for YouTube thumbnails"
+  },
+  "thumbnailsText": {
+    "message": "Checks the large version of each thumbnail you see, one at a time, and puts a mark on the video. The video itself can still be real. Your browser asks for permission first."
+  },
+  "thumbMark": {
+    "message": "Thumbnail maybe by AI from $1"
   }
 }

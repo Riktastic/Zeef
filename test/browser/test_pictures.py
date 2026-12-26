@@ -42,15 +42,33 @@ PATTERNS = ''.join(
     f'<article id={n} data-testid=tweet style="height:300px"><img src="https://pbs.twimg.com/{f}" height=250></article>'
     for n, f in (('google', 'google-pattern.png'), ('openai', 'openai-pattern.png'), ('photo', 'original.jpg'))
 )
+VIDEOS = ''.join(
+    f'<ytd-rich-item-renderer id={n} style="display:block;height:200px"><a href="{link}">{n}</a><a href="/@{n}">x</a></ytd-rich-item-renderer>'
+    for n, link in (
+        ('vgoogle', '/watch?v=googlevideo'),
+        ('vopenai', '/shorts/openaivideo'),
+        ('vsmall', '/watch?v=smallervide'),
+        ('vphoto', '/watch?v=photovideo1'),
+    )
+)
+# The large size of the third video doesn't exist, so Zeef has to take the next one.
+THUMBS = {
+    '/vi/googlevideo/maxresdefault.jpg': 'google-pattern.png',
+    '/vi/openaivideo/oardefault.jpg': 'openai-pattern.png',
+    '/vi/smallervide/hq720.jpg': 'google-pattern.png',
+    '/vi/photovideo1/maxresdefault.jpg': 'clean.png',
+}
 HOSTS = set()
 
 
 class H(http.server.BaseHTTPRequestHandler):  # answers for every address, also inside the extension
     def do_GET(self):
         HOSTS.add(self.headers.get('Host', ''))
-        f = os.path.join(FIXTURES, self.path.split('/')[-1])
+        if self.path.startswith('/vi/') and self.path not in THUMBS:
+            return self.send_error(404)
+        f = os.path.join(FIXTURES, THUMBS.get(self.path, self.path.split('/')[-1]))
         hit = re.search(r'\.(png|jpg|webm)$', f) and os.path.exists(f)
-        b = open(f, 'rb').read() if hit else ('<!doctype html><body>' + (PATTERNS if self.path == '/patterns' else FEED)).encode()
+        b = open(f, 'rb').read() if hit else ('<!doctype html><body>' + {'/patterns': PATTERNS, '/thumbs': VIDEOS}.get(self.path, FEED)).encode()
         self.send_response(200)
         self.send_header('Content-Type', {'png': 'image/png', 'jpg': 'image/jpeg', 'webm': 'video/webm'}[f[-4:].strip('.')] if hit else 'text/html')
         self.send_header('Content-Length', str(len(b)))
@@ -172,6 +190,19 @@ with chromium(
     sw.evaluate('chrome.storage.local.set({synthidFeed:false})')
     pg.wait_for_timeout(1800)
     ok('patterns in a feed: off again', not pg.query_selector('[data-zeef-guess]'))
+    # experimental: the same for thumbnails
+    pg.goto('https://www.youtube.com/thumbs')
+    sw.evaluate('chrome.storage.local.set({thumbnails:true})')
+    until(pg, lambda: len(pg.query_selector_all('[data-zeef-guess]')) >= 3, 60)
+    pg.wait_for_timeout(4000)
+    marks = pg.evaluate('Object.fromEntries([...document.querySelectorAll("[data-zeef-guess]")].map(e => [e.id, e.dataset.zeefGuess]))')
+    says = lambda maker: TEXT['thumbMark'].replace('$1', maker)
+    ok('thumbnails: marked, also in the next size', marks == {'vgoogle': says('Google'), 'vopenai': says('OpenAI'), 'vsmall': says('Google')}, marks)
+    ok('thumbnails: nothing is hidden', not pg.query_selector('[data-zeef]'))
+    shot(pg, 'thumbnails')
+    sw.evaluate('chrome.storage.local.set({thumbnails:false})')
+    pg.wait_for_timeout(1800)
+    ok('thumbnails: off again', not pg.query_selector('[data-zeef-guess]'))
     # experimental: the guide for Google's SynthID website
     with c.expect_page() as opened:
         sw.evaluate('openSynthid("https://a.example/hidden-mark.png")')

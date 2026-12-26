@@ -1207,5 +1207,14 @@
   },
   "privacyMore": {
     "message": "Leer todo sobre la privacidad"
+  },
+  "thumbnails": {
+    "message": "Hacerlo con las miniaturas de YouTube"
+  },
+  "thumbnailsText": {
+    "message": "Comprueba una a una la versión grande de cada miniatura que ves y pone una marca en el vídeo. El vídeo en sí puede ser real. Tu navegador pide permiso primero."
+  },
+  "thumbMark": {
+    "message": "Miniatura quizá hecha con IA de $1"
   }
 }

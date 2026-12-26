@@ -4,9 +4,9 @@
 (function () {
   const Z = globalThis.Zeef,
     site = Z.siteFor(location.hostname);
-  if (site?.kind !== 'social') return; // the pictures and titles on other websites say little about who made them
+  if (!site?.posts) return; // pictures and titles on other websites say little about who made them
   const texts = new Map(); // text of a post -> is it probably AI?
-  const pictures = new Map(); // address of a picture -> 'Google', 'OpenAI' or ''
+  const pictures = new Map(); // address of a picture -> 'Google', 'OpenAI', '' for nothing, or null when it couldn't be checked
   const MIN = 256; // smaller pictures hold too little of a pattern
   let busy = false;
 
@@ -23,9 +23,12 @@
 
   setInterval(async () => {
     if (busy || document.hidden || !Z.page) return;
-    const { aiText, synthid, synthidFeed } = Z.page.settings(),
-      feed = synthid && synthidFeed && site.pictures;
-    if (!Z.page.active() || !(aiText || feed)) {
+    const cfg = Z.page.settings(),
+      social = site.kind === 'social', // a video has no text to judge
+      aiText = social && cfg.aiText,
+      feed = social && cfg.synthid && cfg.synthidFeed && site.pictures,
+      thumbs = !social && cfg.synthid && cfg.thumbnails;
+    if (!Z.page.active() || !(aiText || feed || thumbs)) {
       for (const el of document.querySelectorAll('[data-zeef-guess]')) el.removeAttribute('data-zeef-guess');
       return;
     }
@@ -33,12 +36,15 @@
     for (const post of document.querySelectorAll(site.posts)) {
       if (post.hasAttribute('data-zeef') || post.parentElement?.closest(site.posts) || !inView(post)) continue;
       const text = aiText ? Z.page.mainText(post) : '',
-        images = feed ? picturesOf(post) : [];
+        large = thumbs ? Z.page.thumbs(post) : [],
+        // the first size that isn't known to be missing
+        images = feed ? picturesOf(post) : large.filter(src => pictures.get(src) !== null).slice(0, 1);
       const maker = images.map(src => pictures.get(src)).find(Boolean);
-      const mark = [maker && Z.t('patternMark', maker), texts.get(text) && Z.t('guessMark')].filter(Boolean).join(', ');
+      const mark = [maker && Z.t(thumbs ? 'thumbMark' : 'patternMark', maker), texts.get(text) && Z.t('guessMark')].filter(Boolean).join(', ');
       // Sites reuse an element for another post while you scroll, so a mark may have to go again.
       if (mark) post.setAttribute('data-zeef-guess', mark);
       else post.removeAttribute('data-zeef-guess');
+      post.toggleAttribute('data-zeef-left', !!mark && !!thumbs); // the website has its own buttons at the top right of a video
       if (ask) continue;
       const url = images.find(src => /^https:/.test(src) && !pictures.has(src));
       if (url) ask = { type: 'pattern', url };
@@ -47,7 +53,7 @@
     if (!ask) return;
     busy = true;
     const r = await Z.page.send(ask);
-    if (ask.url) keep(pictures, ask.url, r?.maker || '');
+    if (ask.url) keep(pictures, ask.url, r ? r.maker : null);
     else keep(texts, ask.text, r?.answer === 'ai');
     busy = false;
   }, 1000);

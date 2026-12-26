@@ -1207,5 +1207,14 @@
   },
   "privacyMore": {
     "message": "Lees alles over privacy"
+  },
+  "thumbnails": {
+    "message": "Dit doen voor miniaturen op YouTube"
+  },
+  "thumbnailsText": {
+    "message": "Controleert de grote versie van elke miniatuur die je ziet, één voor één, en zet een merkje op de video. De video zelf kan wel echt zijn. Je browser vraagt eerst om toestemming."
+  },
+  "thumbMark": {
+    "message": "Miniatuur misschien van AI van $1"
   }
 }

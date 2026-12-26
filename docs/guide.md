@@ -19,7 +19,7 @@
 | Long posts and texts, as an experiment | Whether the writing looks like AI, in English and Dutch. Needs a download of 597 MB |
 | Social feeds, if you switch it on | Pictures with an AI mark, and videos with Google's AI star in the corner |
 | Any image, when you ask | Whether the file or its pixels carry an AI mark, including Content Credentials (C2PA) |
-| Any image, as an experiment | Whether it has the invisible pattern of Google's or OpenAI's picture AI, checked on your own computer. If you switch it on, also by itself in your feed, with a mark on the post |
+| Any image, as an experiment | Whether it has the invisible pattern of Google's or OpenAI's picture AI, checked on your own computer. If you switch it on, also by itself in your feed and for YouTube thumbnails, with a mark |
 
 ## Use
 

@@ -1207,5 +1207,14 @@
   },
   "privacyMore": {
     "message": "Alles über Datenschutz lesen"
+  },
+  "thumbnails": {
+    "message": "Das für YouTube-Thumbnails tun"
+  },
+  "thumbnailsText": {
+    "message": "Prüft die große Version jedes Thumbnails, das du siehst, eins nach dem anderen, und markiert das Video. Das Video selbst kann trotzdem echt sein. Dein Browser fragt zuerst um Erlaubnis."
+  },
+  "thumbMark": {
+    "message": "Thumbnail vielleicht von KI von $1"
   }
 }

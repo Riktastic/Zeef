@@ -513,7 +513,8 @@ h4 {
 .switch.sub {
   margin-left: 20px;
 }
-.switch:has(:not(:checked)):not(:has(:checked)) + .sub {
+.switch:not(.sub):has(:not(:checked)):not(:has(:checked)) + .sub,
+.switch:not(.sub):has(:not(:checked)):not(:has(:checked)) + .sub + .sub {
   display: none;
 }
 .switch.line {

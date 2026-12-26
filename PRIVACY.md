@@ -13,7 +13,7 @@ Every connection is a download. Zeef adds nothing about you, and sends no cookie
 | Once a day (every half hour after a failure) | GitHub | The lists of AI channels and AI artists, the filter lists under *More*, and Zeef's own rules for websites |
 | On YouTube, when a list doesn't say whose video it is | YouTube itself | The name of the channel. YouTube already knows which videos it put on your page |
 | When you ask Zeef to check a picture | The website that shows the picture | The same picture again |
-| When you switch on a check of the pictures in your feed (off at first) | The same servers that show you the pictures | The same pictures again |
+| When you switch on a check of the pictures in your feed, or of YouTube thumbnails (off at first) | The same servers that show you the pictures | The same pictures again, sometimes in a larger size |
 | When you download the text model (off at first) | Hugging Face | The model, once. After that the check needs no internet |
 
 **Don't use the internet by itself**, under *Settings*, *More*, *Privacy*, stops the first two and the checks in your feed.
