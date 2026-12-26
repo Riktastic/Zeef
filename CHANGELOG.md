@@ -1,5 +1,8 @@
 # Changes
 
+## 0.13.1
+- The settings have a menu with five parts: look, what to look for, your lists, experiments and updates. Related settings are together, and "For advanced users" is gone.
+
 ## 0.13.0
 - Experiment: guesses whether a text was written by AI, with the model of SlopTotal. An optional download of 597 MB, for English and Dutch. It marks long posts and helps "Is this text written by AI?", and never hides anything.
 - The offline check for invisible patterns, such as SynthID, is back as an experiment.

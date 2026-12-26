@@ -150,16 +150,16 @@
     "message": "What should Zeef look for?"
   },
   "findChannels": {
-    "message": "AI channels on YouTube"
+    "message": "AI channels"
   },
   "findChannelsText": {
-    "message": "Uses a list of channels, kept by volunteers."
+    "message": "Hides channels you chose yourself, and channels on a list kept by volunteers."
   },
   "findVoice": {
-    "message": "AI voices on YouTube"
+    "message": "AI voices"
   },
   "findVoiceText": {
-    "message": "Listens for a moment and pauses the video when a voice sounds like AI. It can be wrong. Uses more battery on a phone."
+    "message": "Listens for a moment whether a voice sounds like AI. It can be wrong. Uses more battery on a phone."
   },
   "findLabels": {
     "message": "Posts with an AI label"
@@ -233,9 +233,6 @@
   "knownCount": {
     "message": "$1 pictures and $2 texts"
   },
-  "advanced": {
-    "message": "For advanced users"
-  },
   "allowedTitle": {
     "message": "Channels that are always shown"
   },
@@ -255,7 +252,7 @@
     "message": "Hashtag"
   },
   "voiceTitle": {
-    "message": "AI voices"
+    "message": "AI voices on YouTube"
   },
   "voicePause": {
     "message": "Pause a video that sounds like AI"
@@ -265,9 +262,6 @@
   },
   "voiceForget": {
     "message": "Forget these results"
-  },
-  "knownTitle": {
-    "message": "List of known AI pictures and texts"
   },
   "knownText": {
     "message": "You can share your list with others. The file holds only codes, not the pictures or texts. Only add files from people you trust: everything in them is hidden for you."
@@ -290,14 +284,11 @@
   "notADatabase": {
     "message": "This isn’t a list from Zeef."
   },
-  "updatesTitle": {
-    "message": "Updates"
-  },
   "updatesText": {
     "message": "Websites change often. Once a day, Zeef gets the newest list of AI channels and learns where to find posts."
   },
   "useList": {
-    "message": "Use the list of AI channels"
+    "message": "Also use the volunteers’ list"
   },
   "listCredit": {
     "message": "The list is AiSList, kept by volunteers (CC BY-NC 4.0)"
@@ -312,10 +303,10 @@
     "message": "Updating…"
   },
   "updated": {
-    "message": "$1 channels, updated $2"
+    "message": "$1 channels, updated $2."
   },
   "neverUpdated": {
-    "message": "Not downloaded yet"
+    "message": "Not downloaded yet."
   },
   "updateFailed": {
     "message": "Updating didn’t work. Check your internet connection. Zeef also tries again by itself."
@@ -581,14 +572,11 @@
   "menuSynthid": {
     "message": "Zeef: look for SynthID (experimental)"
   },
-  "labTitle": {
-    "message": "Experiments"
-  },
   "synthid": {
     "message": "Look for hidden marks from Google and OpenAI"
   },
   "synthidText": {
-    "message": "Adds a choice when you right-click a picture. The check runs on your own computer and can be wrong, so Zeef never hides anything because of it by itself."
+    "message": "Adds a choice when you right-click a picture. The check runs on your own computer."
   },
   "synTitle": {
     "message": "Was this picture made with AI?"
@@ -675,7 +663,7 @@
     "message": "The title says: AI"
   },
   "findTitles": {
-    "message": "AI in the title on YouTube"
+    "message": "AI in the title"
   },
   "findTitlesText": {
     "message": "Hides videos that say so themselves, such as “Top 10 AI songs”. Videos about AI stay."
@@ -690,7 +678,7 @@
     "message": "Guess whether a text was written by AI"
   },
   "guessText": {
-    "message": "Marks long posts that look written by AI, and helps “Is this text written by AI?”. English and Dutch only. It misses most AI texts and is sometimes wrong, so it never hides anything."
+    "message": "Marks long posts that look written by AI, and helps “Is this text written by AI?”. It works for English and Dutch, and misses most AI texts."
   },
   "guessGet": {
     "message": "Download ($1 MB)"
@@ -730,5 +718,35 @@
   },
   "guessBroken": {
     "message": "The writing could not be checked."
+  },
+  "navLook": {
+    "message": "Look"
+  },
+  "navFind": {
+    "message": "What to look for"
+  },
+  "navLists": {
+    "message": "Your lists"
+  },
+  "navExperiments": {
+    "message": "Experiments"
+  },
+  "navUpdates": {
+    "message": "Updates"
+  },
+  "placeSocial": {
+    "message": "Social media"
+  },
+  "placeOther": {
+    "message": "Google and other websites"
+  },
+  "extraTitle": {
+    "message": "Extra words to look for"
+  },
+  "memoryTitle": {
+    "message": "What Zeef remembers"
+  },
+  "experimentsText": {
+    "message": "These checks are new and sometimes wrong. They only inform you and never hide anything."
   }
 }

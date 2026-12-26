@@ -81,7 +81,7 @@ This doesn't recognise a translation or a text that was rewritten completely. Fo
 
 ## Experimental: SynthID and other invisible patterns
 
-Switch it on under *Settings*, *For advanced users*, *Experiments*. Right-clicking a picture then has an extra choice, which opens a page with two checks.
+Switch it on under *Settings*, *Experiments*. Right-clicking a picture then has an extra choice, which opens a page with two checks.
 
 **1. On your own computer.** Zeef uses [Rinne414's pattern detector](https://github.com/Rinne414/SynthID-detector) (MIT). Pictures from Google's and OpenAI's generators share a faint, fixed pattern. The detector compares a picture with six known patterns. It doesn't read SynthID itself, and sends nothing anywhere.
 

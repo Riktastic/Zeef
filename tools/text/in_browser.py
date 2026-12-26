@@ -28,7 +28,7 @@ def memory():
 rows = []
 with chromium(extension()) as (browser, background):
     page = extension_page(browser, background, 'ui/options.html')
-    page.click('details.later summary')
+    page.click('#menu [href="#experiments"]')
     start = time.time()
     page.click('#getText')
     done = [TEXT['guessReady'], TEXT['guessFailed']]

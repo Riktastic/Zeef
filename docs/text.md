@@ -1,6 +1,6 @@
 # The check of written text
 
-An experiment, off until somebody downloads the model: *Settings*, *For advanced users*, *Experiments*. Computers only.
+An experiment, off until somebody downloads the model: *Settings*, *Experiments*. Computers only.
 
 It uses the small multilingual model of [SlopTotal](https://github.com/pablocaeg/sloptotal) (MIT), a young project with few users. The owner of Zeef chose it knowing that. It gives long posts the mark "Probably AI text", and adds a line to *Is this text written by AI?* in the popup. **It never hides anything.**
 

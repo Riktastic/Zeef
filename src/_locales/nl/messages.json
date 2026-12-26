@@ -150,16 +150,16 @@
     "message": "Waar moet Zeef op letten?"
   },
   "findChannels": {
-    "message": "AI-kanalen op YouTube"
+    "message": "AI-kanalen"
   },
   "findChannelsText": {
-    "message": "Gebruikt een lijst met kanalen die vrijwilligers bijhouden."
+    "message": "Verbergt kanalen die je zelf koos, en kanalen op een lijst van vrijwilligers."
   },
   "findVoice": {
-    "message": "AI-stemmen op YouTube"
+    "message": "AI-stemmen"
   },
   "findVoiceText": {
-    "message": "Luistert even mee en zet de video op pauze als een stem op AI lijkt. Dat kan fout zijn. Kost op een telefoon meer batterij."
+    "message": "Luistert even of een stem op AI lijkt. Dat kan fout zijn. Kost op een telefoon meer batterij."
   },
   "findLabels": {
     "message": "Berichten met een AI-label"
@@ -233,9 +233,6 @@
   "knownCount": {
     "message": "$1 foto’s en $2 teksten"
   },
-  "advanced": {
-    "message": "Voor gevorderden"
-  },
   "allowedTitle": {
     "message": "Kanalen die altijd worden getoond"
   },
@@ -255,7 +252,7 @@
     "message": "Hashtag"
   },
   "voiceTitle": {
-    "message": "AI-stemmen"
+    "message": "AI-stemmen op YouTube"
   },
   "voicePause": {
     "message": "Zet een video die op AI lijkt op pauze"
@@ -265,9 +262,6 @@
   },
   "voiceForget": {
     "message": "Vergeet deze resultaten"
-  },
-  "knownTitle": {
-    "message": "Lijst met bekende AI-foto’s en -teksten"
   },
   "knownText": {
     "message": "Je kunt je lijst met anderen delen. In het bestand staan alleen codes, niet de foto’s of teksten. Voeg alleen bestanden toe van mensen die je vertrouwt: alles wat erin staat, wordt voor je verborgen."
@@ -290,14 +284,11 @@
   "notADatabase": {
     "message": "Dit is geen lijst van Zeef."
   },
-  "updatesTitle": {
-    "message": "Updates"
-  },
   "updatesText": {
     "message": "Websites veranderen vaak. Eén keer per dag haalt Zeef de nieuwste lijst met AI-kanalen op en leert waar berichten staan."
   },
   "useList": {
-    "message": "Gebruik de lijst met AI-kanalen"
+    "message": "Ook de lijst van vrijwilligers gebruiken"
   },
   "listCredit": {
     "message": "De lijst is AiSList, bijgehouden door vrijwilligers (CC BY-NC 4.0)"
@@ -312,10 +303,10 @@
     "message": "Bezig met bijwerken…"
   },
   "updated": {
-    "message": "$1 kanalen, bijgewerkt op $2"
+    "message": "$1 kanalen, bijgewerkt op $2."
   },
   "neverUpdated": {
-    "message": "Nog niet opgehaald"
+    "message": "Nog niet opgehaald."
   },
   "updateFailed": {
     "message": "Bijwerken lukte niet. Controleer je internetverbinding. Zeef probeert het ook zelf opnieuw."
@@ -581,14 +572,11 @@
   "menuSynthid": {
     "message": "Zeef: zoek naar SynthID (experiment)"
   },
-  "labTitle": {
-    "message": "Experimenten"
-  },
   "synthid": {
     "message": "Zoeken naar verborgen merken van Google en OpenAI"
   },
   "synthidText": {
-    "message": "Geeft een extra keuze als je met rechts op een foto klikt. De controle gebeurt op je eigen computer en kan fout zijn. Zeef verbergt daarom niets vanzelf op basis hiervan."
+    "message": "Geeft een extra keuze als je met rechts op een foto klikt. De controle gebeurt op je eigen computer."
   },
   "synTitle": {
     "message": "Is deze foto met AI gemaakt?"
@@ -675,7 +663,7 @@
     "message": "De titel zegt: AI"
   },
   "findTitles": {
-    "message": "AI in de titel op YouTube"
+    "message": "AI in de titel"
   },
   "findTitlesText": {
     "message": "Verbergt video’s die het zelf zeggen, zoals “Top 10 AI songs”. Video’s over AI blijven staan."
@@ -690,7 +678,7 @@
     "message": "Raden of een tekst door AI is geschreven"
   },
   "guessText": {
-    "message": "Markeert lange berichten die door AI geschreven lijken, en helpt bij “Is deze tekst door AI geschreven?”. Alleen voor Engels en Nederlands. De controle mist de meeste AI-teksten en is soms fout. Daarom verbergt Zeef niets op basis hiervan."
+    "message": "Markeert lange berichten die door AI geschreven lijken, en helpt bij “Is deze tekst door AI geschreven?”. Werkt voor Engels en Nederlands, en mist de meeste AI-teksten."
   },
   "guessGet": {
     "message": "Downloaden ($1 MB)"
@@ -730,5 +718,35 @@
   },
   "guessBroken": {
     "message": "De schrijfstijl kon niet gecontroleerd worden."
+  },
+  "navLook": {
+    "message": "Weergave"
+  },
+  "navFind": {
+    "message": "Waar Zeef op let"
+  },
+  "navLists": {
+    "message": "Je lijsten"
+  },
+  "navExperiments": {
+    "message": "Experimenten"
+  },
+  "navUpdates": {
+    "message": "Updates"
+  },
+  "placeSocial": {
+    "message": "Sociale media"
+  },
+  "placeOther": {
+    "message": "Google en andere websites"
+  },
+  "extraTitle": {
+    "message": "Extra woorden om op te letten"
+  },
+  "memoryTitle": {
+    "message": "Wat Zeef onthoudt"
+  },
+  "experimentsText": {
+    "message": "Deze controles zijn nieuw en soms fout. Ze geven alleen informatie en verbergen nooit iets."
   }
 }

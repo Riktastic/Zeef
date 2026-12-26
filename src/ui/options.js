@@ -12,16 +12,31 @@ Zeef.settings = async function () {
 
   /* ---------- welcome ---------- */
   document.body.classList.toggle('welcome', location.hash === '#welcome');
-  $('find').textContent = t(phone ? 'welcomeFindPhone' : 'welcomeFind');
+  $('findZeef').textContent = t(phone ? 'welcomeFindPhone' : 'welcomeFind');
   $('more').onclick = () => {
-    history.replaceState(null, '', location.pathname);
     document.body.classList.remove('welcome');
-    scrollTo(0, 0);
+    location.hash = 'look';
   };
   $('done').onclick = async () => {
     const tab = await api.tabs.getCurrent();
     tab ? api.tabs.remove(tab.id) : close();
   };
+
+  /* ---------- the menu ---------- */
+  // The address says which section is open, so the Back button and bookmarks work.
+  const sections = [...document.querySelectorAll('[data-page]')];
+  $('menu').setAttribute('aria-label', t('settings'));
+  function openSection() {
+    const open = sections.find(s => `#${s.dataset.page}` === location.hash) || sections[0];
+    for (const s of sections) s.hidden = s !== open;
+    for (const link of $('menu').children) {
+      if (link.hash === `#${open.dataset.page}`) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    scrollTo(0, 0);
+  }
+  addEventListener('hashchange', openSection);
+  openSection();
 
   /* ---------- the four looks, with an example ---------- */
   $('looks').setAttribute('aria-label', t('lookTitle'));
@@ -107,7 +122,7 @@ Zeef.settings = async function () {
   async function known() {
     const s = await Z.read('knownImages', 'knownTexts', 'knownThumbs');
     pictures = s.knownImages.length + s.knownTexts.length;
-    $('known').hidden = !pictures;
+    $('clearKnown').hidden = !pictures;
     $('knownInfo').textContent = t('knownCount', s.knownImages.length.toLocaleString(), s.knownTexts.length.toLocaleString());
     $('thumbs').replaceChildren(
       ...Object.entries(s.knownThumbs)

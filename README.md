@@ -64,7 +64,17 @@ Zeef works as soon as it is installed. Its button opens a small window:
 - **Hide or report a post**: pick a post on the page, then hide it (and its copies), hide the whole account, or show it again.
 - **Is this text written by AI?** checks the page you're on.
 
-**Settings** has the four looks, what Zeef looks for, and everything you hid yourself with a button to show it again. Changes are saved at once. On a computer you can also right-click a channel, an account or a picture.
+**Settings** has five parts, and saves every change at once:
+
+| Part | What you can do there |
+|---|---|
+| Look | Choose what happens to AI posts |
+| What to look for | Switch each check on or off, for social media, YouTube, Google and other websites |
+| Your lists | See and undo what you hid, always show a channel, share your list |
+| Experiments | New checks that are sometimes wrong (computers only) |
+| Updates | When the lists were last updated, and the version |
+
+ On a computer you can also right-click a channel, an account or a picture.
 
 On phones, listening for AI voices starts switched off, because it uses more battery and about 500 MB of memory while it works.
 
@@ -80,7 +90,7 @@ Please read this before you trust it.
 
 - **It misses things.** Unlabelled AI posts and pictures stay visible.
 - **AI voices: careful, not complete.** In our tests it recognised a little over half (56%) of the short samples from voice generators it learned from, and fewer from generators it didn't know. It flagged none of 60 recorded business calls. Popular paid services such as ElevenLabs were not tested. [All numbers](docs/voice.md).
-- **Pictures: only marked ones.** Most AI pictures carry no mark that survives sharing. An experiment under *For advanced users* also looks for the invisible patterns of Google and OpenAI, such as SynthID. That check is sometimes wrong, so it never hides anything by itself. [Details](docs/images.md).
+- **Pictures: only marked ones.** Most AI pictures carry no mark that survives sharing. An experiment under *Experiments* in the settings also looks for the invisible patterns of Google and OpenAI, such as SynthID. That check is sometimes wrong, so it never hides anything by itself. [Details](docs/images.md).
 - **Text: evidence first.** Zeef only hides a text for a clear sign, such as a label or forgotten chatbot text. An optional experiment also guesses from the writing. In our test it found 13% of English and 47% of Dutch AI texts. It can be wrong, so it only adds a mark. "No signs found" doesn't mean a person wrote it. [Details](docs/text.md).
 - **A site built with AI is fine.** Zeef looks at the content and not at how the page was designed.
 - **AI doesn't mean false, and human doesn't mean true.** Zeef only tells you where something came from.
@@ -100,7 +110,7 @@ Zeef follows one rule: **when in doubt, show the post.** A fault may never hide 
 | "Listening didn't work" | Reload the page. The voice check needs about 500 MB of free memory |
 | "Zeef couldn't open this picture" | The website doesn't let Zeef download it, or it's too large |
 | "The writing could not be checked" | Close some tabs: the text check needs about 2 GB of free memory to start. Or remove the download in the settings and download it again |
-| Zeef pauses videos too often | Settings, *For advanced users*, *Pause a video that sounds like AI* |
+| Zeef pauses videos too often | Settings, *What to look for*, *Pause a video that sounds like AI* |
 
 [How Zeef handles failures](docs/failures.md) describes every case, for developers.
 

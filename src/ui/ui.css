@@ -342,10 +342,69 @@ button {
   max-width: 680px;
   margin: 0 auto;
   display: grid;
-  gap: 40px;
+  gap: 28px 40px;
 }
-.settings section > h2 + * {
+/* The menu: beside the settings on a wide screen, above them on a narrow one. */
+#menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#menu a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 22px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+#menu a:hover {
+  background: color-mix(in srgb, var(--rim) 10%, transparent);
+}
+#menu a[aria-current] {
+  background: var(--rim);
+  color: var(--on-rim);
+}
+@media (min-width: 860px) {
+  .settings:not(.welcome) main:has(#menu) {
+    max-width: 920px;
+    grid-template-columns: 200px 1fr;
+    align-items: start;
+  }
+  .settings:not(.welcome) main > h1 {
+    grid-column: 1 / -1;
+  }
+  #menu {
+    position: sticky;
+    top: 24px;
+    flex-direction: column;
+  }
+}
+[data-page] > h2 ~ * {
   margin-top: 12px;
+}
+[data-page] > h2 + h3 {
+  margin-top: 18px;
+}
+[data-page] > h3:not(h2 + h3) {
+  margin-top: 28px;
+}
+h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+/* A setting that belongs to the switch above it. Without that switch it does nothing, so it isn't shown. */
+.switch.sub {
+  margin-left: 20px;
+}
+.switch:has(:not(:checked)):not(:has(:checked)) + .sub {
+  display: none;
+}
+.switch.line {
+  border-top: 1px solid var(--line);
 }
 .panel {
   padding: 4px 20px;
@@ -365,8 +424,9 @@ button {
   width: 72px;
   height: 72px;
 }
+/* !important, because #menu has its own display. */
 .welcome .later {
-  display: none;
+  display: none !important;
 }
 body:not(.welcome) .first {
   display: none;
@@ -565,16 +625,6 @@ body:not(.welcome) .first {
   object-fit: cover;
   display: block;
 }
-details > summary {
-  padding: 12px 0;
-  font-size: 21px;
-  font-weight: 700;
-  cursor: pointer;
-}
-details .panel {
-  margin-top: 4px;
-}
-
 .phone .computer {
   display: none;
 }
