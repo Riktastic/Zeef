@@ -1,5 +1,9 @@
 # Changes
 
+## 0.17.0
+- Zeef also speaks German, French and Spanish. It follows the language of the browser.
+- A video is no longer hidden because of AI in its title. Who wants that can switch it on in the settings.
+
 ## 0.16.1
 - A new logo: a round sieve that has caught an AI sparkle. The button in the popup matches it.
 

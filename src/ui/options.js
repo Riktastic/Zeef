@@ -38,6 +38,7 @@ Zeef.settings = async function () {
     everyPage: 'findPages'
   };
   if (!Z.HAS_VOICE) delete FINDS.voice;
+  // The title check isn't part of a step: it only goes on when somebody asks for it.
   const CERTAIN = {
       labels: true,
       answers: true,
@@ -47,10 +48,9 @@ Zeef.settings = async function () {
       aiSites: false,
       artists: false,
       hashtags: false,
-      titles: false,
       voice: false
     },
-    BALANCED = { ...CERTAIN, community: true, aiSites: true, artists: true, hashtags: true, titles: true, voice: !phone }; // the standard values
+    BALANCED = { ...CERTAIN, community: true, aiSites: true, artists: true, hashtags: true, voice: !phone }; // the standard values
   const LEVELS = [
     { name: 'levelCertain', values: { ...CERTAIN, images: false, everyPage: false } },
     { name: 'levelBalanced', values: { ...BALANCED, images: false, everyPage: false } },

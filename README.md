@@ -13,8 +13,8 @@ Everything is checked on your own device. There is no account, no server and no 
 | Where | What Zeef hides or tells you |
 |---|---|
 | YouTube | Channels on a community list of AI channels, channels you choose, and YouTube's own AI video summaries |
-| YouTube, search results and recommendations | Videos whose title says they are AI, and videos where you saw YouTube's AI label before |
-| YouTube, the open video | A message when YouTube labels it as AI, or when its own title says so |
+| YouTube, search results and recommendations | Videos where you saw YouTube's AI label before. If you switch it on, also videos whose title says they are AI |
+| YouTube, the open video | A message when YouTube labels it as AI |
 | YouTube, while you watch | Listens to a few seconds and pauses the video if the voice sounds like AI |
 | Facebook, Instagram, Threads, TikTok, X, Reddit, LinkedIn, Pinterest | Posts the site labels as AI, posts by Grok, and posts with hashtags such as #aiart |
 | The same social sites | Every post from an account you choose to hide, and posts with chatbot text left in them |
@@ -40,7 +40,7 @@ You choose what happens to an AI post:
 
 ![Zeef's popup: a sieve with the number of AI items it caught](docs/img/popup.png)
 
-Zeef speaks English and Dutch, and follows the language of your browser.
+Zeef speaks English, Dutch, German, French and Spanish, and follows the language of your browser. It also follows its light or dark mode.
 
 ## Install
 

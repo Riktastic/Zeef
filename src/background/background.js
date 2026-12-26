@@ -167,7 +167,7 @@ api.storage.onChanged.addListener(c => {
   if (c.everyPage) syncEveryPage().catch(e => console.warn('Zeef: checking every page could not be changed.', e));
 });
 
-api.runtime.onInstalled.addListener(({ reason }) => {
+api.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
   // Firefox on Android has no right-click menu. There the popup does the same job.
   api.contextMenus?.removeAll(() => {
     api.contextMenus.create({
@@ -192,6 +192,9 @@ api.runtime.onInstalled.addListener(({ reason }) => {
   refresh();
   refreshRules();
   syncEveryPage().catch(e => console.warn('Zeef:', e)); // an update removes registered scripts
+  // Until 0.17 the slider also switched the title check on. Nobody chose it, so it goes off once.
+  if (reason === 'update' && previousVersion && previousVersion.localeCompare('0.17', 'en', { numeric: true }) < 0)
+    api.storage.local.set({ titles: false }).catch(e => console.warn('Zeef:', e));
   if (reason === 'install') api.tabs.create({ url: api.runtime.getURL('ui/options.html#welcome') });
 });
 const daily = () => api.alarms.create('refresh', { periodInMinutes: 24 * 60 });

@@ -1,0 +1,854 @@
+{
+  "extName": {
+    "message": "Zeef : masquer les contenus créés par IA"
+  },
+  "extDescription": {
+    "message": "Masque les vidéos, publications et réponses créées par IA pendant votre navigation. Tout est vérifié sur votre appareil."
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "isOn": {
+    "message": "Zeef est activé"
+  },
+  "isOff": {
+    "message": "Zeef est désactivé"
+  },
+  "turnOn": {
+    "message": "Activer"
+  },
+  "turnOff": {
+    "message": "Désactiver"
+  },
+  "pageNone": {
+    "message": "Rien de masqué sur cette page"
+  },
+  "pageOne": {
+    "message": "1 contenu IA masqué sur cette page"
+  },
+  "pageMany": {
+    "message": "$1 contenus IA masqués sur cette page"
+  },
+  "pageOther": {
+    "message": "Zeef masque l’IA sur les réseaux sociaux, YouTube, les moteurs de recherche, les boutiques en ligne et les sites de musique"
+  },
+  "pageBroken": {
+    "message": "Zeef ne trouve aucune publication sur $1. Le site a peut-être changé."
+  },
+  "offText": {
+    "message": "Vous voyez maintenant tout, y compris l’IA"
+  },
+  "useOn": {
+    "message": "Utiliser Zeef sur $1"
+  },
+  "checkText": {
+    "message": "Ce texte a-t-il été écrit par une IA ?"
+  },
+  "checkTextHint": {
+    "message": "Vérifier la page où vous êtes"
+  },
+  "postAction": {
+    "message": "Masquer ou signaler une publication"
+  },
+  "postActionHint": {
+    "message": "Choisissez une publication sur cette page"
+  },
+  "hideChannel": {
+    "message": "Masquer cette chaîne"
+  },
+  "allowChannel": {
+    "message": "Toujours afficher"
+  },
+  "channelHidden": {
+    "message": "C’est fait. Zeef masque cela désormais."
+  },
+  "channelAllowed": {
+    "message": "C’est fait. Zeef affiche toujours cela désormais."
+  },
+  "notSaved": {
+    "message": "L’enregistrement a échoué. Réessayez."
+  },
+  "textStrong": {
+    "message": "Ce texte a peut-être été écrit par une IA"
+  },
+  "textWeak": {
+    "message": "Seulement un faible indice d’IA"
+  },
+  "textNone": {
+    "message": "Aucun signe d’IA trouvé. Cela ne prouve pas qu’une personne l’a écrit."
+  },
+  "textBlocked": {
+    "message": "Le navigateur ne permet pas aux extensions de lire cette page."
+  },
+  "signSays": {
+    "message": "La page indique : « $1 »"
+  },
+  "signMeta": {
+    "message": "Des informations cachées dans la page indiquent qu’elle a été créée par une IA."
+  },
+  "signAuthor": {
+    "message": "L’auteur indiqué est « $1 »."
+  },
+  "signLeft": {
+    "message": "Du texte de chatbot est resté dans la page : « $1 »"
+  },
+  "signLinks": {
+    "message": "Des liens de la page ont été copiés depuis un assistant IA. Cela ne veut pas dire qu’une IA a écrit le texte."
+  },
+  "welcomeTitle": {
+    "message": "Zeef fonctionne"
+  },
+  "welcomeText": {
+    "message": "Certaines publications, vidéos et réponses sont créées par une IA et peuvent contenir de fausses informations qui semblent vraies. Désormais, Zeef les masque pour vous."
+  },
+  "welcomePrivate": {
+    "message": "Zeef ne collecte rien sur vous."
+  },
+  "welcomeFind": {
+    "message": "Vous trouverez Zeef en haut à droite du navigateur. Vous ne le voyez pas ? Cliquez sur la pièce de puzzle, puis sur l’épingle ou l’œil à côté de Zeef."
+  },
+  "welcomeFindPhone": {
+    "message": "Vous trouverez Zeef dans le menu de Firefox, sous Extensions."
+  },
+  "welcomeDone": {
+    "message": "Terminé"
+  },
+  "welcomeMore": {
+    "message": "Plus de paramètres"
+  },
+  "lookTitle": {
+    "message": "Que faire des publications IA ?"
+  },
+  "lookBar": {
+    "message": "Replier"
+  },
+  "lookBarText": {
+    "message": "Une fine barre reste. Cliquez dessus pour voir la publication."
+  },
+  "lookBlur": {
+    "message": "Flouter"
+  },
+  "lookBlurText": {
+    "message": "Vous voyez qu’il y a une publication. Cliquez dessus pour la lire."
+  },
+  "lookIcon": {
+    "message": "Seulement marquer"
+  },
+  "lookIconText": {
+    "message": "Tout reste visible, avec une marque « AI »."
+  },
+  "lookHide": {
+    "message": "Supprimer"
+  },
+  "lookHideText": {
+    "message": "La publication disparaît complètement."
+  },
+  "lookDemo": {
+    "message": "Exemple d’une page avec une publication IA"
+  },
+  "findTitle": {
+    "message": "Choisir vous-même"
+  },
+  "findChannels": {
+    "message": "Chaînes IA sur YouTube"
+  },
+  "findChannelsText": {
+    "message": "Masque les chaînes que vous avez choisies et celles d’une liste tenue par des bénévoles."
+  },
+  "findVoice": {
+    "message": "Voix IA sur YouTube"
+  },
+  "findVoiceText": {
+    "message": "Écoute un instant si une voix ressemble à une IA. Cela peut être faux. Utilise plus de batterie sur un téléphone."
+  },
+  "findLabels": {
+    "message": "Publications avec une étiquette IA"
+  },
+  "findLabelsText": {
+    "message": "Par exemple « Créé avec l’IA » sur Facebook ou LinkedIn."
+  },
+  "findHashtags": {
+    "message": "Publications avec un hashtag IA"
+  },
+  "findHashtagsText": {
+    "message": "Par exemple #aiart."
+  },
+  "findAnswers": {
+    "message": "Réponses IA dans les moteurs de recherche"
+  },
+  "findAnswersText": {
+    "message": "Sur Google, Bing, DuckDuckGo, Yahoo, Brave et Ecosia. Vous ne voyez que les résultats ordinaires."
+  },
+  "findPictures": {
+    "message": "Marques d’IA dans les images"
+  },
+  "findPicturesText": {
+    "message": "Cherche des marques cachées dans les images des réseaux sociaux, et les images que vous avez marquées vous-même. Votre navigateur demande d’abord l’autorisation."
+  },
+  "findPages": {
+    "message": "Articles écrits par une IA"
+  },
+  "findPagesText": {
+    "message": "Vous avertit sur tous les sites quand il y a des signes clairs. Votre navigateur demande d’abord l’autorisation."
+  },
+  "mineTitle": {
+    "message": "Ce que vous avez masqué vous-même"
+  },
+  "mineEmpty": {
+    "message": "Rien pour l’instant. Ouvrez Zeef sur une page et choisissez « Masquer ou signaler une publication »."
+  },
+  "mineChannels": {
+    "message": "Chaînes YouTube et artistes"
+  },
+  "mineAccounts": {
+    "message": "Comptes sur les réseaux sociaux"
+  },
+  "minePictures": {
+    "message": "Images et textes"
+  },
+  "showAgain": {
+    "message": "Afficher à nouveau"
+  },
+  "showAgainName": {
+    "message": "Afficher à nouveau $1"
+  },
+  "remove": {
+    "message": "Retirer"
+  },
+  "removeName": {
+    "message": "Retirer $1"
+  },
+  "removePicture": {
+    "message": "Retirer cette image de la liste"
+  },
+  "add": {
+    "message": "Ajouter"
+  },
+  "addChannel": {
+    "message": "Nom ou lien d’une chaîne ou d’un artiste"
+  },
+  "notAChannel": {
+    "message": "Ce n’est pas une chaîne ni un artiste. Utilisez un lien, ou un nom YouTube qui commence par @."
+  },
+  "knownCount": {
+    "message": "$1 images et $2 textes"
+  },
+  "allowedTitle": {
+    "message": "Chaînes et artistes toujours affichés"
+  },
+  "labelsTitle": {
+    "message": "Autres étiquettes IA"
+  },
+  "labelsText": {
+    "message": "Un site signale une publication comme IA et vous la voyez quand même ? Tapez l’étiquette exactement comme elle est écrite."
+  },
+  "addLabel": {
+    "message": "Texte de l’étiquette"
+  },
+  "hashtagsTitle": {
+    "message": "Autres hashtags"
+  },
+  "addHashtag": {
+    "message": "Hashtag"
+  },
+  "voiceTitle": {
+    "message": "Voix IA sur YouTube"
+  },
+  "voicePause": {
+    "message": "Mettre en pause une vidéo dont la voix ressemble à une IA"
+  },
+  "voiceInfo": {
+    "message": "$1 chaînes écoutées, $2 masquées"
+  },
+  "voiceForget": {
+    "message": "Oublier ces résultats"
+  },
+  "knownText": {
+    "message": "Vous pouvez partager votre liste. Le fichier contient seulement des codes, pas les images ni les textes. N’ajoutez que les fichiers de personnes de confiance : tout leur contenu sera masqué chez vous."
+  },
+  "export": {
+    "message": "Enregistrer dans un fichier"
+  },
+  "import": {
+    "message": "Ajouter un fichier"
+  },
+  "clearAll": {
+    "message": "Supprimer toute la liste"
+  },
+  "clearSure": {
+    "message": "Supprimer toute la liste des images et textes IA connus ? Cette action est définitive."
+  },
+  "imported": {
+    "message": "$1 ajoutés, $2 au total"
+  },
+  "notADatabase": {
+    "message": "Ce n’est pas une liste de Zeef."
+  },
+  "updatesText": {
+    "message": "Les sites changent souvent. Une fois par jour, Zeef récupère les dernières listes de chaînes et d’artistes IA et apprend où se trouvent les publications."
+  },
+  "useList": {
+    "message": "Utiliser aussi la liste des bénévoles"
+  },
+  "listCredit": {
+    "message": "La liste des chaînes est AiSList, tenue par des bénévoles (CC BY-NC 4.0)"
+  },
+  "autoRules": {
+    "message": "S’adapter seul aux sites qui changent"
+  },
+  "updateNow": {
+    "message": "Mettre à jour maintenant"
+  },
+  "updating": {
+    "message": "Mise à jour…"
+  },
+  "updated": {
+    "message": "$1 chaînes YouTube et $2 artistes, mis à jour le $3."
+  },
+  "neverUpdated": {
+    "message": "Pas encore téléchargé."
+  },
+  "updateFailed": {
+    "message": "La mise à jour a échoué. Vérifiez votre connexion internet. Zeef réessaie aussi tout seul."
+  },
+  "version": {
+    "message": "Zeef $1, règles des sites $2"
+  },
+  "clickToShow": {
+    "message": "cliquez pour afficher"
+  },
+  "whyLabel": {
+    "message": "Étiquette « $1 »"
+  },
+  "whyLeft": {
+    "message": "Texte d’un chatbot"
+  },
+  "whyAuthor": {
+    "message": "Écrit par un compte IA"
+  },
+  "whyHashtag": {
+    "message": "Hashtag #$1"
+  },
+  "whyAnswer": {
+    "message": "Réponse IA"
+  },
+  "whyChannel": {
+    "message": "Chaîne IA $1"
+  },
+  "whyVoice": {
+    "message": "Voix IA : $1"
+  },
+  "whyMine": {
+    "message": "Masqué par vous : $1"
+  },
+  "whyAccount": {
+    "message": "Compte masqué par vous"
+  },
+  "whyText": {
+    "message": "Texte IA que vous avez marqué"
+  },
+  "whyNearText": {
+    "message": "Presque identique à un texte IA que vous avez marqué"
+  },
+  "whyPicture": {
+    "message": "Image IA"
+  },
+  "whyPictureEdited": {
+    "message": "Image modifiée avec l’IA"
+  },
+  "whyPictureKnown": {
+    "message": "Image IA que vous avez marquée"
+  },
+  "whyVideo": {
+    "message": "Vidéo IA"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "allowAlways": {
+    "message": "Toujours afficher"
+  },
+  "noteChannel": {
+    "message": "Cette chaîne fait surtout des vidéos avec l’IA."
+  },
+  "noteVoiceChannel": {
+    "message": "D’anciennes vidéos de cette chaîne avaient une voix IA."
+  },
+  "noteMine": {
+    "message": "Vous avez masqué cette chaîne."
+  },
+  "noteLabel": {
+    "message": "YouTube indique que l’IA a été utilisée dans cette vidéo."
+  },
+  "noteBroken": {
+    "message": "Zeef ne trouve aucune publication ici. $1 a peut-être changé, vous verrez donc peut-être des publications IA pour l’instant."
+  },
+  "noteBrokenHelp": {
+    "message": "Aider à réparer"
+  },
+  "noteVoice": {
+    "message": "Cette voix ressemble à une IA. Zeef peut se tromper, c’est donc à vous de décider."
+  },
+  "keepWatching": {
+    "message": "Continuer à regarder"
+  },
+  "noteText": {
+    "message": "Ce texte a peut-être été écrit par une IA."
+  },
+  "goBack": {
+    "message": "Revenir en arrière"
+  },
+  "trustSite": {
+    "message": "Faire confiance à ce site"
+  },
+  "voiceAI": {
+    "message": "La voix de cette vidéo ressemble à une IA."
+  },
+  "voiceHuman": {
+    "message": "La voix de cette vidéo semble réelle."
+  },
+  "voiceWait": {
+    "message": "Zeef attend que quelqu’un parle…"
+  },
+  "voiceBusy": {
+    "message": "Zeef écoute… $1 sur $2"
+  },
+  "voiceTrusted": {
+    "message": "Voix réelles jusqu’ici sur cette chaîne."
+  },
+  "voiceShort": {
+    "message": "Trop peu de paroles pour le savoir."
+  },
+  "voiceFailed": {
+    "message": "L’écoute a échoué."
+  },
+  "menuChannel": {
+    "message": "Zeef : masquer cette chaîne"
+  },
+  "menuAccount": {
+    "message": "Zeef : masquer ce compte"
+  },
+  "menuPicture": {
+    "message": "Zeef : cette image est-elle créée par une IA ?"
+  },
+  "menuRemember": {
+    "message": "Zeef : cette image est de l’IA, la masquer désormais"
+  },
+  "picMade": {
+    "message": "Créée avec l’IA. Zeef a trouvé : $1."
+  },
+  "picEdited": {
+    "message": "Modifiée avec l’IA. Zeef a trouvé : $1."
+  },
+  "picKnown": {
+    "message": "Vous avez déjà marqué cette image comme IA."
+  },
+  "picMaker": {
+    "message": "Cette image est sur $1, un site d’images créées avec l’IA. C’est donc très probablement de l’IA."
+  },
+  "picNone": {
+    "message": "Aucun signe d’IA trouvé. Cela ne prouve pas qu’elle est réelle, car beaucoup de sites enlèvent ces signes."
+  },
+  "picFailed": {
+    "message": "Zeef n’a pas pu ouvrir cette image."
+  },
+  "picPlain": {
+    "message": "Cette image est trop simple pour être reconnue."
+  },
+  "picAdded": {
+    "message": "C’est fait. Zeef reconnaît cette image désormais."
+  },
+  "picAlready": {
+    "message": "Zeef connaissait déjà cette image."
+  },
+  "picSwitch": {
+    "message": "Pour la masquer, activez « Marques d’IA dans les images » dans les paramètres."
+  },
+  "markFile": {
+    "message": "des informations dans le fichier"
+  },
+  "markHidden": {
+    "message": "un filigrane caché de $1"
+  },
+  "markStar": {
+    "message": "l’étoile IA de Google dans le coin"
+  },
+  "pickTitle": {
+    "message": "Quelle publication ?"
+  },
+  "pickText": {
+    "message": "Cliquez ou appuyez sur une publication de la page. Les publications masquées sont visibles pour l’instant."
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "doTitle": {
+    "message": "Que voulez-vous faire ?"
+  },
+  "doCopies": {
+    "message": "Masquer cette publication"
+  },
+  "doCopiesText": {
+    "message": "Et ses copies faites par d’autres"
+  },
+  "doAccount": {
+    "message": "Masquer ce compte"
+  },
+  "doAccountText": {
+    "message": "Vous ne verrez plus ses publications"
+  },
+  "doShow": {
+    "message": "Afficher cette publication"
+  },
+  "doShowText": {
+    "message": "Zeef l’a masquée : $1"
+  },
+  "doReport": {
+    "message": "Signaler une erreur"
+  },
+  "doReportText": {
+    "message": "Aidez à améliorer Zeef"
+  },
+  "otherPost": {
+    "message": "Choisir une autre publication"
+  },
+  "busy": {
+    "message": "Un instant…"
+  },
+  "doneCopies": {
+    "message": "C’est fait. Zeef masque cette publication et ses copies."
+  },
+  "doneAccount": {
+    "message": "C’est fait. Zeef masque tout de ce compte."
+  },
+  "failCopies": {
+    "message": "Zeef ne peut pas reconnaître cette publication : il y a trop peu de texte. Masquez plutôt le compte."
+  },
+  "failAccount": {
+    "message": "Zeef ne voit pas qui a publié ceci."
+  },
+  "repTitle": {
+    "message": "Quel est le problème ?"
+  },
+  "repMissed": {
+    "message": "C’est de l’IA, mais je le vois encore"
+  },
+  "repWrong": {
+    "message": "Ce n’est pas de l’IA, mais c’était masqué"
+  },
+  "repLabels": {
+    "message": "Voyez-vous ici l’étiquette IA du site ? Cochez seulement celle-là."
+  },
+  "repSee": {
+    "message": "Voir le contenu du rapport"
+  },
+  "repPrivate": {
+    "message": "Les noms, messages, liens et images sont retirés. Rien n’est envoyé : vous copiez le rapport vous-même."
+  },
+  "repCopy": {
+    "message": "Copier le rapport"
+  },
+  "repCopied": {
+    "message": "Copié. Vous pouvez maintenant le coller."
+  },
+  "repCopyFail": {
+    "message": "La copie a échoué. Ouvrez le rapport et copiez-le vous-même."
+  },
+  "repLarger": {
+    "message": "Sélectionner plus"
+  },
+  "repSmaller": {
+    "message": "Sélectionner moins"
+  },
+  "back": {
+    "message": "Retour"
+  },
+  "updateLate": {
+    "message": "La dernière mise à jour a échoué. Zeef continue d’essayer."
+  },
+  "uiFailed": {
+    "message": "Zeef n’a pas pu ouvrir cette fenêtre. Fermez-la et réessayez. Si cela continue, redémarrez votre navigateur."
+  },
+  "menuSynthid": {
+    "message": "Zeef : chercher SynthID (expérimental)"
+  },
+  "synthid": {
+    "message": "Chercher les marques cachées de Google et d’OpenAI"
+  },
+  "synthidText": {
+    "message": "Ajoute un choix au clic droit sur une image. La vérification se fait sur votre ordinateur."
+  },
+  "synTitle": {
+    "message": "Cette image a-t-elle été créée avec l’IA ?"
+  },
+  "synIntro": {
+    "message": "Beaucoup d’images créées avec l’IA de Google et d’OpenAI portent un motif invisible. Zeef le cherche sur votre ordinateur."
+  },
+  "synSave": {
+    "message": "Enregistrer l’image"
+  },
+  "synSaveText": {
+    "message": "Elle va dans votre dossier Téléchargements."
+  },
+  "synSaveButton": {
+    "message": "Enregistrer l’image"
+  },
+  "synFailed": {
+    "message": "Zeef ne peut pas charger cette image. Revenez à l’image, faites un clic droit et choisissez « Enregistrer l’image sous »."
+  },
+  "synOpen": {
+    "message": "Donnez-la à Google"
+  },
+  "synOpenText": {
+    "message": "Connectez-vous sur le site de Google et choisissez l’image que vous venez d’enregistrer. Google reçoit alors l’image, donc évitez les photos privées. Le nombre de vérifications par jour est limité."
+  },
+  "synOpenButton": {
+    "message": "Ouvrir le site de Google"
+  },
+  "synResult": {
+    "message": "Qu’a répondu Google ?"
+  },
+  "synYes": {
+    "message": "Elle a une marque d’IA"
+  },
+  "synNo": {
+    "message": "Aucune marque trouvée"
+  },
+  "synNoText": {
+    "message": "Alors elle n’a pas été créée avec l’une de ces entreprises, ou la marque a été perdue. Cela ne prouve pas que l’image est réelle."
+  },
+  "synLooking": {
+    "message": "Recherche…"
+  },
+  "synProgress": {
+    "message": "Recherche… $1 %"
+  },
+  "synFound": {
+    "message": "Probablement créée avec l’IA de $1"
+  },
+  "synFoundText": {
+    "message": "L’image a le motif que cette IA laisse derrière elle. Cette vérification se trompe parfois, demandez donc à Google quand c’est important."
+  },
+  "synNone": {
+    "message": "Aucun motif connu trouvé"
+  },
+  "synNoneText": {
+    "message": "Cela ne prouve pas que l’image est réelle. Le motif peut se perdre, et d’autres IA n’en laissent pas."
+  },
+  "synSmall": {
+    "message": "Cette image est trop petite pour être vérifiée"
+  },
+  "synError": {
+    "message": "Cette vérification a échoué"
+  },
+  "synRemember": {
+    "message": "Retenir cette image comme IA"
+  },
+  "synSure": {
+    "message": "Pour être sûr, demandez à Google"
+  },
+  "pageGenerator": {
+    "message": "$1 est un site d’images créées avec l’IA"
+  },
+  "synWebsite": {
+    "message": "Très probablement créée avec l’IA"
+  },
+  "noteTitle": {
+    "message": "Le titre indique que c’est un contenu IA."
+  },
+  "whyYoutube": {
+    "message": "YouTube indique : créé avec l’IA"
+  },
+  "whyTitle": {
+    "message": "Le titre indique : IA"
+  },
+  "findTitles": {
+    "message": "IA dans le titre sur YouTube"
+  },
+  "findTitlesText": {
+    "message": "Masque les vidéos qui le disent elles-mêmes, comme « Top 10 AI songs ». Désactivé au départ, car un titre ne dit pas tout."
+  },
+  "videosTitle": {
+    "message": "Vidéos avec l’étiquette IA de YouTube"
+  },
+  "videosInfo": {
+    "message": "Zeef a vu l’étiquette sur $1 vidéos et les masque dans les listes."
+  },
+  "guessTitle": {
+    "message": "Deviner si un texte a été écrit par une IA"
+  },
+  "guessText": {
+    "message": "Marque les longues publications qui semblent écrites par une IA, et aide « Ce texte a-t-il été écrit par une IA ? ». Fonctionne en anglais et en néerlandais, et manque la plupart des textes IA."
+  },
+  "guessGet": {
+    "message": "Télécharger ($1 Mo)"
+  },
+  "guessAbout": {
+    "message": "La vérification se fait ensuite sur votre ordinateur. Il faut environ 2 Go de mémoire libre au démarrage, puis 1 Go."
+  },
+  "guessBusy": {
+    "message": "Téléchargement : $1 %. Gardez cette page ouverte."
+  },
+  "guessReady": {
+    "message": "La vérification de texte est prête."
+  },
+  "guessFailed": {
+    "message": "Le téléchargement ne s’est pas terminé. Vérifiez votre connexion et l’espace disque, puis réessayez."
+  },
+  "guessRemove": {
+    "message": "Supprimer le téléchargement"
+  },
+  "guessMark": {
+    "message": "Probablement un texte IA"
+  },
+  "guessReading": {
+    "message": "Lecture du texte. Cela peut prendre une demi-minute."
+  },
+  "guessYes": {
+    "message": "Le style ressemble à une IA. C’est une supposition, n’accusez donc personne pour cela."
+  },
+  "guessUnsure": {
+    "message": "Le style ne donne pas de réponse claire."
+  },
+  "guessShort": {
+    "message": "Ce texte est trop court pour juger le style."
+  },
+  "guessLanguage": {
+    "message": "Le style ne peut être jugé qu’en anglais et en néerlandais."
+  },
+  "guessBroken": {
+    "message": "Le style n’a pas pu être vérifié."
+  },
+  "navLook": {
+    "message": "Apparence"
+  },
+  "navFind": {
+    "message": "Que chercher"
+  },
+  "navLists": {
+    "message": "Vos listes"
+  },
+  "navExperiments": {
+    "message": "Expériences"
+  },
+  "navUpdates": {
+    "message": "Mises à jour"
+  },
+  "placeSocial": {
+    "message": "Réseaux sociaux"
+  },
+  "placeOther": {
+    "message": "Moteurs de recherche et autres sites"
+  },
+  "extraTitle": {
+    "message": "Autres mots à chercher"
+  },
+  "memoryTitle": {
+    "message": "Ce que Zeef retient"
+  },
+  "experimentsText": {
+    "message": "Ces vérifications sont nouvelles et se trompent parfois. Elles vous informent seulement et ne masquent jamais rien."
+  },
+  "levelTitle": {
+    "message": "Combien Zeef doit-il masquer ?"
+  },
+  "levelCertain": {
+    "message": "Seulement si c’est sûr"
+  },
+  "levelCertainText": {
+    "message": "Masque ce que les sites eux-mêmes appellent IA, et ce que vous masquez. Vous verrez encore beaucoup d’IA."
+  },
+  "levelBalanced": {
+    "message": "Équilibré"
+  },
+  "levelBalancedText": {
+    "message": "Cherche aussi d’autres signes, comme les hashtags et les chaînes, artistes et sites d’images IA connus. Le meilleur choix pour la plupart des gens."
+  },
+  "levelMost": {
+    "message": "Autant que possible"
+  },
+  "levelMostText": {
+    "message": "Vérifie aussi les images et le texte de chaque page que vous ouvrez. Votre navigateur demande d’abord l’autorisation."
+  },
+  "levelAllow": {
+    "message": "Donner l’autorisation"
+  },
+  "levelRefused": {
+    "message": "Sans autorisation, Zeef ne peut pas vérifier les images et les autres sites. Tout le reste fonctionne."
+  },
+  "levelOwn": {
+    "message": "Votre propre choix. Déplacez le curseur pour le remplacer."
+  },
+  "levelOff": {
+    "message": "désactivé"
+  },
+  "findOwn": {
+    "message": "Le curseur règle ceci pour vous. Changez ce que vous voulez."
+  },
+  "findSites": {
+    "message": "Images de sites IA"
+  },
+  "findSitesText": {
+    "message": "Quand vous cherchez des images dans Google ou Bing. Masque les images de sites comme Midjourney et Civitai."
+  },
+  "placeShops": {
+    "message": "Achats"
+  },
+  "findSummaries": {
+    "message": "Résumés IA dans les boutiques en ligne"
+  },
+  "findSummariesText": {
+    "message": "Sur Amazon et eBay. Les avis écrits par des personnes restent."
+  },
+  "placeMusic": {
+    "message": "Musique"
+  },
+  "findArtists": {
+    "message": "Artistes IA"
+  },
+  "findArtistsText": {
+    "message": "Sur les sites de Spotify et YouTube Music. Masque les artistes dont la musique a été vérifiée à la main, ou qui disent eux-mêmes utiliser l’IA."
+  },
+  "whySite": {
+    "message": "Image de $1, un site IA"
+  },
+  "whySummary": {
+    "message": "Résumé écrit par une IA"
+  },
+  "whyArtist": {
+    "message": "Artiste IA"
+  },
+  "whyArtistMine": {
+    "message": "Artiste masqué par vous"
+  },
+  "noteArtist": {
+    "message": "Cet artiste est connu pour sa musique créée avec l’IA."
+  },
+  "notePlaying": {
+    "message": "Vous écoutez un artiste IA : $1."
+  },
+  "artistCredit": {
+    "message": "La liste des artistes vient de loved.music (CC BY 4.0)"
+  },
+  "artistCreditKnown": {
+    "message": "Artistes qui disent eux-mêmes utiliser l’IA : Soul Over AI (CC BY 4.0)"
+  },
+  "spotifyArtist": {
+    "message": "Artiste Spotify $1"
+  },
+  "filterTitle": {
+    "message": "Autres listes de filtres"
+  },
+  "filterText": {
+    "message": "Pour les listes faites pour uBlock Origin. Zeef n’utilise que les lignes qui masquent quelque chose sur les sites qu’il connaît, et les met à jour chaque jour. Une liste peut aussi masquer des boutons IA."
+  },
+  "filterInfo": {
+    "message": "Zeef utilise $1 lignes."
+  },
+  "addFilter": {
+    "message": "Lien vers une liste sur GitHub (.txt)"
+  },
+  "notAFilter": {
+    "message": "Utilisez un lien vers un fichier texte sur GitHub qui finit par .txt."
+  }
+}

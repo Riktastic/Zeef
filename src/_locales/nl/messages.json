@@ -666,7 +666,7 @@
     "message": "AI in de titel op YouTube"
   },
   "findTitlesText": {
-    "message": "Verbergt video’s die het zelf zeggen, zoals “Top 10 AI songs”. Video’s over AI blijven staan."
+    "message": "Verbergt video’s die het zelf zeggen, zoals “Top 10 AI songs”. Staat eerst uit, omdat een titel niet alles zegt."
   },
   "videosTitle": {
     "message": "Video’s met het AI-label van YouTube"
@@ -762,7 +762,7 @@
     "message": "Gemiddeld"
   },
   "levelBalancedText": {
-    "message": "Let ook op andere tekenen, zoals hashtags, titels van video’s, en bekende AI-kanalen, AI-artiesten en AI-fotosites. Voor de meeste mensen de beste keuze."
+    "message": "Let ook op andere tekenen, zoals hashtags, en bekende AI-kanalen, AI-artiesten en AI-fotosites. Voor de meeste mensen de beste keuze."
   },
   "levelMost": {
     "message": "Zo veel mogelijk"

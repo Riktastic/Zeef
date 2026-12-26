@@ -41,7 +41,7 @@ with chromium(extension(), serve) as (c, sw):
     slide('ArrowLeft')
     ok('slider: only when certain', on() == ['labels', 'summaries'], on())
     slide('End')
-    usual = ['aiSites', 'artists', 'community', 'hashtags', 'labels', 'summaries', 'titles', 'voice']
+    usual = ['aiSites', 'artists', 'community', 'hashtags', 'labels', 'summaries', 'voice']
     ok('slider: the last step waits for permission', on() == usual and q.is_visible('#levelAllow'), on())
     q.click('#levelAllow')
     q.wait_for_timeout(200)
@@ -94,16 +94,29 @@ with chromium(extension(), serve) as (c, sw):
     q.set_viewport_size({'width': 360, 'height': 740})
     ok('settings fit on a phone', q.evaluate('document.documentElement.scrollWidth') <= 360, q.evaluate('document.documentElement.scrollWidth'))
     shot(q, 'settings-phone', full_page=True)
-    # texts in another language, and dark colours
     ok('no script errors', not errs, errs)
-with chromium(extension(), serve, language='nl') as (c, sw):
-    q = extension_page(c, sw, 'ui/popup.html', 340, 600)
-    q.wait_for_function('document.querySelector("#state").textContent', timeout=10000)  # slow computers need a moment
-    ok(
-        'Dutch texts in a Dutch browser',
-        q.inner_text('#state') == 'Zeef staat aan' and q.evaluate('document.documentElement.lang') == 'nl',
-        q.inner_text('#state'),
-    )
-    q.emulate_media(color_scheme='dark')
-    shot(q, 'popup-dark-dutch')
+for language, state in (('nl', 'Zeef staat aan'), ('de', 'Zeef ist an'), ('fr', 'Zeef est activé'), ('es', 'Zeef está activado')):
+    with chromium(extension(), serve, language=language) as (c, sw):
+        q = extension_page(c, sw, 'ui/popup.html', 340, 600)
+        q.wait_for_function('document.querySelector("#state").textContent', timeout=10000)  # slow computers need a moment
+        right = q.inner_text('#state') == state and q.evaluate('document.documentElement.lang') == language
+        ok(f'the language of the browser: {language}', right, q.inner_text('#state'))
+        # dark and light follow the browser, also while the window is open
+        paper = lambda: q.evaluate('getComputedStyle(document.body).backgroundColor')
+        q.emulate_media(color_scheme='light')
+        light = paper()
+        q.emulate_media(color_scheme='dark')
+        ok(f'dark and light by itself: {language}', paper() != light, (light, paper()))
+        shot(q, f'popup-dark-{language}')
+        q = extension_page(c, sw, 'ui/options.html#welcome', 360, 740)
+        wide = []
+        for page in ('welcome', 'find', 'look', 'lists', 'experiments', 'updates'):
+            q.goto(q.url.split('#')[0] + '#' + page)
+            q.reload()
+            q.wait_for_timeout(300)
+            if q.evaluate('document.documentElement.scrollWidth') > 360:
+                wide.append(page)
+            if page in ('welcome', 'find'):
+                shot(q, f'{page}-{language}', full_page=True)
+        ok(f'long words fit on a phone: {language}', not wide, wide)
 finish()

@@ -86,7 +86,7 @@ A test fails when `page/`, `anywhere/` or `checks/` mention a website by name. T
 Every text is in `src/_locales/<language>/messages.json`. Code and HTML only use its name: `Z.t('isOn')` or `data-t="isOn"`.
 
 - **Change a text:** edit it in each language.
-- **Add a language:** copy the `en` folder to, for example, `de`, and translate the `message` parts. Keep `$1` and `$2`; Zeef fills them in. Nothing else has to change.
+- **Add a language:** copy the `en` folder to, for example, `it`, and translate the `message` parts. Keep `$1` and `$2`; Zeef fills them in. Nothing else has to change.
 - `npm test` fails when a text is missing in a language, when nothing uses it, or when `$1` was lost.
 
 Write for people who rarely use a computer: short sentences, say what a button does, no technical words.
@@ -127,7 +127,7 @@ python3 test/browser/run.py feeds pictures   # only some
 |---|---|---|
 | `without_voice` | The edition without the voice check | |
 | `feeds` | Hiding on copies of all supported sites, and speed | |
-| `settings` | Popup, welcome page, settings, Dutch | |
+| `settings` | Popup, welcome page, settings, all languages, dark mode | |
 | `report` | Hiding and reporting a post, rule updates | |
 | `failures` | No internet, damaged settings, full disk, missing files | |
 | `pictures` | Marks, your own database, the SynthID check | |

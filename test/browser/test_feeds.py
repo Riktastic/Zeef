@@ -131,6 +131,10 @@ with chromium(extension(), serve) as (c, sw):
     ok('500 of 1500 hidden', len(pg.query_selector_all('[data-zeef]')) == 500)
     # a video whose title calls it AI: a message, and nothing is hidden or paused
     note = lambda: pg.evaluate('document.querySelector("#zeef-note")?.innerText || ""')
+    P['www.youtube.com/watch'] = WATCH.replace('<title>w', '<title>TOP 10 AI SONGS - YouTube')
+    go('www.youtube.com/watch?v=off')
+    ok('a title that mentions AI does nothing by default', not note(), note())
+    put({'titles': True})
     for title, wanted in (('TOP 10 AI SONGS OF 2026', True), ('Is AI music ruining Spotify?', False)):
         P['www.youtube.com/watch'] = WATCH.replace('<title>w', f'<title>{title} - YouTube')
         go('www.youtube.com/watch?v=' + title[:3])

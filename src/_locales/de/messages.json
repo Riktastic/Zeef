@@ -1,0 +1,854 @@
+{
+  "extName": {
+    "message": "Zeef: KI-Inhalte ausblenden"
+  },
+  "extDescription": {
+    "message": "Blendet mit KI gemachte Videos, Beiträge und Antworten beim Surfen aus. Alles wird auf deinem eigenen Gerät geprüft."
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "isOn": {
+    "message": "Zeef ist an"
+  },
+  "isOff": {
+    "message": "Zeef ist aus"
+  },
+  "turnOn": {
+    "message": "Einschalten"
+  },
+  "turnOff": {
+    "message": "Ausschalten"
+  },
+  "pageNone": {
+    "message": "Auf dieser Seite ist nichts ausgeblendet"
+  },
+  "pageOne": {
+    "message": "1 KI-Inhalt auf dieser Seite ausgeblendet"
+  },
+  "pageMany": {
+    "message": "$1 KI-Inhalte auf dieser Seite ausgeblendet"
+  },
+  "pageOther": {
+    "message": "Zeef blendet KI in sozialen Medien, auf YouTube, in Suchmaschinen, Onlineshops und auf Musikseiten aus"
+  },
+  "pageBroken": {
+    "message": "Zeef findet auf $1 keine Beiträge. Vielleicht wurde die Website geändert."
+  },
+  "offText": {
+    "message": "Du siehst jetzt alles, auch KI"
+  },
+  "useOn": {
+    "message": "Zeef auf $1 verwenden"
+  },
+  "checkText": {
+    "message": "Hat eine KI diesen Text geschrieben?"
+  },
+  "checkTextHint": {
+    "message": "Prüft die Seite, auf der du gerade bist"
+  },
+  "postAction": {
+    "message": "Beitrag ausblenden oder melden"
+  },
+  "postActionHint": {
+    "message": "Wähle einen Beitrag auf dieser Seite"
+  },
+  "hideChannel": {
+    "message": "Diesen Kanal ausblenden"
+  },
+  "allowChannel": {
+    "message": "Immer zeigen"
+  },
+  "channelHidden": {
+    "message": "Fertig. Zeef blendet das ab jetzt aus."
+  },
+  "channelAllowed": {
+    "message": "Fertig. Zeef zeigt das ab jetzt immer."
+  },
+  "notSaved": {
+    "message": "Das wurde nicht gespeichert. Versuche es noch einmal."
+  },
+  "textStrong": {
+    "message": "Dieser Text wurde vielleicht von einer KI geschrieben"
+  },
+  "textWeak": {
+    "message": "Nur ein schwaches Anzeichen für KI"
+  },
+  "textNone": {
+    "message": "Keine Anzeichen für KI gefunden. Das beweist nicht, dass ein Mensch den Text geschrieben hat."
+  },
+  "textBlocked": {
+    "message": "Der Browser lässt Erweiterungen diese Seite nicht lesen."
+  },
+  "signSays": {
+    "message": "Auf der Seite steht: „$1“"
+  },
+  "signMeta": {
+    "message": "Laut versteckten Angaben in der Seite wurde sie von einer KI gemacht."
+  },
+  "signAuthor": {
+    "message": "Als Autor ist „$1“ angegeben."
+  },
+  "signLeft": {
+    "message": "Auf der Seite steht noch Text von einem Chatbot: „$1“"
+  },
+  "signLinks": {
+    "message": "Links auf der Seite wurden aus einem KI-Assistenten kopiert. Das heißt nicht, dass eine KI den Text geschrieben hat."
+  },
+  "welcomeTitle": {
+    "message": "Zeef ist startklar"
+  },
+  "welcomeText": {
+    "message": "Manche Beiträge, Videos und Antworten sind von einer KI gemacht und können falsche Informationen enthalten, die echt aussehen. Ab jetzt blendet Zeef sie für dich aus."
+  },
+  "welcomePrivate": {
+    "message": "Zeef sammelt nichts über dich."
+  },
+  "welcomeFind": {
+    "message": "Du findest Zeef oben rechts im Browser. Siehst du es nicht? Klicke auf das Puzzleteil und dann auf die Stecknadel oder das Auge neben Zeef."
+  },
+  "welcomeFindPhone": {
+    "message": "Du findest Zeef im Firefox-Menü unter „Erweiterungen“."
+  },
+  "welcomeDone": {
+    "message": "Fertig"
+  },
+  "welcomeMore": {
+    "message": "Weitere Einstellungen"
+  },
+  "lookTitle": {
+    "message": "Was soll mit KI-Beiträgen passieren?"
+  },
+  "lookBar": {
+    "message": "Einklappen"
+  },
+  "lookBarText": {
+    "message": "Ein schmaler Balken bleibt. Klicke darauf, um den Beitrag zu sehen."
+  },
+  "lookBlur": {
+    "message": "Unscharf machen"
+  },
+  "lookBlurText": {
+    "message": "Du siehst, dass da ein Beitrag ist. Klicke darauf, um ihn zu lesen."
+  },
+  "lookIcon": {
+    "message": "Nur markieren"
+  },
+  "lookIconText": {
+    "message": "Alles bleibt sichtbar, mit der Markierung „AI“."
+  },
+  "lookHide": {
+    "message": "Entfernen"
+  },
+  "lookHideText": {
+    "message": "Der Beitrag verschwindet ganz."
+  },
+  "lookDemo": {
+    "message": "Beispiel einer Seite mit einem KI-Beitrag"
+  },
+  "findTitle": {
+    "message": "Selbst auswählen"
+  },
+  "findChannels": {
+    "message": "KI-Kanäle auf YouTube"
+  },
+  "findChannelsText": {
+    "message": "Blendet Kanäle aus, die du selbst gewählt hast, und Kanäle auf einer Liste von Freiwilligen."
+  },
+  "findVoice": {
+    "message": "KI-Stimmen auf YouTube"
+  },
+  "findVoiceText": {
+    "message": "Hört kurz zu, ob eine Stimme nach KI klingt. Das kann falsch sein. Braucht auf dem Handy mehr Akku."
+  },
+  "findLabels": {
+    "message": "Beiträge mit KI-Kennzeichnung"
+  },
+  "findLabelsText": {
+    "message": "Zum Beispiel „Mit KI erstellt“ auf Facebook oder LinkedIn."
+  },
+  "findHashtags": {
+    "message": "Beiträge mit KI-Hashtag"
+  },
+  "findHashtagsText": {
+    "message": "Zum Beispiel #aiart."
+  },
+  "findAnswers": {
+    "message": "KI-Antworten in Suchmaschinen"
+  },
+  "findAnswersText": {
+    "message": "Bei Google, Bing, DuckDuckGo, Yahoo, Brave und Ecosia. Du siehst nur normale Suchergebnisse."
+  },
+  "findPictures": {
+    "message": "KI-Merkmale in Bildern"
+  },
+  "findPicturesText": {
+    "message": "Sucht in sozialen Medien nach versteckten Merkmalen in Bildern und nach Bildern, die du selbst markiert hast. Dein Browser fragt zuerst um Erlaubnis."
+  },
+  "findPages": {
+    "message": "Von KI geschriebene Artikel"
+  },
+  "findPagesText": {
+    "message": "Warnt dich auf jeder Website, wenn es klare Anzeichen gibt. Dein Browser fragt zuerst um Erlaubnis."
+  },
+  "mineTitle": {
+    "message": "Was du selbst ausgeblendet hast"
+  },
+  "mineEmpty": {
+    "message": "Noch nichts. Öffne Zeef auf einer Seite und wähle „Beitrag ausblenden oder melden“."
+  },
+  "mineChannels": {
+    "message": "YouTube-Kanäle und Künstler"
+  },
+  "mineAccounts": {
+    "message": "Konten in sozialen Medien"
+  },
+  "minePictures": {
+    "message": "Bilder und Texte"
+  },
+  "showAgain": {
+    "message": "Wieder zeigen"
+  },
+  "showAgainName": {
+    "message": "$1 wieder zeigen"
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "removeName": {
+    "message": "$1 entfernen"
+  },
+  "removePicture": {
+    "message": "Dieses Bild von der Liste entfernen"
+  },
+  "add": {
+    "message": "Hinzufügen"
+  },
+  "addChannel": {
+    "message": "Name oder Link eines Kanals oder Künstlers"
+  },
+  "notAChannel": {
+    "message": "Das ist kein Kanal oder Künstler. Nimm einen Link oder einen YouTube-Namen, der mit @ beginnt."
+  },
+  "knownCount": {
+    "message": "$1 Bilder und $2 Texte"
+  },
+  "allowedTitle": {
+    "message": "Kanäle und Künstler, die immer gezeigt werden"
+  },
+  "labelsTitle": {
+    "message": "Weitere KI-Kennzeichnungen"
+  },
+  "labelsText": {
+    "message": "Kennzeichnet eine Website einen Beitrag als KI und du siehst ihn trotzdem? Tippe die Kennzeichnung genau so ein, wie sie dort steht."
+  },
+  "addLabel": {
+    "message": "Text der Kennzeichnung"
+  },
+  "hashtagsTitle": {
+    "message": "Weitere Hashtags"
+  },
+  "addHashtag": {
+    "message": "Hashtag"
+  },
+  "voiceTitle": {
+    "message": "KI-Stimmen auf YouTube"
+  },
+  "voicePause": {
+    "message": "Ein Video anhalten, das nach KI klingt"
+  },
+  "voiceInfo": {
+    "message": "$1 Kanäle angehört, $2 ausgeblendet"
+  },
+  "voiceForget": {
+    "message": "Diese Ergebnisse vergessen"
+  },
+  "knownText": {
+    "message": "Du kannst deine Liste mit anderen teilen. Die Datei enthält nur Codes, nicht die Bilder oder Texte. Füge nur Dateien von Menschen hinzu, denen du vertraust: Alles darin wird bei dir ausgeblendet."
+  },
+  "export": {
+    "message": "In einer Datei speichern"
+  },
+  "import": {
+    "message": "Datei hinzufügen"
+  },
+  "clearAll": {
+    "message": "Ganze Liste löschen"
+  },
+  "clearSure": {
+    "message": "Die ganze Liste mit bekannten KI-Bildern und KI-Texten löschen? Das lässt sich nicht rückgängig machen."
+  },
+  "imported": {
+    "message": "$1 hinzugefügt, $2 insgesamt"
+  },
+  "notADatabase": {
+    "message": "Das ist keine Liste von Zeef."
+  },
+  "updatesText": {
+    "message": "Websites ändern sich oft. Einmal am Tag holt Zeef die neuesten Listen mit KI-Kanälen und KI-Künstlern und lernt, wo Beiträge stehen."
+  },
+  "useList": {
+    "message": "Auch die Liste der Freiwilligen verwenden"
+  },
+  "listCredit": {
+    "message": "Die Liste der Kanäle ist AiSList, gepflegt von Freiwilligen (CC BY-NC 4.0)"
+  },
+  "autoRules": {
+    "message": "Geänderte Websites selbst dazulernen"
+  },
+  "updateNow": {
+    "message": "Jetzt aktualisieren"
+  },
+  "updating": {
+    "message": "Wird aktualisiert…"
+  },
+  "updated": {
+    "message": "$1 YouTube-Kanäle und $2 Künstler, aktualisiert am $3."
+  },
+  "neverUpdated": {
+    "message": "Noch nicht heruntergeladen."
+  },
+  "updateFailed": {
+    "message": "Das Aktualisieren hat nicht geklappt. Prüfe deine Internetverbindung. Zeef versucht es auch selbst noch einmal."
+  },
+  "version": {
+    "message": "Zeef $1, Website-Regeln $2"
+  },
+  "clickToShow": {
+    "message": "zum Anzeigen klicken"
+  },
+  "whyLabel": {
+    "message": "Gekennzeichnet als „$1“"
+  },
+  "whyLeft": {
+    "message": "Text von einem Chatbot"
+  },
+  "whyAuthor": {
+    "message": "Von einem KI-Konto geschrieben"
+  },
+  "whyHashtag": {
+    "message": "Mit #$1 versehen"
+  },
+  "whyAnswer": {
+    "message": "KI-Antwort"
+  },
+  "whyChannel": {
+    "message": "KI-Kanal $1"
+  },
+  "whyVoice": {
+    "message": "KI-Stimme: $1"
+  },
+  "whyMine": {
+    "message": "Von dir ausgeblendet: $1"
+  },
+  "whyAccount": {
+    "message": "Von dir ausgeblendetes Konto"
+  },
+  "whyText": {
+    "message": "KI-Text, den du markiert hast"
+  },
+  "whyNearText": {
+    "message": "Fast gleich wie ein KI-Text, den du markiert hast"
+  },
+  "whyPicture": {
+    "message": "KI-Bild"
+  },
+  "whyPictureEdited": {
+    "message": "Mit KI bearbeitetes Bild"
+  },
+  "whyPictureKnown": {
+    "message": "KI-Bild, das du markiert hast"
+  },
+  "whyVideo": {
+    "message": "KI-Video"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "allowAlways": {
+    "message": "Immer zeigen"
+  },
+  "noteChannel": {
+    "message": "Dieser Kanal macht vor allem Videos mit KI."
+  },
+  "noteVoiceChannel": {
+    "message": "Frühere Videos dieses Kanals hatten eine KI-Stimme."
+  },
+  "noteMine": {
+    "message": "Du hast diesen Kanal ausgeblendet."
+  },
+  "noteLabel": {
+    "message": "Laut YouTube wurde in diesem Video KI verwendet."
+  },
+  "noteBroken": {
+    "message": "Zeef findet hier keine Beiträge. Vielleicht wurde $1 geändert. Deshalb siehst du im Moment vielleicht KI-Beiträge."
+  },
+  "noteBrokenHelp": {
+    "message": "Bei der Reparatur helfen"
+  },
+  "noteVoice": {
+    "message": "Diese Stimme klingt nach KI. Zeef hat nicht immer recht, also entscheide selbst."
+  },
+  "keepWatching": {
+    "message": "Weiterschauen"
+  },
+  "noteText": {
+    "message": "Dieser Text wurde vielleicht von einer KI geschrieben."
+  },
+  "goBack": {
+    "message": "Zurückgehen"
+  },
+  "trustSite": {
+    "message": "Dieser Website vertrauen"
+  },
+  "voiceAI": {
+    "message": "Die Stimme in diesem Video klingt nach KI."
+  },
+  "voiceHuman": {
+    "message": "Die Stimme in diesem Video klingt echt."
+  },
+  "voiceWait": {
+    "message": "Zeef wartet, bis jemand spricht…"
+  },
+  "voiceBusy": {
+    "message": "Zeef hört zu… $1 von $2"
+  },
+  "voiceTrusted": {
+    "message": "Bisher echte Stimmen auf diesem Kanal."
+  },
+  "voiceShort": {
+    "message": "Zu wenig Sprache, um es zu sagen."
+  },
+  "voiceFailed": {
+    "message": "Das Zuhören hat nicht geklappt."
+  },
+  "menuChannel": {
+    "message": "Zeef: diesen Kanal ausblenden"
+  },
+  "menuAccount": {
+    "message": "Zeef: dieses Konto ausblenden"
+  },
+  "menuPicture": {
+    "message": "Zeef: Wurde dieses Bild mit KI gemacht?"
+  },
+  "menuRemember": {
+    "message": "Zeef: Dieses Bild ist KI, ab jetzt ausblenden"
+  },
+  "picMade": {
+    "message": "Mit KI gemacht. Zeef hat gefunden: $1."
+  },
+  "picEdited": {
+    "message": "Mit KI bearbeitet. Zeef hat gefunden: $1."
+  },
+  "picKnown": {
+    "message": "Du hast dieses Bild schon als KI markiert."
+  },
+  "picMaker": {
+    "message": "Dieses Bild steht auf $1, einer Website für mit KI gemachte Bilder. Es ist also sehr wahrscheinlich KI."
+  },
+  "picNone": {
+    "message": "Keine Anzeichen für KI gefunden. Das beweist nicht, dass es echt ist, denn viele Websites entfernen diese Anzeichen."
+  },
+  "picFailed": {
+    "message": "Zeef konnte dieses Bild nicht öffnen."
+  },
+  "picPlain": {
+    "message": "Dieses Bild ist zu schlicht, um es wiederzuerkennen."
+  },
+  "picAdded": {
+    "message": "Fertig. Zeef erkennt dieses Bild ab jetzt."
+  },
+  "picAlready": {
+    "message": "Zeef kannte dieses Bild schon."
+  },
+  "picSwitch": {
+    "message": "Um es auszublenden, schalte in den Einstellungen „KI-Merkmale in Bildern“ ein."
+  },
+  "markFile": {
+    "message": "Angaben in der Datei"
+  },
+  "markHidden": {
+    "message": "ein verstecktes Wasserzeichen von $1"
+  },
+  "markStar": {
+    "message": "Googles KI-Stern in der Ecke"
+  },
+  "pickTitle": {
+    "message": "Welcher Beitrag?"
+  },
+  "pickText": {
+    "message": "Klicke oder tippe auf einen Beitrag auf der Seite. Ausgeblendete Beiträge sind so lange sichtbar."
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "doTitle": {
+    "message": "Was möchtest du tun?"
+  },
+  "doCopies": {
+    "message": "Diesen Beitrag ausblenden"
+  },
+  "doCopiesText": {
+    "message": "Und Kopien davon von anderen"
+  },
+  "doAccount": {
+    "message": "Dieses Konto ausblenden"
+  },
+  "doAccountText": {
+    "message": "Du siehst dann keine Beiträge mehr davon"
+  },
+  "doShow": {
+    "message": "Diesen Beitrag zeigen"
+  },
+  "doShowText": {
+    "message": "Zeef hat ihn ausgeblendet: $1"
+  },
+  "doReport": {
+    "message": "Fehler melden"
+  },
+  "doReportText": {
+    "message": "Hilf mit, Zeef zu verbessern"
+  },
+  "otherPost": {
+    "message": "Anderen Beitrag wählen"
+  },
+  "busy": {
+    "message": "Einen Moment…"
+  },
+  "doneCopies": {
+    "message": "Fertig. Zeef blendet diesen Beitrag und Kopien davon aus."
+  },
+  "doneAccount": {
+    "message": "Fertig. Zeef blendet alles von diesem Konto aus."
+  },
+  "failCopies": {
+    "message": "Zeef kann diesen Beitrag nicht wiedererkennen: Er hat zu wenig Text. Blende stattdessen das Konto aus."
+  },
+  "failAccount": {
+    "message": "Zeef kann nicht erkennen, von wem der Beitrag ist."
+  },
+  "repTitle": {
+    "message": "Was ist schiefgegangen?"
+  },
+  "repMissed": {
+    "message": "Das ist KI, aber ich sehe es noch"
+  },
+  "repWrong": {
+    "message": "Das ist keine KI, aber es wurde ausgeblendet"
+  },
+  "repLabels": {
+    "message": "Siehst du hier die KI-Kennzeichnung der Website? Wähle nur diese aus."
+  },
+  "repSee": {
+    "message": "Ansehen, was im Bericht steht"
+  },
+  "repPrivate": {
+    "message": "Namen, Nachrichten, Links und Bilder werden weggelassen. Es wird nichts gesendet: Du kopierst den Bericht selbst."
+  },
+  "repCopy": {
+    "message": "Bericht kopieren"
+  },
+  "repCopied": {
+    "message": "Kopiert. Du kannst ihn jetzt einfügen."
+  },
+  "repCopyFail": {
+    "message": "Das Kopieren hat nicht geklappt. Öffne den Bericht und kopiere ihn selbst."
+  },
+  "repLarger": {
+    "message": "Mehr auswählen"
+  },
+  "repSmaller": {
+    "message": "Weniger auswählen"
+  },
+  "back": {
+    "message": "Zurück"
+  },
+  "updateLate": {
+    "message": "Die letzte Aktualisierung hat nicht geklappt. Zeef versucht es weiter."
+  },
+  "uiFailed": {
+    "message": "Zeef konnte dieses Fenster nicht öffnen. Schließe es und versuche es noch einmal. Wenn das öfter passiert, starte deinen Browser neu."
+  },
+  "menuSynthid": {
+    "message": "Zeef: nach SynthID suchen (Experiment)"
+  },
+  "synthid": {
+    "message": "Nach versteckten Merkmalen von Google und OpenAI suchen"
+  },
+  "synthidText": {
+    "message": "Fügt eine Auswahl hinzu, wenn du mit rechts auf ein Bild klickst. Die Prüfung läuft auf deinem eigenen Computer."
+  },
+  "synTitle": {
+    "message": "Wurde dieses Bild mit KI gemacht?"
+  },
+  "synIntro": {
+    "message": "Viele mit KI von Google und OpenAI gemachte Bilder tragen ein unsichtbares Muster. Zeef sucht auf deinem eigenen Computer danach."
+  },
+  "synSave": {
+    "message": "Bild speichern"
+  },
+  "synSaveText": {
+    "message": "Es kommt in deinen Ordner „Downloads“."
+  },
+  "synSaveButton": {
+    "message": "Bild speichern"
+  },
+  "synFailed": {
+    "message": "Zeef kann dieses Bild nicht laden. Geh zurück, klicke mit rechts darauf und wähle „Bild speichern unter“."
+  },
+  "synOpen": {
+    "message": "Gib es Google"
+  },
+  "synOpenText": {
+    "message": "Melde dich auf der Website von Google an und wähle das gerade gespeicherte Bild. Google erhält dann das Bild, also nimm dafür keine privaten Fotos. Die Zahl der Prüfungen pro Tag ist begrenzt."
+  },
+  "synOpenButton": {
+    "message": "Website von Google öffnen"
+  },
+  "synResult": {
+    "message": "Was hat Google gesagt?"
+  },
+  "synYes": {
+    "message": "Es hat ein KI-Merkmal"
+  },
+  "synNo": {
+    "message": "Kein Merkmal gefunden"
+  },
+  "synNoText": {
+    "message": "Dann wurde es nicht mit einer dieser Firmen gemacht, oder das Merkmal ging verloren. Das beweist nicht, dass das Bild echt ist."
+  },
+  "synLooking": {
+    "message": "Zeef sucht…"
+  },
+  "synProgress": {
+    "message": "Zeef sucht… $1 %"
+  },
+  "synFound": {
+    "message": "Wahrscheinlich mit KI von $1 gemacht"
+  },
+  "synFoundText": {
+    "message": "Das Bild hat das Muster, das diese KI hinterlässt. Diese Prüfung irrt sich manchmal, also frage Google, wenn es wichtig ist."
+  },
+  "synNone": {
+    "message": "Kein bekanntes Muster gefunden"
+  },
+  "synNoneText": {
+    "message": "Das beweist nicht, dass das Bild echt ist. Das Muster kann verloren gehen, und andere KI hinterlässt es nicht."
+  },
+  "synSmall": {
+    "message": "Dieses Bild ist zu klein zum Prüfen"
+  },
+  "synError": {
+    "message": "Diese Prüfung hat nicht geklappt"
+  },
+  "synRemember": {
+    "message": "Dieses Bild als KI merken"
+  },
+  "synSure": {
+    "message": "Frage Google, um sicher zu sein"
+  },
+  "pageGenerator": {
+    "message": "$1 ist eine Website für mit KI gemachte Bilder"
+  },
+  "synWebsite": {
+    "message": "Sehr wahrscheinlich mit KI gemacht"
+  },
+  "noteTitle": {
+    "message": "Laut Titel ist das ein KI-Inhalt."
+  },
+  "whyYoutube": {
+    "message": "YouTube sagt: mit KI gemacht"
+  },
+  "whyTitle": {
+    "message": "Der Titel sagt: KI"
+  },
+  "findTitles": {
+    "message": "KI im Titel auf YouTube"
+  },
+  "findTitlesText": {
+    "message": "Blendet Videos aus, die es selbst sagen, wie „Top 10 AI songs“. Am Anfang aus, weil der Titel nicht alles sagt."
+  },
+  "videosTitle": {
+    "message": "Videos mit YouTubes KI-Kennzeichnung"
+  },
+  "videosInfo": {
+    "message": "Zeef hat die Kennzeichnung bei $1 Videos gesehen und blendet sie in Listen aus."
+  },
+  "guessTitle": {
+    "message": "Schätzen, ob eine KI einen Text geschrieben hat"
+  },
+  "guessText": {
+    "message": "Markiert lange Beiträge, die nach KI aussehen, und hilft bei „Hat eine KI diesen Text geschrieben?“. Es funktioniert für Englisch und Niederländisch und übersieht die meisten KI-Texte."
+  },
+  "guessGet": {
+    "message": "Herunterladen ($1 MB)"
+  },
+  "guessAbout": {
+    "message": "Die Prüfung läuft dann auf deinem eigenen Computer. Sie braucht beim Start etwa 2 GB freien Arbeitsspeicher und danach 1 GB."
+  },
+  "guessBusy": {
+    "message": "Wird heruntergeladen: $1 %. Lass diese Seite offen."
+  },
+  "guessReady": {
+    "message": "Die Textprüfung ist bereit."
+  },
+  "guessFailed": {
+    "message": "Das Herunterladen wurde nicht fertig. Prüfe dein Internet und den freien Speicherplatz und versuche es noch einmal."
+  },
+  "guessRemove": {
+    "message": "Download entfernen"
+  },
+  "guessMark": {
+    "message": "Wahrscheinlich KI-Text"
+  },
+  "guessReading": {
+    "message": "Der Text wird gelesen. Das kann eine halbe Minute dauern."
+  },
+  "guessYes": {
+    "message": "Der Schreibstil sieht nach KI aus. Das ist eine Schätzung, also beschuldige deshalb niemanden."
+  },
+  "guessUnsure": {
+    "message": "Der Schreibstil gibt keine klare Antwort."
+  },
+  "guessShort": {
+    "message": "Dieser Text ist zu kurz, um den Schreibstil zu beurteilen."
+  },
+  "guessLanguage": {
+    "message": "Der Schreibstil lässt sich nur auf Englisch und Niederländisch beurteilen."
+  },
+  "guessBroken": {
+    "message": "Der Schreibstil konnte nicht geprüft werden."
+  },
+  "navLook": {
+    "message": "Aussehen"
+  },
+  "navFind": {
+    "message": "Wonach Zeef sucht"
+  },
+  "navLists": {
+    "message": "Deine Listen"
+  },
+  "navExperiments": {
+    "message": "Experimente"
+  },
+  "navUpdates": {
+    "message": "Aktualisierungen"
+  },
+  "placeSocial": {
+    "message": "Soziale Medien"
+  },
+  "placeOther": {
+    "message": "Suchmaschinen und andere Websites"
+  },
+  "extraTitle": {
+    "message": "Weitere Wörter, nach denen Zeef sucht"
+  },
+  "memoryTitle": {
+    "message": "Was Zeef sich merkt"
+  },
+  "experimentsText": {
+    "message": "Diese Prüfungen sind neu und irren sich manchmal. Sie informieren dich nur und blenden nie etwas aus."
+  },
+  "levelTitle": {
+    "message": "Wie viel soll Zeef ausblenden?"
+  },
+  "levelCertain": {
+    "message": "Nur wenn es sicher ist"
+  },
+  "levelCertainText": {
+    "message": "Blendet aus, was Websites selbst KI nennen und was du selbst ausblendest. Du siehst dann noch viel KI."
+  },
+  "levelBalanced": {
+    "message": "Ausgewogen"
+  },
+  "levelBalancedText": {
+    "message": "Achtet auch auf andere Zeichen, wie Hashtags und bekannte KI-Kanäle, KI-Künstler und KI-Bilderseiten. Für die meisten die beste Wahl."
+  },
+  "levelMost": {
+    "message": "So viel wie möglich"
+  },
+  "levelMostText": {
+    "message": "Prüft auch Bilder und den Text jeder Seite, die du öffnest. Dein Browser fragt zuerst um Erlaubnis."
+  },
+  "levelAllow": {
+    "message": "Erlaubnis geben"
+  },
+  "levelRefused": {
+    "message": "Ohne Erlaubnis kann Zeef keine Bilder und andere Websites prüfen. Alles andere funktioniert."
+  },
+  "levelOwn": {
+    "message": "Deine eigene Auswahl. Bewege den Regler, um sie zu ersetzen."
+  },
+  "levelOff": {
+    "message": "aus"
+  },
+  "findOwn": {
+    "message": "Der Regler stellt das für dich ein. Ändere, was du möchtest."
+  },
+  "findSites": {
+    "message": "Bilder von KI-Websites"
+  },
+  "findSitesText": {
+    "message": "Wenn du bei Google oder Bing nach Bildern suchst. Blendet Bilder von Websites wie Midjourney und Civitai aus."
+  },
+  "placeShops": {
+    "message": "Einkaufen"
+  },
+  "findSummaries": {
+    "message": "KI-Zusammenfassungen in Onlineshops"
+  },
+  "findSummariesText": {
+    "message": "Bei Amazon und eBay. Die Bewertungen, die Menschen geschrieben haben, bleiben."
+  },
+  "placeMusic": {
+    "message": "Musik"
+  },
+  "findArtists": {
+    "message": "KI-Künstler"
+  },
+  "findArtistsText": {
+    "message": "Auf den Websites von Spotify und YouTube Music. Blendet Künstler aus, deren Musik von Hand geprüft wurde oder die selbst sagen, dass sie KI verwenden."
+  },
+  "whySite": {
+    "message": "Bild von $1, einer KI-Website"
+  },
+  "whySummary": {
+    "message": "Von KI geschriebene Zusammenfassung"
+  },
+  "whyArtist": {
+    "message": "KI-Künstler"
+  },
+  "whyArtistMine": {
+    "message": "Von dir ausgeblendeter Künstler"
+  },
+  "noteArtist": {
+    "message": "Dieser Künstler ist für mit KI gemachte Musik bekannt."
+  },
+  "notePlaying": {
+    "message": "Du hörst einen KI-Künstler: $1."
+  },
+  "artistCredit": {
+    "message": "Die Liste der Künstler kommt von loved.music (CC BY 4.0)"
+  },
+  "artistCreditKnown": {
+    "message": "Künstler, die selbst sagen, dass sie KI verwenden: Soul Over AI (CC BY 4.0)"
+  },
+  "spotifyArtist": {
+    "message": "Spotify-Künstler $1"
+  },
+  "filterTitle": {
+    "message": "Weitere Filterlisten"
+  },
+  "filterText": {
+    "message": "Für Listen, die für uBlock Origin gemacht sind. Zeef verwendet nur die Zeilen, die auf bekannten Websites etwas ausblenden, und aktualisiert sie jeden Tag. Eine Liste kann auch KI-Knöpfe ausblenden."
+  },
+  "filterInfo": {
+    "message": "Zeef verwendet $1 Zeilen."
+  },
+  "addFilter": {
+    "message": "Link zu einer Liste auf GitHub (.txt)"
+  },
+  "notAFilter": {
+    "message": "Nimm einen Link zu einer Textdatei auf GitHub, der auf .txt endet."
+  }
+}

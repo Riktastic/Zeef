@@ -666,7 +666,7 @@
     "message": "AI in the title on YouTube"
   },
   "findTitlesText": {
-    "message": "Hides videos that say so themselves, such as “Top 10 AI songs”. Videos about AI stay."
+    "message": "Hides videos that say so themselves, such as “Top 10 AI songs”. Off at first, because a title doesn’t tell everything."
   },
   "videosTitle": {
     "message": "Videos with YouTube’s AI label"
@@ -762,7 +762,7 @@
     "message": "Balanced"
   },
   "levelBalancedText": {
-    "message": "Also looks for other signs, such as hashtags, video titles, and known AI channels, artists and picture websites. The best choice for most people."
+    "message": "Also looks for other signs, such as hashtags, and known AI channels, artists and picture websites. The best choice for most people."
   },
   "levelMost": {
     "message": "As much as possible"

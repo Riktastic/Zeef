@@ -8,7 +8,7 @@
     channels: true, // YouTube channels on your own list or the community list
     community: true, // download and use the AiSList community list
     labels: true, // posts the site itself labels as AI
-    titles: true, // YouTube videos whose own title says that they are AI
+    titles: false, // YouTube videos whose own title says that they are AI
     hashtags: true, // posts tagged #aiart and similar
     answers: true, // answers and summaries written by AI, such as Google's AI Overviews
     aiSites: true, // pictures from websites for AI pictures, when you search for pictures
